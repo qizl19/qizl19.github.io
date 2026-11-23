@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>CAD/CAE 生态周报｜2026-11-23 | Qzl's Blog</title><meta name="keywords" content="航空"><meta name="author" content="Qzl"><meta name="copyright" content="Qzl"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本期聚焦 FreeCAD 宿主与装配状态安全、STEP/OCCT 拓扑语义保留，以及可独立复算的 agentic CAD/CAE 与局部几何验证。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAD/CAE 生态周报｜2026-11-23">
+<meta property="og:url" content="https://qizl19.github.io/p/a99d7b1c.html">
+<meta property="og:site_name" content="Qzl&#39;s Blog">
+<meta property="og:description" content="本期聚焦 FreeCAD 宿主与装配状态安全、STEP/OCCT 拓扑语义保留，以及可独立复算的 agentic CAD/CAE 与局部几何验证。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qizl19.github.io/p/a99d7b1c/cad-cae-weekly-cover-2026-11-23.webp">
+<meta property="article:published_time" content="2026-11-23T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-23T01:00:00.000Z">
+<meta property="article:author" content="Qzl">
+<meta property="article:tag" content="CAD/CAE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qizl19.github.io/p/a99d7b1c/cad-cae-weekly-cover-2026-11-23.webp"><link rel="shortcut icon" href="/img/bitbug_favicon.ico"><link rel="canonical" href="https://qizl19.github.io/p/a99d7b1c"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"search.xml","languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#121212","position":"bottom-right"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'CAD/CAE 生态周报｜2026-11-23',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-11-23 09:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/mouse.css"><link rel="stylesheet" href="/css/gundongtiao.css"><link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-card-history/baiduhistory/css/main.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-card-history/baiduhistory/css/main.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-double-row-display@1.00/cardlistpost.min.css"/>
+<style>#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags:before {content:"\A";
+  white-space: pre;}#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags > .article-meta__separator{display:none}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-butterfly-footer-beautify@1.0.0/lib/runtime.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 5.4.0"></head><body><a href="javascript:void(0);" onclick="preloader.endLoading();" title="点击跳过动画"><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="iron-container iron-circle"><div class="iron-box1 iron-circle iron-center"></div><div class="iron-box2 iron-circle iron-center"></div><div class="iron-box3 iron-circle iron-center"></div><div class="iron-box4 iron-circle iron-center"></div><div class="iron-box5 iron-circle iron-center"></div><div class="iron-box6 iron-circle"><div class="iron-coil" style="--i: 0"></div><div class="iron-coil" style="--i: 1"></div><div class="iron-coil" style="--i: 2"></div><div class="iron-coil" style="--i: 3"></div><div class="iron-coil" style="--i: 4"></div><div class="iron-coil" style="--i: 5"></div><div class="iron-coil" style="--i: 6"></div><div class="iron-coil" style="--i: 7"></div></div></div></div></a><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://pic3.zhimg.com/80/v2-94d674932a8c0f4a6cccc1b7a158c21a_720w.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data is-center"><div class="data-item"><a href="/archives/"><div class="headline">文章</div><div class="length-num">65</div></a></div><div class="data-item"><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a></div><div class="data-item"><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/p/a99d7b1c/cad-cae-weekly-cover-2026-11-23.webp')"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">Qzl's Blog</a></span><div id="he-plugin-simple"></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> 归档</span></a></div></div></div><div id="navFn"><div id="search-button"><a class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> search</span></a></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">CAD/CAE 生态周报｜2026-11-23</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-23T01:00:00.000Z" title="发表于 2026-11-23 09:00:00">2026-11-23</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-23T01:00:00.000Z" title="更新于 2026-11-23 09:00:00">2026-11-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/CAD-CAE%E7%94%9F%E6%80%81%E5%91%A8%E6%8A%A5/">CAD/CAE 生态周报</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">11.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>27分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" data-flag-title="CAD/CAE 生态周报｜2026-11-23"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"></span></span></div></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><style>#article-container table{width:100%;border-collapse:collapse;margin:1rem 0}#article-container th,#article-container td{border:1px solid #d8dee9;padding:.58rem;vertical-align:top}#article-container th{background:#eef4f8}#article-container code{white-space:normal;overflow-wrap:anywhere}#article-container .risk-high{color:#9b1c1c;font-weight:700}#article-container .risk-mid{color:#8a5800;font-weight:700}#article-container .evidence{font-size:.94em;color:#415466}@media(max-width:768px){#article-container table{display:block;width:100%!important;max-width:100%!important;overflow-x:auto;box-sizing:border-box}#article-container th,#article-container td{min-width:7em;overflow-wrap:anywhere}}</style>
+<p><strong>定位：</strong>面向 FreeCAD 动力学自动化工作流。</p>
+<h2 id="执行摘要">执行摘要</h2>
+<blockquote><p><strong>本周的主线是把自动化从“能运行”升级到“不会破坏宿主状态、不会丢失几何语义、结果可独立复算”。</strong>FreeCAD <a href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.18" target="_blank" rel="noopener noreferrer">weekly-2026.11.18</a> 仍是开发预发布；本周合并的 BOM 活动文档前置检查、Rigid Group 关节异常修复，以及 Python 模块模式不再接管宿主信号，分别触及命令上下文、装配引用和批处理宿主安全。Gmsh 主线密集修补 STEP 颜色、OpenCASCADE shape healing、布尔/变换后的实体 tag、physical group、periodicity 与边界方向，说明“拓扑身份随几何操作保留”正成为 CAD→网格链的关键工程面。</p><p>AI 侧有两条可迁移证据。其一，预印本中的 agent 在约 1,650 个 CAD 参数、15 次非线性接触仿真的预算内，把支架应变目标降低 32%；独立高保真全周期复算仍显示应变降低 14%、最严重位置损伤降低 63%，但整套复现依赖商业 Abaqus/Tosca，代码与数据仅按请求提供。其二，开源 DrawScore 用 OCCT 隐线投影检查局部特征：1,007 个 IoU≥0.95 的 agent 输出中仍有 18.9% 的 DrawScore＜0.95；作为强化学习奖励把有效率从 75.2% 提到 89.5%。两者共同指向：agent 可以生成候选，但几何、约束、网格、求解与局部特征都必须有确定性门禁。</p></blockquote>
+<ul><li>把 FreeCAD 作为 Python 模块、GUI 命令与无头批处理分成三条回归路径，验证信号处理、活动文档、Rigid Group、BOM、保存重开与异常恢复。</li><li>建立 OCCT/STEP→Gmsh 的拓扑语义金样：颜色、名称、实体 tag、physical group、periodicity、边界方向、heal/boolean/transform 前后映射全部可比。</li><li>把 AI 设计闭环改成“少量昂贵求解 + 独立高保真复算 + DrawScore/拓扑/约束/能量证书”，禁止只按 IoU、Chamfer 或单次云图放行。</li></ul>
+
+<h2 id="本周最优先的-3-项行动">本周最优先的 3 项行动</h2>
+<ol><li><strong>先固化 FreeCAD 宿主与装配状态。</strong>在 <code>weekly-2026.11.18</code> 和当前主线各跑：嵌入 CPython 后向宿主发送 SIGINT/SIGTERM；无活动文档触发 BOM；创建/编辑空 Rigid Group；保存、关闭、重开并比较引用、JCS、Placement、BOM 树和约束残差。任何宿主信号被 FreeCAD 截获、命令崩溃或引用漂移都阻断批处理。</li><li><strong>建立 STEP/OCCT 语义保真基线。</strong>准备带颜色命名面、开壳、周期面、seam、退化边、布尔分割、fillet/chamfer 与周期网格的 STEP 真值件；记录 OCCT shape hash 与稳定业务 ID，经 Gmsh heal/boolean/transform/partition 后比对 tag、physical group、periodicity、法向/边界符号、Jacobian、网格 hash 和 CalculiX 反力/频率。</li><li><strong>把 agentic CAD/CAE 放进可证伪闭环。</strong>给 agent 固定求解预算与参数范围；每个候选先做 build/约束/单位/碰撞检查，再用 DrawScore、CADTests 类拓扑断言和 CalculiX 低成本求解筛选；最终设计必须在更细网格、独立材料模型或全周期载荷上复算，并记录收益置信区间和失败候选。</li></ol>
+
+<h2 id="本周态势总览">本周态势总览</h2>
+<table><thead><tr><th>主题</th><th>证据等级</th><th>本周信号</th><th>工作流决策</th></tr></thead><tbody>
+<tr><td>FreeCAD Assembly</td><td>官方预发布、已合并 PR</td><td>BOM/Rigid Group 修复；嵌入式模块不再接管宿主信号</td><td>最高优先状态回归</td></tr>
+<tr><td>IGA / CAD–分析</td><td>G+Smo 开发 PR；无新合格论文/版本</td><td>多分量、多 patch、shifted numbering 的 DOF mapper 修复</td><td>保持实验性；补 DOF/BC 映射测试</td></tr>
+<tr><td>AI × CAD/CAE</td><td>预印本；开放性不一</td><td>1,650 参数少样本 agentic redesign；DrawScore 局部几何验证；弹性波 neural operator</td><td>候选生成与独立复算分离</td></tr>
+<tr><td>CATIA / Rhino / STEP / 3DM</td><td>rhino3dm beta commit</td><td>9.2.0-beta.1；bindings 生命周期/单位系统修复</td><td>只做隔离兼容测试</td></tr>
+<tr><td>Gmsh / meshio</td><td>大量开发提交；无正式 release</td><td>STEP 颜色、heal/boolean tag、physical group、periodic partition、metric callback</td><td>构建拓扑语义金样</td></tr>
+<tr><td>VTK / ParaView</td><td>开发提交；无本周正式 release</td><td>分布式单文件 VTKHDF、AMR blanking、CellGrid 等值面</td><td>在 MPI/时序数据上隔离验证</td></tr>
+<tr><td>CalculiX</td><td>本周无重要变化</td><td>无正式 release/窗口内作者仓库提交</td><td>固定现版与 deck hash</td></tr>
+<tr><td>Python / C++ / pybind11</td><td>pybind11 主线开发提交</td><td>free-thread/cross-build、lifetime、类型注册与 Apple 链接修复</td><td>扩大 ABI/寿命矩阵</td></tr>
+</tbody></table>
+
+<h2 id="freecad-assembly-自动化与-api-插件变化">FreeCAD Assembly 自动化与 API/插件变化</h2>
+<p><a href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.18" target="_blank" rel="noopener noreferrer">weekly-2026.11.18</a> 于 11 月 18 日发布，官方仍明确其为用于测试修复、回归和新功能的 bleeding-edge 预发布，不适合生产。它是本周唯一新的 FreeCAD 发布信号，但不能替代当前主线的回归验证。</p>
+<p><a href="https://github.com/FreeCAD/FreeCAD/pull/33171" target="_blank" rel="noopener noreferrer">PR #33171</a> 为 <code>Assembly_CreateBom</code> 增加活动文档前置条件：3 行新增、1 行删除、单文件变更。它修复无活动文档时命令上下文错误，但没有性能或大型 BOM benchmark；自动化应明确区分“存在活动文档”与“存在活动 Assembly”，并验证关闭最后一个文档、切换文档和命令重入。</p>
+<p><a href="https://github.com/FreeCAD/FreeCAD/pull/34065" target="_blank" rel="noopener noreferrer">PR #34065</a> 修复 Rigid Group joint 的 <code>AttributeError</code>，同样是 3 行新增、1 行删除。补丁规模小并不代表风险小：应覆盖空选择、单对象、多对象、跨文档 Link、重复成员、Cancel/OK、保存重开和撤销/重做，且比较约束对象属性而非只看 GUI 是否报错。</p>
+<p><a href="https://github.com/FreeCAD/FreeCAD/pull/34440" target="_blank" rel="noopener noreferrer">PR #34440</a> 是本周对自动化影响最大的主线变更：FreeCAD 被导入为 Python 模块时不再安装自身 signal handlers。变更涉及 10 个文件、284 行新增，并声明 Windows 构建和 8 个聚焦测试通过。它解决宿主应用的 SIGINT/SIGTERM 所有权问题，但仍是开发变更；需要在 Windows/Linux、console/GUI、主线程/工作线程和异常退出上复现。</p>
+<p><a href="https://github.com/FreeCAD/FreeCAD/pull/33212" target="_blank" rel="noopener noreferrer">PR #33212</a> 让 GUI 跳过未修改文档的保存以避免性能损失，改动 56/24 行。作者没有给出墙钟或内存数字，不能写成“已提速”；建议对 100–1,000 个 Link/文档的批量保存记录耗时、文件 hash、transaction count 和 dirty flag，确认不会漏写由外部引用触发的有效变化。</p>
+<p class="evidence">状态区分：weekly 是官方预发布；上述 PR 均为已合并开发变更，不等于稳定版保证。本周未发现新的 Assembly 正式插件/API 版本。</p>
+
+<h2 id="iga-cad-分析一体化">IGA / CAD–分析一体化</h2>
+<p><strong>本周无重要论文或正式版本变化。</strong>检索窗口固定为 2026-11-16 08:52 至 2026-11-23 08:47（Asia/Shanghai），覆盖 IGA/IBRA、trimmed/immersed IGA，NURBS、B-spline、T-spline、THB-spline、LR-spline，局部加密、参数域映射、切割单元、连续性、边界条件、积分与稳健性，以及结构动力学、壳/实体、接触、断裂、多物理场、拓扑优化、并行/GPU、预条件、ROM 与神经算子。arXiv 的最新 IGA 结果仍早于本窗口；GeoPDEs、PetIGA、tIGAr、igatools 未发现窗口内正式 release 或可核验的新 commit，不能拿旧 benchmark 冒充本周新闻。</p>
+<p>唯一值得记录的开发信号是 G+Smo <a href="https://github.com/gismo/gismo/pull/916" target="_blank" rel="noopener noreferrer">PR #916</a>：6 个文件、1,154 行新增、77 行删除，修复 <code>gsDofMapper</code>/<code>gsFeSolution</code> 在 shifted numbering、多分量、多 patch、coupling/elimination/tag 下的越界、错误 component index 与输出覆盖。新增单元测试覆盖 shift、多 component、coupling、elimination 与 tags；API 还改变 <code>inverseOnPatch()</code> 的 shifted global index 语义，并弃用若干接口。这是开发修复，不是性能提升或正式版本。</p>
+<table><thead><tr><th>验证轴</th><th>本周证据边界</th><th>FreeCAD 可复算实验</th></tr></thead><tbody>
+<tr><td>几何保真</td><td>没有新的 OCCT/STEP→IGA 量化结果</td><td>导出 degree、poles、knots、multiplicity、weights、u/v domain、trim/pcurve、wire orientation、seam 与 G0/G1/G2；控制点/节点矢量逐项 hash</td></tr>
+<tr><td>DOF/边界映射</td><td>G+Smo 修复表明 shifted/multi-component/multi-patch 可静默错映</td><td>位移-压力/热-结构双场；每 patch/component 断言 free/boundary/coupled/tagged index，比较消元前后反力和能量</td></tr>
+<tr><td>trim/切割稳健性</td><td>本周无新切割单元、条件数或积分时间数据</td><td>薄 sliver、切角、seam、近退化 trim；记录几何误差、条件数、积分点数、迭代数、墙钟和内存</td></tr>
+<tr><td>动力学/FEM 对照</td><td>本周无新 IGA 动力学 benchmark</td><td>同材料/BC/载荷下对 Gmsh+CalculiX：固有频率、MAC、反力、能量、收敛阶与 DOF</td></tr>
+</tbody></table>
+<p><strong>结论：</strong>当前不能宣称精确 OCCT B-Rep 已被某个 IGA 框架无损接收。最有价值的本周动作是把 DOF mapper 修复转成 FreeCAD 导出链的索引/边界断言，并继续用 Gmsh/CalculiX 传统 FEM 做独立对照。</p>
+
+<h2 id="ai-cad-cae" style="break-before:page;page-break-before:always">AI × CAD/CAE</h2>
+<p>本期优先筛选对 FreeCAD 动力学自动化可迁移、有量化验证且能设计复现实验的工作。所有数字均为作者报告；在固定 kernel、网格、材料、载荷、硬件和数据切分上复现前，不视为生产保证。</p>
+<table><thead><tr><th>工作/状态</th><th>方法、数据/benchmark 与量化</th><th>开放性、局限/失效模式</th><th>工作流影响与验证实验</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2611.26003" target="_blank" rel="noopener noreferrer">千参数工程部件 agentic redesign</a><br>预印本</td><td>GPT-6 Astra 通过约 1,650 个几何参数修改镁合金支架；每个候选重建 CAD、网格并做大变形塑性/接触，预算含初始设计共 15 次、约 2 h/solve。目标为 crown strain 的 90th percentile；clean run 降低 32%，Tosca 同预算先降 10% 后停滞。较早候选在独立全周期 crimping+damage 模型中仍降低应变 14%、最严重位置损伤降低 63%。</td><td>几何参数化、工具、prompt、记录“可按合理请求提供”，仿真依赖商业 Abaqus/Tosca；clean run 35 h，支架只跑一个模型两次，run-to-run 方差未知。参数化限定可搜索设计空间；完整全周期只复算一个候选。风险中高，证据中。</td><td>迁移为 FreeCAD Spreadsheet/PartDesign 参数与 CalculiX loop；固定 15 次预算，保存每轮 FCStd/STEP/INP/FRD。最终候选用更细网格、不同接触罚因子和完整载荷历程复算；与 Bayesian/COBYLA/形状优化共同预算比较。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.24681" target="_blank" rel="noopener noreferrer">DrawScore</a><br>预印本；代码开放</td><td>OCCT 把候选/真值投影为三正交视图的可见/隐藏曲线，沿曲线用饱和高斯惩罚。1,188 个 6 种 agent 配置输出中，1,007 个 IoU≥0.95 的模型仍有 190 个（18.9%）DrawScore＜0.95。106,220 个 DeepCAD SFT、6,407 个 Fusion360 RL、153 个 held-out 模型上，DrawScore reward 将 valid 75.2%→89.5%，IoU 0.338→0.445，DrawScore 0.242→0.272。</td><td><a href="https://github.com/UESTC-Simon/DrawScore" target="_blank" rel="noopener noreferrer">代码公开</a>。三视图无法唯一确定内部阶梯孔/腔体；test-time selection 假设矢量图纸，且多方向 hidden-line removal 比传统 metric 慢。需 section view 与工程语义补充。风险中，证据中高。</td><td>直接接 FreeCAD/OCCT HLR；用 hole/slot/fillet/JCS mating face 的小特征变体做 35+ controlled cases。门禁同时要求 DrawScore、CADTests/拓扑断言、体积/质心、装配约束与 solver response，避免“图纸像但不可装配”。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.25130" target="_blank" rel="noopener noreferrer">弹性波 TI-DeepONet + FNO</a><br>预印本</td><td>RK4 嵌入的 DeepONet 推进速度场，FNO 学残差修正；4 类四层土柱，深度 50/280 m、0.5–6 Hz 激励，外推到训练时域 2 倍。全窗口 peak-normalized RMSE 为 0.53%–2.31%，外推段 0.61%–2.82%。</td><td> rollout 持续输入参考应力场与激励，因此不是自主耦合速度-应力预测；只覆盖层状 1D 空间变化，未见明确代码/数据链接。长期相位误差和 OOD 层序仍是主要风险。风险中高，证据中。</td><td>只迁移到已知载荷/参考应力条件下的预览与 ROM；对 FreeCAD 梁/壳波动问题检查相位、能量、边界反射和频谱，而非只报归一化 RMSE。移除参考应力后必须单独评估。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.26551" target="_blank" rel="noopener noreferrer">GraphEP irregular-mesh benchmark</a><br>预印本/工作坊</td><td>将 732 次左心室仿真、20 个解剖体、健康/瘢痕与多 pacing 方案转为 PyTorch Geometric 全场轨迹；比较局部 message passing、global neural operator、多尺度 HGT 和 physiology-informed HGT-Lag/GAP2ODE。论文报告生理结构模型在互补指标上领先。</td><td>摘要未给足具体误差、推理时间和公开仓库位置，当前不能支持性能宣称；领域与材料/载荷机制高度专用。风险中高，证据低–中。</td><td>可借鉴数据 provenance：每个 mesh 保存 geometry、material、stimulation/load、connectivity 与 derived targets。进入 FreeCAD 前先要求完整数值表、代码/数据许可证和跨拓扑划分。</td></tr>
+</tbody></table>
+<p><strong>范围覆盖判断：</strong>Text-to-CAD、programmatic CAD、CAD copilot、agentic CAD、约束求解、可验证装配、几何理解/修复、自动参数化、拓扑优化、AI 辅助网格、边界条件/载荷识别、参数标定、solver acceleration、ROM、surrogate、PINN、neural operator、digital twin、后处理和异常检测均纳入检索。本周合格新增集中在 agentic CAD/CAE、自动参数化、几何验证、surrogate/neural operator 与仿真数据系统；约束求解、可验证装配、几何修复、拓扑优化、AI 网格、BC/载荷识别、参数标定、PINN、digital twin 与异常检测没有同时满足窗口、量化、开放性和 FreeCAD 可迁移性门槛的新条目，明确记为<strong>本周无重要变化</strong>。</p>
+
+<h2 id="catia-与-rhino-step-3dm-互操作">CATIA 与 Rhino / STEP / 3DM 互操作</h2>
+<p>CATIA/商业产品侧未发现窗口内可核验的公开 release、接口变更或工程 benchmark，记为<strong>本周无重要变化</strong>；商业宣传不作为技术证据。rhino3dm 主线出现 <a href="https://github.com/mcneel/rhino3dm/commit/ac29ceb5c4569b8bafcef29355658deb93307588" target="_blank" rel="noopener noreferrer">9.2.0-beta.1 commit</a>，但 GitHub releases/tags 中没有对应正式发布记录，因此按 beta 开发信号处理。</p>
+<p><a href="https://github.com/mcneel/rhino3dm/commit/0ef98a1afe18f89ab1cdc1ce34a7196a64172c2e" target="_blank" rel="noopener noreferrer">bindings 修复</a>允许设置 unit systems，处理 null sequences，避免删除 borrowed results/tables，并调整 table 生命周期；另有 SubD UV mapping 提取测试。对 FreeCAD→3DM/STEP 的风险主要是所有权、单位和 SubD/NURBS 语义，而非只看文件能否打开。验收应比较 unit scale、layer/object attributes、instance transform、NURBS degree/poles/knots/weights、trim/pcurve、BRep orientation、SubD UV 和显示网格 hash。</p>
+
+<h2 id="gmsh-与-meshio">Gmsh 与 meshio</h2>
+<p>Gmsh 官方稳定版仍为 <a href="https://gmsh.info/" target="_blank" rel="noopener noreferrer">4.15.2（2026-03-24）</a>；本周无正式 release，以下均为主线开发提交。11 月 17 日的 <a href="https://github.com/live-clones/gmsh/commit/184532bc" target="_blank" rel="noopener noreferrer">STEP 颜色修复</a>改为从 XCAF shape tool 查询 sub-shape 颜色，并新增带命名/着色面的 solid/open-shell STEP 测试；这直接服务于 FreeCAD 材料/边界组追踪，但不证明名称、trim 或连续性保真。</p>
+<p>11 月 20–22 日的一组提交系统性处理拓扑语义：<a href="https://github.com/live-clones/gmsh/commit/0c5aee01" target="_blank" rel="noopener noreferrer">重写 OCC shape healing</a>以保留退化边、体和边界实体；<a href="https://github.com/live-clones/gmsh/commit/b7715d37" target="_blank" rel="noopener noreferrer">healShapes 保留 physical groups/mesh constraints</a>；<a href="https://github.com/live-clones/gmsh/commit/75339627" target="_blank" rel="noopener noreferrer">OCC transform 保留边界实体 tag</a>；布尔/分割路径还补了 physical group、periodicity 和方向。它们没有统一量化 benchmark，应用前必须用业务 ID 和几何/网格 hash 独立复现。</p>
+<p>网格侧新增 <a href="https://github.com/live-clones/gmsh/commit/27f04052" target="_blank" rel="noopener noreferrer"><code>mesh/setMetricCallback</code></a> 以回调指定各向异性度量；<a href="https://github.com/live-clones/gmsh/commit/b5a790b7" target="_blank" rel="noopener noreferrer"><code>Mesh.PartitionPeriodic</code></a> 使周期边界两侧元素成对分区；<a href="https://github.com/live-clones/gmsh/commit/f13f74eb" target="_blank" rel="noopener noreferrer"><code>mesh/merge</code></a> 可部分读取带 ghost cells 的 partitioned MSH4；高阶优化还增加确定性排序。验证应覆盖 metric SPD/尺度、周期 pair、ghost、partition subset、canonical numbering 与多次运行 hash。</p>
+<p>meshio 在固定窗口内未发现 commit 或 release，记为<strong>本周无重要变化</strong>。不要假设它已经支持上述 Gmsh 新语义；应对 MSH4→VTK/XDMF/INP 的 physical tags、periodic pairs、polyhedron/高阶 connectivity 做显式 round-trip。</p>
+
+<h2 id="vtk-与-paraview">VTK 与 ParaView</h2>
+<p>VTK/ParaView 本周没有新的正式 release。VTK 主线的 <a href="https://github.com/Kitware/VTK/commit/0888434e" target="_blank" rel="noopener noreferrer">分布式单文件 VTKHDF PolyData writer</a> 扩展了前期 UnstructuredGrid/polyhedron 路径，并修复 ranks/subfiles array 不一致时可能 hang 的问题；另有分布式 overlapping AMR blanking/read tests。它们是开发变化，不包含统一墙钟、吞吐或峰值内存结果。</p>
+<p>CellGrid 路径新增 <a href="https://github.com/Kitware/VTK/commit/d41406ea" target="_blank" rel="noopener noreferrer"><code>vtkCellGridIsocontour</code></a>，同时改进 requested-cell transcription、scalar gradient 和 static locator overflow。ParaView 主线为 Clip、Slice、Threshold、Glyph 增加可中断检查，并改进 HyperTreeGrid block color/opacity。对动力学后处理的最小测试是：1/2/4 ranks 输出相同 arrays/cells/ghosts；多 time step 重开一致；中断后无坏文件；polyhedron face orientation、cell volume 与 array association 不变。</p>
+
+<h2 id="calculix-与-abaqus-compatible-流程">CalculiX 与 Abaqus-compatible 流程</h2>
+<p><strong>本周无重要变化。</strong>CalculiX 作者仓库在窗口内没有新 commit，官网也没有新的正式 release；不能用上期开发提交充当本周新闻。工作流继续固定已验证 ccx 二进制、编译器和 BLAS/Spooles 组合，保存 INP/FRD/DAT 与哈希，并以 Abaqus-compatible 关键字白名单控制材料、接触、步类型、幅值与输出请求。</p>
+<p>本期 AI 设计论文依赖 Abaqus/Tosca，不能直接等同于 CalculiX 可复现。迁移实验必须先建立单元级 deck 对照（塑性、接触、large deformation），再比较反力、塑性功、接触能、90th-percentile strain 与网格加密；若 keyword 或材料积分不等价，应把差异作为模型不确定性而不是 agent 性能。</p>
+
+<h2 id="python-cpp-pybind11-abi">Python / C++ / pybind11 / ABI</h2>
+<p>pybind11 本周没有正式 release，稳定版仍早于窗口；主线集中修复生命周期、free-threading 与交叉构建。<a href="https://github.com/pybind/pybind11/commit/4bfbc343" target="_blank" rel="noopener noreferrer">type_info registration</a> 先完成写入再发布，<a href="https://github.com/pybind/pybind11/commit/26637949" target="_blank" rel="noopener noreferrer">module import</a> 不再持有 <code>std::mutex</code>，并修复 tuple/STL caster 引用存活、smart_holder <code>keep_alive</code>、free-threaded cross build 和非 canonical SciPy sparse matrix。11 月 23 日窗口截止前还合并 Apple 平台 <code>FindPython</code> 不把 SHARED modules 链到 libpython 的修复。</p>
+<p>这些变更说明 ABI 通过不等于对象寿命正确。FreeCAD 插件矩阵应覆盖内置 CPython、普通/free-threaded、Release/Debug、NumPy/SciPy、跨模块类型、borrowed/owned object、exception translator、sub-interpreter、reload/unload、长时批处理与宿主 signal；每个组合记录 wheel tag、compiler/runtime、import trace 和崩溃转储。</p>
+
+<h2 id="决策与监控清单">决策与监控清单</h2>
+<table><thead><tr><th>门禁</th><th>最小实验</th><th>通过标准</th><th>风险/置信度</th></tr></thead><tbody>
+<tr><td>FreeCAD 宿主/Assembly</td><td>module signals、BOM、Rigid Group、保存重开</td><td>宿主信号归属正确；引用/JCS/BOM/残差无漂移</td><td class="risk-high">高风险；证据高</td></tr>
+<tr><td>OCCT/STEP→Gmsh</td><td>颜色、名称、tag、group、periodic、heal/boolean</td><td>业务 ID/方向/组/网格/求解量可追踪</td><td class="risk-high">开发密集；证据中</td></tr>
+<tr><td>IGA DOF/BC</td><td>shifted multi-component multi-patch</td><td>索引断言、反力、能量与消元前后等价</td><td class="risk-mid">开发修复；证据中</td></tr>
+<tr><td>Agentic redesign</td><td>15-solve budget + 独立高保真复算</td><td>收益在细网格/全周期仍成立；失败候选可追踪</td><td class="risk-high">预印本；复现受限</td></tr>
+<tr><td>CAD 几何验证</td><td>DrawScore + topology + assembly + solver</td><td>小特征、内部结构、装配界面和响应均通过</td><td>代码开放；置信度中高</td></tr>
+<tr><td>VTKHDF/MPI</td><td>多 rank/多 time step/中断</td><td>无 hang/坏文件；拓扑、数组、ghost 一致</td><td class="risk-mid">开发中；证据中</td></tr>
+<tr><td>pybind11 ABI/寿命</td><td>free-thread/caster/holder/import/unload</td><td>无死锁、UAF、类型重复或宿主信号冲突</td><td class="risk-high">开发中；证据中</td></tr>
+</tbody></table>
+
+<h2 id="来源与证据边界">来源与证据边界</h2>
+<p>本期以 2026-11-23 08:47（Asia/Shanghai）为截止，联网核对过去 7 天内 FreeCAD、Gmsh、meshio、VTK、ParaView、CalculiX、pybind11、rhino3dm、G+Smo、GeoPDEs、PetIGA、tIGAr 与 igatools 的官方 release、PR、commit 与 issue，并阅读 arXiv 原文/HTML及公开代码说明。FreeCAD weekly 是官方预发布；FreeCAD/Gmsh/VTK/ParaView/pybind11/rhino3dm/G+Smo 条目均为开发状态；AI 论文均按预印本或工作坊稿处理；CATIA、meshio、CalculiX 与主要 IGA 框架正式版本明确记录“本周无重要变化”。所有作者报告的性能、准确率与加速在 FreeCAD–OCCT–Gmsh–CalculiX–VTK 目标链复现前都不是生产保证。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="mailto:undefined">Qzl</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://qizl19.github.io/p/a99d7b1c.html">https://qizl19.github.io/p/a99d7b1c.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://qizl19.github.io" target="_blank">Qzl's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/CAD-CAE/">CAD/CAE</a></div><div class="post_share"><div class="social-share" data-image="/p/a99d7b1c/cad-cae-weekly-cover-2026-11-23.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/social-share.js/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/social-share.js/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-right"><a href="/p/d4c3bc9f.html"><img class="next-cover" src="/p/d4c3bc9f/cad-cae-weekly-cover-2026-11-16.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">CAD/CAE 生态周报｜2026-11-16</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://pic3.zhimg.com/80/v2-94d674932a8c0f4a6cccc1b7a158c21a_720w.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Qzl</div><div class="author-info__description">行胜于言</div></div><div class="card-info-data is-center"><div class="card-info-data-item"><a href="/archives/"><div class="headline">文章</div><div class="length-num">65</div></a></div><div class="card-info-data-item"><a href="/tags/"><div class="headline">标签</div><div class="length-num">4</div></a></div><div class="card-info-data-item"><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/qizl19"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/qizl19" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:1073472023@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E6%91%98%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">执行摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E5%91%A8%E6%9C%80%E4%BC%98%E5%85%88%E7%9A%84-3-%E9%A1%B9%E8%A1%8C%E5%8A%A8"><span class="toc-number">2.</span> <span class="toc-text">本周最优先的 3 项行动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E5%91%A8%E6%80%81%E5%8A%BF%E6%80%BB%E8%A7%88"><span class="toc-number">3.</span> <span class="toc-text">本周态势总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#freecad-assembly-%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%8E-api-%E6%8F%92%E4%BB%B6%E5%8F%98%E5%8C%96"><span class="toc-number">4.</span> <span class="toc-text">FreeCAD Assembly 自动化与 API/插件变化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#iga-cad-%E5%88%86%E6%9E%90%E4%B8%80%E4%BD%93%E5%8C%96"><span class="toc-number">5.</span> <span class="toc-text">IGA / CAD–分析一体化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ai-cad-cae"><span class="toc-number">6.</span> <span class="toc-text">AI × CAD/CAE</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#catia-%E4%B8%8E-rhino-step-3dm-%E4%BA%92%E6%93%8D%E4%BD%9C"><span class="toc-number">7.</span> <span class="toc-text">CATIA 与 Rhino / STEP / 3DM 互操作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#gmsh-%E4%B8%8E-meshio"><span class="toc-number">8.</span> <span class="toc-text">Gmsh 与 meshio</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#vtk-%E4%B8%8E-paraview"><span class="toc-number">9.</span> <span class="toc-text">VTK 与 ParaView</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#calculix-%E4%B8%8E-abaqus-compatible-%E6%B5%81%E7%A8%8B"><span class="toc-number">10.</span> <span class="toc-text">CalculiX 与 Abaqus-compatible 流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#python-cpp-pybind11-abi"><span class="toc-number">11.</span> <span class="toc-text">Python / C++ / pybind11 / ABI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%B3%E7%AD%96%E4%B8%8E%E7%9B%91%E6%8E%A7%E6%B8%85%E5%8D%95"><span class="toc-number">12.</span> <span class="toc-text">决策与监控清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%BE%B9%E7%95%8C"><span class="toc-number">13.</span> <span class="toc-text">来源与证据边界</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/p/a99d7b1c.html" title="CAD/CAE 生态周报｜2026-11-23"><img src="/p/a99d7b1c/cad-cae-weekly-cover-2026-11-23.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CAD/CAE 生态周报｜2026-11-23"></a><div class="content"><a class="title" href="/p/a99d7b1c.html" title="CAD/CAE 生态周报｜2026-11-23">CAD/CAE 生态周报｜2026-11-23</a><time datetime="2026-11-23T01:00:00.000Z" title="发表于 2026-11-23 09:00:00">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/p/d4c3bc9f.html" title="CAD/CAE 生态周报｜2026-11-16"><img src="/p/d4c3bc9f/cad-cae-weekly-cover-2026-11-16.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CAD/CAE 生态周报｜2026-11-16"></a><div class="content"><a class="title" href="/p/d4c3bc9f.html" title="CAD/CAE 生态周报｜2026-11-16">CAD/CAE 生态周报｜2026-11-16</a><time datetime="2026-11-16T01:00:00.000Z" title="发表于 2026-11-16 09:00:00">2026-11-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/p/df5582bd.html" title="CAD/CAE 生态周报｜2026-11-09"><img src="/p/df5582bd/cad-cae-weekly-cover-2026-11-09.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CAD/CAE 生态周报｜2026-11-09"></a><div class="content"><a class="title" href="/p/df5582bd.html" title="CAD/CAE 生态周报｜2026-11-09">CAD/CAE 生态周报｜2026-11-09</a><time datetime="2026-11-09T01:00:00.000Z" title="发表于 2026-11-09 09:00:00">2026-11-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/p/57652dd7.html" title="CAD/CAE 生态周报｜2026-11-02"><img src="/p/57652dd7/cad-cae-weekly-cover-2026-11-02.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CAD/CAE 生态周报｜2026-11-02"></a><div class="content"><a class="title" href="/p/57652dd7.html" title="CAD/CAE 生态周报｜2026-11-02">CAD/CAE 生态周报｜2026-11-02</a><time datetime="2026-11-02T01:00:00.000Z" title="发表于 2026-11-02 09:00:00">2026-11-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/p/e732294c.html" title="空客A320neo"><img src="/p/e732294c/china-southern.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="空客A320neo"></a><div class="content"><a class="title" href="/p/e732294c.html" title="空客A320neo">空客A320neo</a><time datetime="2026-10-31T01:00:00.000Z" title="发表于 2026-10-31 09:00:00">2026-10-31</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2022 By Qzl</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">本地搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><script src="/js/search/local-search.js"></script><script>var preloader = {
+  endLoading: () => {
+    document.body.style.overflow = 'auto';
+    document.getElementById('loading-box').classList.add("loaded")
+  },
+  initLoading: () => {
+    document.body.style.overflow = '';
+    document.getElementById('loading-box').classList.remove("loaded")
+
+  }
+}
+window.addEventListener('load',preloader.endLoading())</script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.2
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container:not\([display]\)').forEach(node => {
+            const target = node.parentNode
+            if (target.nodeName.toLowerCase() === 'li') {
+              target.parentNode.classList.add('has-jax')
+            } else {
+              target.classList.add('has-jax')
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typeset()
+}</script></div><script src="/js/timing.js"></script><script src="https://widget.qweather.net/simple/static/js/he-simple-common.js?v=2.0"></script><script async src="/js/weather.js"></script><script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script><script src="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-card-history/baiduhistory/js/main.js"></script><script src="/js/grayscale.js"></script><canvas class="fireworks" mobile="true"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><!-- hexo injector body_end start --><script data-pjax>function history_calendar_injector_config(){
+                var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+                var item_html = '<div class="card-widget card-history"><div class="card-content"><div class="item-headline"><i class="fas fa-clock fa-spin"></i><span>那年今日</span></div><div id="history-baidu" style="height: 100px;overflow: hidden"><div class="history_swiper-container" id="history-container" style="width: 100%;height: 100%"><div class="swiper-wrapper" id="history_container_wrapper" style="height:20px"></div></div></div></div>';
+                console.log('已挂载history_calendar')
+                // parent_div_git.innerHTML=item_html+parent_div_git.innerHTML // 无报错，但不影响使用(支持pjax跳转)
+                parent_div_git.insertAdjacentHTML("afterbegin",item_html) // 有报错，但不影响使用(支持pjax跳转)
+            }if( document.getElementsByClassName('sticky_layout')[0] && (location.pathname ==='all'|| 'all' ==='all')){
+
+            history_calendar_injector_config()
+        } </script><script data-pjax  src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script><script data-pjax src="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-card-history/baiduhistory/js/main.js"></script><script data-pjax>
+  function butterfly_footer_beautify_injector_config(){
+    var parent_div_git = document.getElementById('footer-wrap');
+    var item_html = '<div id="workboard"></div><div id="ghbdages" style="overflow:hidden;max-height:90px;height:auto;text-align:center;margin-top:10px"><div class="swiper-wrapper"><div class="swiper-slide"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" title="博客框架为Hexo_v5.4.0"><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" alt=""/></a><a class="github-badge" target="_blank" href="https://butterfly.js.org/" style="margin-inline:5px" title="主题版本Butterfly_v3.8.2"><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" alt=""/></a><a class="github-badge" target="_blank" href="https://www.jsdelivr.com/" style="margin-inline:5px" title="本站使用JsDelivr为静态资源提供CDN加速"><img src="https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&amp;logo=jsDelivr" alt=""/></a></div><div class="swiper-slide"><a class="github-badge" target="_blank" href="https://vercel.com/" style="margin-inline:5px" title="本站采用双线部署，默认线路托管于Vercel"><img src="https://img.shields.io/badge/Hosted-Vercel-brightgreen?style=flat&amp;logo=Vercel" alt=""/></a><a class="github-badge" target="_blank" href="https://vercel.com/" style="margin-inline:5px" title="本站采用双线部署，联通线路托管于Coding"><img src="https://img.shields.io/badge/Hosted-Coding-0cedbe?style=flat&amp;logo=Codio" alt=""/></a><a class="github-badge" target="_blank" href="https://github.com/" style="margin-inline:5px" title="本站项目由Gtihub托管"><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" alt=""/></a></div><div class="swiper-slide"><a class="github-badge" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris" alt=""/></a></div></div></div><style>a.github-badge:hover:before {display:none}</style>';
+    console.log('已挂载butterfly_footer_beautify')
+    parent_div_git.insertAdjacentHTML("beforeend",item_html)
+    }
+  var elist = 'null'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_footer_beautify_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_footer_beautify_injector_config();
+  }
+  </script><script async src="/js/runtime.js"></script><script defer src="https://cdn.jsdelivr.net/npm/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://cdn.jsdelivr.net/npm/hexo-butterfly-footer-beautify/lib/swiperbdage_init_js.min.js"></script><!-- hexo injector body_end end --><script>
+            window.imageLazyLoadSetting = {
+                isSPA: false,
+                preloadRatio: 1,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(n){n.imageLazyLoadSetting.processImages=o;var e=n.imageLazyLoadSetting.isSPA,i=n.imageLazyLoadSetting.preloadRatio||1,r=Array.prototype.slice.call(document.querySelectorAll("img[data-original]"));function o(){e&&(r=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")));for(var t,a=0;a<r.length;a++)0<=(t=(t=r[a]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(n.innerHeight*i||document.documentElement.clientHeight*i)&&function(){var t,e,n,i,o=r[a];t=o,e=function(){r=r.filter(function(t){return o!==t})},n=new Image,i=t.getAttribute("data-original"),n.onload=function(){t.src=i,e&&e()},t.src!==i&&(n.src=i)}()}o(),n.addEventListener("scroll",function(){var t,e;t=o,e=n,clearTimeout(t.tId),t.tId=setTimeout(function(){t.call(e)},500)})}(this);</script></body></html>
