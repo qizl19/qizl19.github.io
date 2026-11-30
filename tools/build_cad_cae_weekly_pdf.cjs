@@ -37,8 +37,8 @@ body {
   margin: 0;
   color: #182433;
   font-family: "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
-  font-size: 9.6pt;
-  line-height: 1.72;
+  font-size: 9.4pt;
+  line-height: 1.66;
 }
 .cover {
   min-height: 260mm;
@@ -61,7 +61,7 @@ body {
 .article > p:first-of-type,
 .article > p:nth-of-type(2) { display: none; }
 h2 {
-  margin: 9mm 0 3mm;
+  margin: 7mm 0 3mm;
   padding: 2.4mm 3.2mm;
   color: #0a3458;
   font-size: 17pt;
@@ -71,9 +71,9 @@ h2 {
   break-after: avoid;
 }
 h3 { margin: 6mm 0 2mm; color: #145b86; font-size: 12.5pt; break-after: avoid; }
-p { margin: 0 0 3mm; text-align: justify; orphans: 3; widows: 3; }
+p { margin: 0 0 2.5mm; text-align: justify; orphans: 3; widows: 3; }
 blockquote {
-  margin: 3mm 0 5mm;
+  margin: 2.5mm 0 4mm;
   padding: 4mm 5mm;
   background: #eef7fb;
   border-left: 1.4mm solid #2b9ed8;
@@ -129,7 +129,7 @@ strong { color: #112d43; }
   <span class="badge">FreeCAD · AI × CAD/CAE · VTK · CalculiX · Python/C++</span>
 </section>
 <main class="article">${article}</main>
-<p class="note">本报告为截至 ${date} 09:00（Asia/Shanghai）的公开资料技术简报。开发提交、预印本与稳定发布已在正文中分开标注；所有 AI 结论均需在目标工作流中复算验证。</p>
+<p class="note">本报告检索窗口为 ${post.window}。开发提交、预印本与稳定发布已在正文中分开标注；所有 AI 结论均需在目标工作流中复算验证。</p>
 </body>
 </html>`;
 

@@ -1,5 +1,31 @@
 [
   {
+    "postId": "3c6543e4",
+    "slug": "cad-cae-weekly-2026-11-30",
+    "title": "CAD/CAE 生态周报｜2026-11-30",
+    "subtitle": "面向 FreeCAD 动力学自动化工作流",
+    "date": "2026-11-30",
+    "window": "2026-11-23 16:29 至 2026-11-30 16:29（Asia/Shanghai）",
+    "heroImage": "/p/3c6543e4/cad-cae-weekly-cover-2026-11-30.webp",
+    "summary": "本期聚焦 FreeCAD 26.3 RC3 的装配状态门禁、CutIGA/GeoPDEs 的几何到分析证据边界，以及可重放 CAD evaluator 与可证明求解证书。",
+    "contentFile": "data/cad-cae-weekly/2026-11-30.html",
+    "headings": [
+      {"id": "执行摘要", "title": "执行摘要"},
+      {"id": "本周最优先的-3-项行动", "title": "本周最优先的 3 项行动"},
+      {"id": "本周态势总览", "title": "本周态势总览"},
+      {"id": "freecad-assembly-自动化与-api-插件变化", "title": "FreeCAD Assembly 自动化与 API/插件变化"},
+      {"id": "iga-cad-分析一体化", "title": "IGA / CAD-分析一体化"},
+      {"id": "ai-cad-cae", "title": "AI × CAD/CAE"},
+      {"id": "catia-与-rhino-step-3dm-互操作", "title": "CATIA 与 Rhino / STEP / 3DM 互操作"},
+      {"id": "gmsh-与-meshio", "title": "Gmsh 与 meshio"},
+      {"id": "vtk-与-paraview", "title": "VTK 与 ParaView"},
+      {"id": "calculix-与-abaqus-compatible-流程", "title": "CalculiX 与 Abaqus-compatible 流程"},
+      {"id": "python-cpp-pybind11-abi", "title": "Python / C++ / pybind11 / ABI"},
+      {"id": "决策与监控清单", "title": "决策与监控清单"},
+      {"id": "来源与证据边界", "title": "来源与证据边界"}
+    ]
+  },
+  {
     "postId": "a99d7b1c",
     "slug": "cad-cae-weekly-2026-11-23",
     "title": "CAD/CAE 生态周报｜2026-11-23",
