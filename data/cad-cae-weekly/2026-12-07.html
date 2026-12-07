@@ -1,0 +1,86 @@
+<style>#article-container table{width:100%;border-collapse:collapse;margin:1rem 0}#article-container th,#article-container td{border:1px solid #d8dee9;padding:.58rem;vertical-align:top}#article-container th{background:#eef4f8}#article-container code{white-space:normal;overflow-wrap:anywhere}#article-container .risk-high{color:#9b1c1c;font-weight:700}#article-container .risk-mid{color:#8a5800;font-weight:700}#article-container .evidence{font-size:.94em;color:#415466}@media(max-width:768px){#article-container table{display:block;width:100%!important;max-width:100%!important;overflow-x:auto;box-sizing:border-box}#article-container th,#article-container td{min-width:7em;overflow-wrap:anywhere}}</style>
+<p><strong>定位：</strong>面向 FreeCAD 动力学自动化工作流。</p>
+
+<h2 id="执行摘要">执行摘要</h2>
+<blockquote><p><strong>本周最重要的变化，是 FreeCAD 26.3 从候选版转为正式稳定版，但“稳定标签”不能替代自动化状态验收。</strong><a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank" rel="noopener noreferrer">FreeCAD 26.3</a> 于 12 月 3 日发布，Assembly 正式包含快照、Rigid Group、LinkArray、仿真视频导出和无接地组件拖动，FEM 默认启用重构后的 CalculiX 求解器并加入自动六面体网格细化。与此同时，正式版当日出现 <a href="https://github.com/FreeCAD/FreeCAD/issues/34788" target="_blank" rel="noopener noreferrer">Assembly 仿真在 Recompute 后停止</a>的问题信号，说明无人值守动力学链仍必须保存关节引用、实例 Placement、自由度、残差和重算前后状态。</p><p>AI 与 CAD/CAE 的新证据高度一致：VLM/LLM 可以提出候选，但不能独自决定是否接受。<a href="https://arxiv.org/abs/2612.02631" target="_blank" rel="noopener noreferrer">VISTA-CAD</a> 用确定性多视图评分约束 CAD 编辑，在 NopSCADlib-485 上将体素 IoU 从 0.4387 提到 0.5656；VLM 直接判定反而比确定性平均分低 0.043。<a href="https://arxiv.org/abs/2612.05143" target="_blank" rel="noopener noreferrer">COMICA</a> 把 2D CAD 表示为层次树加约束集，再由微分约束求解器收敛，离线失败率从 31.7% 降到 19.3%，用户成功设计耗时约降 20%。这两项都支持 FreeCAD agent 采用“模型提案 - OCCT/Sketcher/Assembly/solver 确定性验收 - 失败回滚”的闭环。</p><p>IGA 侧的量化信号来自 12 月 3 日修订的 <a href="https://arxiv.org/abs/2607.06085" target="_blank" rel="noopener noreferrer">GeoPDEs/NURBS 电机 Pareto 优化</a>：6,787 自由度、46 个设计变量的非线性磁静力模型中，二阶延续法把每个 Pareto 点平均迭代从 41.8 降到 6.9、总耗时从 6 小时 45 分降到 4 小时 27 分；但单点从普通初值求解时二阶法反而由 53 分增至 1 小时 39 分。CalculiX 2.24 则出现多个可最小复现的静默错误报告，升级前必须加负向回归门禁。</p></blockquote>
+
+<h2 id="本周最优先的-3-项行动">本周最优先的 3 项行动</h2>
+<ol>
+<li><strong>建立 FreeCAD 26.3 基线包。</strong>用 1.1、26.3、weekly-2026.12.02 重放同一组装配：保存/重开、Recompute、仿真、快照、LinkArray、无接地拖动和视频导出；逐步记录 joint references、JCS、instance Placement、自由度、求解残差、帧数和文件哈希。</li>
+<li><strong>把 AI 验收器从生成器中拆出。</strong>候选脚本先由独立进程重放，再用 OCCT 有效性、体积/面积/Betti、特征尺寸、装配接口、约束残差、碰撞和多视图轮廓共同评分；任何单视图退化、拓扑变化或 solver certificate 失败都拒绝并回滚。</li>
+<li><strong>冻结 CalculiX 2.24 升级，先跑静默错误套件。</strong>至少覆盖 <code>*BOUNDARY</code> 的 1-11 DOF 范围、<code>*EL FILE, GLOBAL=NO</code> 与混合 <code>*ORIENTATION</code>、M3D4/M3D4R 显式自由落体、多 <code>*TIE</code> 搜索隔离；同时断言退出码、位移/反力、NaN/Inf 和局部坐标结果。</li>
+</ol>
+
+<h2 id="本周态势总览">本周态势总览</h2>
+<table><thead><tr><th>主题</th><th>本周状态</th><th>对工作流的判断</th></tr></thead><tbody>
+<tr><td>FreeCAD Assembly</td><td><strong>正式发布 + 问题信号</strong></td><td>26.3 可进入受控迁移；仿真/Recompute 状态仍需回归。</td></tr>
+<tr><td>IGA / CAD-分析</td><td><strong>预印本修订；量化结果</strong></td><td>二阶延续对邻近 Pareto 点有效，但不是任意初值下的免费加速。</td></tr>
+<tr><td>AI × CAD/CAE</td><td><strong>两篇预印本；代码/数据开放程度不同</strong></td><td>确定性验收和约束求解比 VLM 自评更可靠。</td></tr>
+<tr><td>Rhino / 3DM</td><td><strong>产品正式服务版本声明</strong></td><td>Rhino 9 SR1 修复 block transform/units；无 STEP/3DM 保真 benchmark。</td></tr>
+<tr><td>Gmsh / meshio</td><td><strong>本周无重要变化</strong></td><td>不把开发手册或旧 PR 当成发布；继续 round-trip 哈希。</td></tr>
+<tr><td>VTK / ParaView</td><td><strong>本周无正式 release</strong></td><td>主线活动继续；生产环境固定版本并保留 VTKHDF/MPI 门禁。</td></tr>
+<tr><td>CalculiX</td><td><strong>高风险社区问题信号</strong></td><td>2.24 多个 exit 0 静默错误需先复算，再决定升级。</td></tr>
+<tr><td>Python / C++ / ABI</td><td><strong>本周无重要正式变化</strong></td><td>FreeCAD 26.3 组合已含 Python 3.13/Qt 6.11/OCCT 8；插件需单独矩阵验证。</td></tr>
+</tbody></table>
+
+<h2 id="freecad-assembly-自动化与-api-插件变化">FreeCAD Assembly 自动化与 API/插件变化</h2>
+<p><a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank" rel="noopener noreferrer">26.3</a> 是正式 release，不再是 RC 或 weekly。官方列出的 Assembly 能力包括 Snapshots、Rigid Group joints、link arrays、simulation video export 和 dragging without a grounded component；Core 增加多文档并行编辑、每文档 task/undo-redo 栈及细粒度后台 recompute；Addon 可使用 1.0 内部引入的 topological naming API。FEM 则将重构后的 CalculiX solver 设为默认，并通过新 Gmsh refinements 支持自动六面体网格。官方也明确提示默认值和行为发生变化，应从新配置启动。</p>
+<p>对自动化最关键的反例来自 <a href="https://github.com/FreeCAD/FreeCAD/issues/34788" target="_blank" rel="noopener noreferrer">issue #34788</a>：在 26.3.0 Windows 构建上，Assembly simulation 运行时点击 Recompute 会停止 3D 动画；报告环境为 Python 3.13.18、Qt 6.11.3、VTK 9.7.0、OCC 8.0.2。它目前是待确认/待分诊的问题信号，不是已确认回归，也没有合并修复。最小验收应区分“动画停止”“求解器状态停止”“对象 Placement 被重算覆盖”三类故障，并在保存重开后再次检查。</p>
+<p><strong>迁移建议：</strong>将 26.3 作为候选生产基线，但不要直接替换现有版本。对每个装配用独立配置目录和固定 FCStd 副本执行：加载 - recompute - 启动仿真 - 中途 recompute - 停止 - 保存 - 重开 - 重跑；比较 ObjectId、SubElement、JCS axes、Placement matrix、joint type/limits、grounded state、LinkArray 展开实例、DOF 和每帧 hash。通过后再允许插件使用新的 toponaming API。</p>
+
+<h2 id="iga-cad-分析一体化">IGA / CAD–分析一体化</h2>
+<p><strong>检索边界：</strong>窗口内检索了 IGA、IBRA、trimmed/immersed/CutIGA、NURBS/B-spline/T-spline/THB/LR-spline、壳/实体/接触/断裂/多物理场、GPU/并行/预条件/ROM/神经算子，以及 G+Smo、GeoPDEs、PetIGA、tIGAr、igatools 的 release/commit。G+Smo 最新正式版仍为 v26.09.0，GeoPDEs 最新 release 仍是 11 月 28 日的 3.4.2；PetIGA、tIGAr、igatools 未发现窗口内正式 release。旧成果不作为本周新闻。</p>
+<table><thead><tr><th>证据</th><th>方法与量化</th><th>开放性、局限与风险</th><th>FreeCAD 可迁移实验</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2607.06085" target="_blank" rel="noopener noreferrer">电机 Pareto IGA v2</a><br>预印本修订，12 月 3 日</td><td>GeoPDEs + NURBS toolbox 建立 2D 非线性磁静力 PMSM；二次 NURBS、6,787 DOF，16 个几何参数 + 29 个控制点偏移 + 1 个电相位。普通单点优化：一阶 168 次/244 evaluations/53 min，二阶 63/101/99 min；二阶每步约 94 s，一阶约 19 s。Pareto 延续：一阶平均 41.8 次、6 h 45 min；二阶 6.9 次、4 h 27 min。</td><td>GeoPDEs 开源，论文给出公式、硬件和模型规模；但 fmincon/MATLAB、几何构造和完整复现包的开放性需逐项确认。只有 2D 磁静力、单一 PMSM；无 trim/cut-cell、接触、壳体动力学或 GPU 数据。二阶法从普通初值总时间更慢。风险中，证据中高。</td><td>从 OCCT 读取 degree、poles、knots、multiplicity、weights，构造相同 NURBS 参数化；对相邻设计点验证 Hessian/有限差分和 Jacobian 正性。以 Gmsh/传统 FEM 做 torque/energy 对照，并分别报告几何误差、DOF、迭代、墙钟、内存和参数域映射误差。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.40788" target="_blank" rel="noopener noreferrer">混合三角/四边形 C1 超光滑 IGA</a><br>11 月预印本，12 月更新信号</td><td>构造任意几何次数的混合三角/四边形曲面网格 C1 空间，并在顶点达到 C2；基函数按 vertex/edge/triangle/quadrilateral 分类且局部支撑。适合高阶壳与相场所需连续性讨论。</td><td>本周可核验的是更新与理论构造；未定位到面向 OCCT STEP trim 的误差、条件数、时间/内存或开源实现，因此不作性能结论。混合参数片与 CAD B-Rep 缝合仍是缺口。风险中高，证据中。</td><td>选带 C0/C1 seam 的 STEP 多 patch 壳，比较 OCCT continuity 判定与参数导数；分别用原始 patch、重参数化 patch 和传统壳 FEM，检查位移/频率/弯曲能及缝处应力跳变。</td></tr>
+</tbody></table>
+<p><strong>OCCT/STEP 保真门禁：</strong>对圆柱/圆锥/自由曲面/周期面/带孔 trim 的真值件同时保存 FCStd 与 STEP。逐 face 提取 NURBS degree、poles、knot vector、multiplicity、weights、u/v bounds、trim p-curves、orientation、seam 和邻面连续性；在参数域和物理域各取样，记录 Hausdorff/normal/curvature/trim-loop 误差。随后将同一几何送入 IGA 与 Gmsh/CalculiX，比较反力、能量、前 10 阶频率、收敛率、条件数、积分点数、cut-cell 最小体积分数、墙钟和内存。未完成这条证据链前，不把 STEP“可打开”视为 CAD-分析一体化。</p>
+
+<h2 id="ai-cad-cae">AI × CAD/CAE</h2>
+<table><thead><tr><th>工作</th><th>方法、数据与量化结果</th><th>开放性、局限/失效模式</th><th>工作流影响与验证实验</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2612.02631" target="_blank" rel="noopener noreferrer">VISTA-CAD</a><br>预印本；代码/审计文件开放</td><td>VLM 将图像/文本解析为带符号尺寸的中间表示并编译为 OpenSCAD/CadQuery；编辑只负责提案，固定相机的 silhouette/edge/appearance 评分负责接受。NopSCADlib-485：GPT-5.2 one-shot IoU 0.4387，完整系统 0.5656，CD 0.0746 降到 0.0429；ABC-100 上初始 0.4279，完整 refine 0.4174，无收益。BenchCAD-106 同一 GPT-5.6 Sol backbone 的 IoU-score 0.426→0.608，95% CI 的 paired gain 为 +0.116 至 +0.247。VLM comparator 比确定性平均分低 0.043。</td><td><a href="https://github.com/idelab-isu/VISTA-CAD" target="_blank" rel="noopener noreferrer">代码、生成程序、逐样本 audit 与 evaluator 公开</a>。成本约从 NopSCADlib 每件 0.5K tokens/IoU 0.439 增至 100K/0.566；30 件重复运行 mean IoU 跨度 0.044。多视图验收仍有 3D 回归，ABC refinement 无效；体素 IoU 对薄壁和孔洞敏感，且不是制造/装配正确性。风险中，证据高。</td><td>直接迁移“proposal 不做 judge”。FreeCAD 用 6-12 固定视图加 OCCT shape validity、体积/面积、Betti、feature dimensions、mating faces、JCS/DOF、collision 和 replay success。100 个 FCStd/STEP 分层集上报告每类通过率、worst-case regression、tokens、墙钟和人工审计。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.05143" target="_blank" rel="noopener noreferrer">COMICA</a><br>预印本；2D CAD</td><td>2,415 轮 human-human 数据显示 88.2% 指令只说明局部改动，却默认其他几何关系不被破坏。系统用 primitive/structure 层次树 + constraint set，VLM 输出 patch，微分约束求解器重对齐。两项用户研究 n=80，成功设计每件耗时约降 20%；离线失败率 GPT-6 Astra 从 31.7%→19.3%，Claude Opus 5.5 从 23.7%→12.2%。</td><td>arXiv 页面为 CC 许可，论文含详细 prompts；代码持久仓库与完整 mrCAD 数据许可需复核。任务是 2D 图形，不含 B-Rep、拓扑命名、3D 装配或求解器。用户研究规模有限；freehand grounding 仍难，约束集本身若错会把几何稳定地拉向错误状态。风险中，证据中高。</td><td>将 Sketcher/Assembly 编辑表示为“局部 patch + 显式不变量”：未提及的尺寸、约束、接口、实例姿态默认保持。实验比较 direct Python edit、self-correction、relation hints、constraint solver 四组，记录 over/under-constrained、unintended edit、solve residual、replay 和人工完成时间。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.06233" target="_blank" rel="noopener noreferrer">CADRoom3D</a><br>预印本；几何理解</td><td>单图共享场景特征同时做 CAD retrieval、9-DoF pose 和房间平面。ScanNet retrieval-aware alignment 21.0%→35.4%，camera-frustum plane AP 50.5%→69.6%；8 个对象图像推理 63 ms，不含分割。</td><td>项目页公开，但权重/训练代码是否完整开放需单独核验。对象来自数据库检索，不生成可编辑参数历史；室内 ScanNet 与机械装配域差距大，且 63 ms 排除上游 segmentation。风险高，证据中。</td><td>只迁移“共享场景几何 + 全局 pose 一致性”。对机械装配渲染/扫描输入，用已知 CAD 库检索后检查 mating interface、碰撞、尺度与闭环残差；不得把室内 alignment accuracy 当机械装配准确率。</td></tr>
+</tbody></table>
+<p><strong>范围覆盖判断：</strong>已检索 Text-to-CAD、programmatic CAD、CAD copilot、agentic CAD、约束求解、可验证装配、几何理解/修复、自动参数化、拓扑优化、AI 辅助网格、边界条件/载荷识别、参数标定、solver acceleration、ROM、surrogate model、PINN、neural operator、digital twin、后处理和异常检测。本周合格新增集中在 Text-to/programmatic CAD、CAD copilot、约束求解、几何理解和可验证编辑。拓扑优化、AI 网格、BC/载荷识别、参数标定、solver acceleration、ROM、PINN、digital twin、后处理/异常检测未同时满足窗口、量化、开放性和 FreeCAD 可迁移性门槛，记为<strong>本周无重要变化</strong>。<a href="https://arxiv.org/abs/2612.02102" target="_blank" rel="noopener noreferrer">PDE data-assimilation operator learning</a> 给出 Poisson/heat/wave/Stokes/Helmholtz 的理论误差界，但缺少可直接迁移到本工作流的速度/误差/开放 benchmark，本期只列为观察项。</p>
+
+<h2 id="catia-与-rhino-step-3dm-互操作">CATIA 与 Rhino / STEP / 3DM 互操作</h2>
+<p>CATIA 商业产品侧没有发现窗口内可公开核验、同时给出版本、几何保真与量化 benchmark 的 STEP/3DM 互操作变化，记为<strong>本周无重要变化</strong>；产品演示不作几何证据。</p>
+<p><a href="https://discourse.mcneel.com/t/rhino-9-service-release-available/225468" target="_blank" rel="noopener noreferrer">Rhino 9 Service Release 1</a> 于 12 月 4 日公告，版本 9.1.26314。与互操作最相关的修复包括：沿旋转 CPlane 缩放后的 block instance properties 不再错误显示 scale 1；编辑 mirrored block instance 的 Transform 不再移除 mirror；linked block 的 Export 菜单恢复；changing block units with Maintain object sizes 不再错误缩放实例。这是产品正式服务版本声明，但未给 STEP/3DM round-trip 的误差或性能 benchmark。</p>
+<p>rhino3dm 9.2 仍标为 beta，Python/JavaScript API 由 RhinoCommon 生成，项目明确提示多数 8.x 脚本需要修改；不能与 Rhino 9 SR1 混为一谈。FreeCAD 互操作测试应覆盖 block/instance transform、mirror determinant、units、layers/materials/names、NURBS degree/poles/knots/weights、trim/pcurve 和 seam；分别走 3DM 直读与 3DM→STEP→OCCT，比较 geometry hash、bbox、volume、normal/curvature 和 JCS。</p>
+
+<h2 id="gmsh-与-meshio">Gmsh 与 meshio</h2>
+<p><strong>本周无重要变化。</strong>未发现窗口内 Gmsh 或 meshio 的正式 release，也未找到同时包含可复现实验与量化结果、足以改变生产决策的新提交。开发文档日期或未合并 PR 不等于发布。</p>
+<p>继续固定已验版本，并保持 MSH4→VTU/XDMF/INP 的 round-trip 门禁：physical groups、element/node IDs、高阶 node ordering、periodic pairs、partition/ghost、field data、polyhedron faces、cell/point association 与单位元数据。计算侧用同一二阶曲面网格比较 Jacobian 符号、节点/单元 canonical hash、质量分布、CalculiX 反力和前 10 阶频率。</p>
+
+<h2 id="vtk-与-paraview">VTK 与 ParaView</h2>
+<p><strong>本周无正式 release。</strong>VTK/ParaView 主线继续有开发活动，但本期未定位到窗口内同时具备用户可复现输入、量化影响和正式发布状态的条目，因此不把 nightly/main 变化写成生产保证。生产后处理继续锁定 VTK 9.7/ParaView 已验组合。</p>
+<p>回归集保留 VTKHDF 单步/多步、polyhedron oriented/shared faces、composite field data、1/2/4 MPI ranks 至少一个空 rank、restart、live source pause/resume 和 headless screenshots。通过标准是 time metadata、array association、tuple count、blocks、ghosts、range、cell count 与 screenshot hash 一致，且无 hang、NaN 或数组丢失。</p>
+
+<h2 id="calculix-与-abaqus-compatible-流程">CalculiX 与 Abaqus-compatible 流程</h2>
+<p>CalculiX 2.24 的正式发布早于本窗口，本周新增的是一批具有输入 deck、数值真值和版本对照的<strong>社区问题信号</strong>，不是已合并修复：</p>
+<table><thead><tr><th>问题信号</th><th>最小复现与量化</th><th>门禁</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/Dhondtguido/CalculiX/issues/369" target="_blank" rel="noopener noreferrer">#369 *BOUNDARY 1,11</a></td><td>2.24 把 DOF 11 映射成 temperature=0 后形成空范围，exit 0 且不施加任何约束；应固定的顶面得到 <code>u_z=-0.0696</code>，而 1,3 为 0。2.23 会以 unknown DOF 7 停止。</td><td>解析后输出实际约束 DOF 集；断言关键节点位移/反力，禁止“exit 0 但零约束”。</td></tr>
+<tr><td><a href="https://github.com/Dhondtguido/CalculiX/issues/368" target="_blank" rel="noopener noreferrer">#368 GLOBAL=NO</a></td><td>deck 只要含任意 <code>*ORIENTATION</code>，未定向单元的局部输出可能为 Inf/NaN/0，并污染共享节点平均值；2.23 正常，2.24 exit 0。</td><td>输出前后扫描 finite values；把有/无无关 orientation 两个 deck 的未定向单元结果做同一性断言。</td></tr>
+<tr><td><a href="https://github.com/Dhondtguido/CalculiX/issues/367" target="_blank" rel="noopener noreferrer">#367 M3D4/M3D4R explicit</a></td><td>无支撑单膜元重力自由落体理论 <code>gt²/2=0.05</code>，2.23/2.24 只落 0.0182，且出现 ±0.0045 面外位移；减小时间步不改善，implicit 与 CPS4 正确。</td><td>加入刚体自由落体解析解、动量/能量和面外位移上限；显式膜单元未通过前禁用。</td></tr>
+<tr><td><a href="https://github.com/Dhondtguido/CalculiX/issues/361" target="_blank" rel="noopener noreferrer">#361 多 *TIE 搜索串扰</a></td><td>相邻独立 tie 会把超出本 master face 0.04 的 slave 节点绑到别的 master；距离 1000 的大 block tie 还会改变未触碰 tie 的默认 tolerance，使偏离 0.1 的节点被绑定。影响 2.23/2.24。</td><td>每张 tie 独立 master search/tolerance；增加无关 tie 前后，原 tie 的 MPC 数量、映射和残差必须不变。</td></tr>
+</tbody></table>
+<p>FreeCAD FEM 输出 Abaqus-compatible INP 时，应把 keyword 支持白名单升级为“语义 + 负向回归”门禁：解析实际 DOF、材料、orientation、tie/contact、step、amplitude 与 output request，并从 FRD/DAT 独立重算 force/reaction balance、strain energy、contact work、constraint residual。任何 NaN/Inf、零约束、无关 card 改变结果或解析解偏差都阻断发布。</p>
+
+<h2 id="python-cpp-pybind11-abi">Python / C++ / pybind11 / ABI</h2>
+<p>pybind11 本周未发现正式 release；最新正式版仍为 3.1.0，本期不复述早前变更。FreeCAD 26.3 的官方问题报告环境显示一个现实组合：Python 3.13.18、Qt/PySide 6.11.3、VTK 9.7.0、Boost 1.90、Eigen 5.0.1、OCC 8.0.2。这个组合是 FreeCAD 构建事实，不代表外部插件 ABI 自动兼容。</p>
+<p>插件发布矩阵至少覆盖 FreeCAD 内置 CPython、Release/Debug、MSVC runtime、NumPy ABI、普通/free-threaded Python、cross-module registered types、shared_ptr/smart_holder、borrowed/owned object、sub-interpreter、reload/unload 和 interpreter finalize。每个组合记录 wheel tag、compiler/runtime、import trace、refcount/leak、崩溃转储与 8 小时批处理；C++ 扩展不得只以“能 import”放行。</p>
+
+<h2 id="决策与监控清单">决策与监控清单</h2>
+<table><thead><tr><th>门禁</th><th>最小实验</th><th>通过标准</th><th>风险/置信度</th></tr></thead><tbody>
+<tr><td>FreeCAD 26.3 Assembly</td><td>三版本保存/重开/recompute/simulation/LinkArray</td><td>引用、JCS、Placement、DOF、残差、帧序无静默漂移</td><td class="risk-high">高风险；证据高</td></tr>
+<tr><td>AI CAD 验收</td><td>100 件分层 FCStd/STEP，多视图 + OCCT + assembly gates</td><td>任何退化回滚；worst-case 与重复运行方差可解释</td><td class="risk-mid">预印本；证据中高</td></tr>
+<tr><td>OCCT/STEP→IGA</td><td>NURBS/trim truth chain + GeoPDEs/Gmsh/CalculiX 对照</td><td>几何、BC、反力、频率、收敛与成本可复算</td><td class="risk-high">研究链；证据中</td></tr>
+<tr><td>CalculiX 2.24</td><td>4 个最小 deck + 2.23/2.24 对照</td><td>无 NaN/Inf/静默零约束；解析量与 tie 隔离通过</td><td class="risk-high">问题信号；证据高</td></tr>
+<tr><td>Rhino/3DM/STEP</td><td>block/mirror/unit/NURBS/trim round-trip</td><td>transform determinant、units、拓扑与曲率无非预期变化</td><td class="risk-mid">产品修复；证据中</td></tr>
+<tr><td>VTK/ParaView</td><td>VTKHDF temporal + MPI empty rank + polyhedron</td><td>metadata/topology/arrays/screenshot hash 一致且不 hang</td><td>固定版本；置信度中高</td></tr>
+<tr><td>Python/C++ ABI</td><td>wheel/import/reload/finalize/8h batch</td><td>无死锁、UAF、泄漏、重复类型或 CRT 冲突</td><td class="risk-high">组合风险；证据中</td></tr>
+</tbody></table>
+
+<h2 id="来源与证据边界">来源与证据边界</h2>
+<p>本期以 2026-12-07 08:56（Asia/Shanghai）为截止，检索窗口为 2026-11-30 08:56 至 2026-12-07 08:56。因上期截止为 11 月 30 日 16:29，窗口有约 7.5 小时重叠；本期只纳入上期未报道的新证据。联网核验范围包括 FreeCAD、Gmsh、meshio、VTK、ParaView、CalculiX、pybind11、rhino3dm、G+Smo、GeoPDEs、PetIGA、tIGAr、igatools 的 release/PR/commit/issue，以及 arXiv/论文原文和官方产品公告。FreeCAD 26.3 为正式发布；Rhino 9 SR1 为产品正式服务版本声明；FreeCAD #34788 与 CalculiX #361/#367/#368/#369 是社区问题信号；VISTA-CAD、COMICA、CADRoom3D 与 IGA 电机优化按预印本处理。Gmsh、meshio、VTK/ParaView、CATIA、pybind11 及主要 IGA 框架中没有达到本期门槛的新正式变化，明确记录为“本周无重要变化”。所有作者报告的精度、加速和失败率，在 FreeCAD-OCCT-Gmsh-CalculiX-VTK 目标链复算前均不是生产保证。</p>
