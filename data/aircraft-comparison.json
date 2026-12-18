@@ -1,5 +1,16 @@
 [
   {
+    "slug": "boeing-737-800",
+    "name": "波音737-800",
+    "url": "/p/11ac7aaa.html",
+    "firstFlightYear": 1997,
+    "lengthM": 39.47,
+    "wingspanM": 35.79,
+    "maxTakeoffWeightT": 79.015,
+    "speedLabel": "适航口径最大使用马赫数 M0.82；实际巡航速度随重量、高度与成本指数变化",
+    "rangeLabel": "波音737NG产品页列最高约2800海里（5190千米）；翼梢小翼、载重与重量构型不同则差异显著"
+  },
+  {
     "slug": "airbus-a320neo",
     "name": "空客A320neo",
     "url": "/p/e732294c.html",
