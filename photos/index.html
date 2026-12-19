@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>摄影与视觉博物志 · Qzl's Blog</title>
+  <meta name="description" content="Qzl's Blog 摄影与视觉博物志 — 欧亚十二城实拍、3D 地球仪、手账漫画实景地图、维基百科深度档案与纸上变奏。" />
+  <link rel="shortcut icon" href="../img/bitbug_favicon.ico" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css" />
+  <link rel="stylesheet" href="assets/app.css?v=1797666784" />
+</head>
+<body>
+
+  <!-- VIEW 1: LANDING INTERACTIVE 3D EARTH GLOBE (Architectural Atlas default + Minimal / Relief / Night Switcher) -->
+  <section id="view-globe" class="view-section globe-view" data-globe-style="atlas">
+    <div id="globeMount" class="globe-canvas-mount" aria-label="Interactive 3D Earth Globe"></div>
+
+    <div class="globe-overlay">
+      <div class="globe-top-row">
+        <div class="globe-left">
+          <header class="globe-brand">
+            <div class="globe-brand-head">
+              <img src="assets/vendor/xiaoli_globe_cutout.webp" alt="小七漫游地球" class="globe-brand-emblem" width="58" height="58" />
+              <div class="globe-brand-meta">
+                <div class="globe-brand-row">
+                  <h1 id="ownerName">Qzl</h1>
+                  <a href="../" class="blog-back-pill" title="返回 Qzl's Blog 博客首页">&larr; Qzl's Blog</a>
+                </div>
+                <p class="globe-sub">行胜于言 &middot; Photography &amp; Visual Field Archive</p>
+              </div>
+            </div>
+          </header>
+
+          <nav class="globe-desktop-nav" aria-label="Albums">
+            <ul id="globeAlbumList" class="globe-album-list"></ul>
+          </nav>
+        </div>
+
+        <div class="globe-style-switcher" role="group" aria-label="3D Globe Style">
+          <button type="button" class="gstyle-btn active" data-gstyle="atlas">浅墨素图 Atlas</button>
+          <button type="button" class="gstyle-btn" data-gstyle="minimal">极简线稿 Minimal</button>
+          <button type="button" class="gstyle-btn" data-gstyle="relief">地形浮雕 Relief</button>
+          <button type="button" class="gstyle-btn" data-gstyle="night">夜幕灯火 Night</button>
+        </div>
+      </div>
+
+      <aside id="globeHoverCard" class="globe-hover-card" aria-hidden="true"></aside>
+
+      <!-- MOBILE-ONLY BOTTOM DESTINATION DOCK (keeps 3D Earth cleanly unobstructed above!) -->
+      <div id="mobileGlobeDock" class="mobile-globe-dock" aria-label="Mobile Destination Selector">
+        <div class="mgd-tabs" role="tablist">
+          <button type="button" class="mgd-tab active" data-mgd-region="Europe">欧洲行纪 &middot; 7</button>
+          <button type="button" class="mgd-tab" data-mgd-region="China">华夏行纪 &middot; 12</button>
+          <button type="button" class="mgd-tab" data-mgd-region="Cosmos">苍穹星轨 &middot; 1</button>
+        </div>
+        <div id="mobileGlobeGrid" class="mgd-grid"></div>
+      </div>
+
+      <footer class="globe-footer">
+        <div class="globe-footer-links">
+          <a href="../" class="gfoot-link gfoot-blog">&larr; 博客首页</a>
+          <span class="gfoot-dot">&middot;</span>
+          <a href="#about" class="gfoot-link">关于 About</a>
+          <span class="gfoot-dot">&middot;</span>
+          <button type="button" id="globeThemeBtn" class="gfoot-link gfoot-btn" title="切换画廊白昼 / 暗房模式">暗房 Darkroom</button>
+        </div>
+        <div class="globe-legend" aria-label="地图足迹图例">
+          <span class="gleg-item"><i class="gleg-dot is-pub"></i>已收录成册 (9省·欧5国)</span>
+          <span class="gleg-item"><i class="gleg-dot is-foot"></i>足迹已至·待整理 (7省市)</span>
+        </div>
+        <div class="globe-copy">
+          <span class="globe-hint">Drag to orbit &middot; 悬停城市飞跃航线</span>
+          <span class="copy-year">&copy; 2026 Qzl's Blog</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- SHELL FOR INNER VIEWS (Album / Real Map / About — clean 2-column gallery layout + Mobile Sticky Bar & Drawer) -->
+  <div id="inner-shell" class="inner-shell" hidden>
+    <!-- MOBILE STICKY TOP HEADER BAR (visible <= 820px) -->
+    <header id="mobileTopBar" class="mobile-topbar">
+      <div class="mtb-left">
+        <a href="#/" class="mtb-deer-btn" title="返回 3D 地球仪" aria-label="Back to 3D Globe">
+          <img src="assets/vendor/xiaoli_globe_cutout.webp" alt="小七" width="34" height="34" />
+        </a>
+        <div class="mtb-title-wrap">
+          <span class="mtb-brand">Qzl's Blog</span>
+          <span id="mobileBarTitle" class="mtb-title">摄影集</span>
+        </div>
+      </div>
+      <div class="mtb-right">
+        <a href="../" class="mtb-blog-link">博客</a>
+        <button type="button" id="mobileThemeBtn" class="mtb-icon-btn" title="切换白昼 / 暗房" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mtb-menu-btn" aria-label="打开专辑目录" aria-expanded="false">
+          <span>目录</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="icon-sm"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="mobileNavBackdrop" class="mobile-nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-sticky">
+        <div class="sidebar-top">
+          <a href="#/" class="globe-home-btn" title="返回 3D 地球仪 · Back to 3D Globe" aria-label="Back to 3D Globe">
+            <img src="assets/vendor/xiaoli_globe_cutout.webp" alt="小七 · 返回 3D 地球仪" class="sidebar-brand-deer" width="48" height="48" />
+          </a>
+          <div class="sidebar-brand-stack">
+            <a href="#/" class="sidebar-owner-mini">Qzl</a>
+            <a href="../" class="sidebar-blog-sub">&larr; Qzl's Blog</a>
+          </div>
+          <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="关闭目录">&times;</button>
+        </div>
+
+        <ul id="sidebarAlbumList" class="sidebar-list"></ul>
+
+        <ul class="sidebar-utils">
+          <li>
+            <a href="../" class="util-link util-blog-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+              <span>Qzl's Blog &middot; 返回博客</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" data-util="about" class="util-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>About · 关于与扩展</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" id="sidebarThemeBtn" class="util-link util-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span id="sidebarThemeLabel">Darkroom · 暗房模式</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-stage" id="top">
+      <!-- VIEW 2: ALBUM GALLERY -->
+      <section id="view-album" class="inner-view" hidden>
+        <div id="albumHeaderCard" class="album-meta-card"></div>
+
+        <!-- INTERACTIVE COMIC-STICKER REAL MAP & LANDMARK CAPSULES ("手账漫画实景地图") -->
+        <section id="albumJournalBox" class="journal-atlas-box" hidden></section>
+
+        <div id="albumToolbar" class="album-toolbar">
+          <div class="seg-group" role="tablist" aria-label="View Mode">
+            <button type="button" class="seg-btn active" data-mode="masonry">瀑布流 Masonry</button>
+            <button type="button" class="seg-btn" data-mode="editorial">画报流 Editorial</button>
+          </div>
+          <div class="seg-group" id="mediumFilterGroup" role="tablist" aria-label="Medium Filter">
+            <button type="button" class="seg-btn active" data-medium="all">全部作品</button>
+            <button type="button" class="seg-btn" data-medium="photo">仅胶片摄影</button>
+            <button type="button" class="seg-btn" data-medium="art">仅纸上变奏</button>
+          </div>
+        </div>
+
+        <div id="albumContent" class="album-content"></div>
+        <div id="albumInlineMapWrap" class="inline-map-wrap" hidden>
+          <div class="map-controls-bar" id="albumMapControls"></div>
+          <div id="albumInlineMap" class="leaflet-canvas"></div>
+        </div>
+
+        <div class="album-bottom-nav">
+          <a href="#top" id="goTopBtn" class="go-top-link">Go to top &uarr;</a>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FULL REAL INTERACTIVE MAP -->
+      <section id="view-map" class="inner-view map-page" hidden>
+        <div class="album-meta-card map-header-card">
+          <div class="meta-top-row">
+            <span class="meta-pin-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-pin"><path d="M12 21s-6.5-5.2-6.5-11a6.5 6.5 0 1 1 13 0c0 5.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              <span>REAL STREET &amp; LANDMARK ATLAS · 真实地理坐标实景图集</span>
+            </span>
+          </div>
+          <div class="meta-main-row">
+            <h1 class="meta-title">World Map · 实景地理图册</h1>
+            <div class="meta-pills" id="worldMapJumpPills"></div>
+          </div>
+          <div class="map-style-bar">
+            <span class="map-style-label">底图风格 Basemap:</span>
+            <button type="button" class="chip-btn active" data-basemap="streets">高清街景 Streets</button>
+            <button type="button" class="chip-btn" data-basemap="light">极简灰白 Light</button>
+            <button type="button" class="chip-btn" data-basemap="dark">暗夜星图 Dark</button>
+            <button type="button" class="chip-btn" data-basemap="satellite">实景卫星 Satellite</button>
+            <span class="map-count-note" id="mapLandmarkCount"></span>
+          </div>
+        </div>
+        <div class="world-map-stage">
+          <div id="worldLeafletMap" class="leaflet-canvas world-leaflet-canvas"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ABOUT PAGE -->
+      <section id="view-about" class="inner-view about-page" hidden>
+        <div class="about-panel">
+          <div class="about-content">
+            <h1 class="about-name">Qzl</h1>
+            <p class="about-role"><span class="sparkle">&#10022;</span> 行胜于言 &middot; Qzl's Blog 摄影与视觉博物志</p>
+
+            <p class="about-p">
+              以 Sony &alpha;6700 与胶片视角记录跨越欧亚大陆的城市光影、气候断面与文明造物。欧洲篇章采用开源电影胶片 LUT（Fuji 3513DI、Kodak 2383 D65、Kodachrome 64、Fuji Classic Chrome、Fuji Acros+R）并穿插塞维利亚风手绘铅笔明信片、普鲁士蓝晒与空间抽象；华夏行纪则自研感知均匀 OKLCh 传世中国色配方（千里青绿、汝窑雪霁、宫墙朱赭、宣纸淡墨、长安灯华、乐凯烟火）一图一色调色，佐以传世名篇竖排题款、美术馆级空间抽象双联、铂钯凹版、铜版蚀刻与建筑铅笔明信片。
+            </p>
+            <p class="about-p">
+              整座画廊采用零后端纯静态架构托管于 GitHub Pages，与 <strong>Qzl's Blog</strong> 共享深浅色调偏好与双向导航，现已完整上线<strong>十二座欧亚目的地与两大总卷</strong>——欧洲涵盖<strong>巴黎、塞维利亚、波尔图、杜罗河航展、慕尼黑、克卢日-纳波卡</strong>；华夏纵贯<strong>东极抚远、北极漠河、长白延边、三晋山西、十三朝洛阳、两江武汉</strong>。每城皆配备支持滚轮缩放的手账漫画实景地图、延伸城市志地标与维基百科交叉考据档案，全面适配桌面端与移动端。
+            </p>
+
+            <div class="about-stats-grid" id="aboutStatsGrid"></div>
+
+            <div class="about-contacts">
+              <div>
+                <h2 class="about-kicker">ARCHIVE STATUS</h2>
+                <ul class="about-link-list" id="aboutArchiveList"></ul>
+              </div>
+              <div class="about-links-box">
+                <h2 class="about-kicker">LINKS &amp; EDITION</h2>
+                <ul class="about-link-list">
+                  <li><a href="../">&larr; 返回 Qzl's Blog 博客首页</a></li>
+                  <li><a href="../archives/">博客文章归档 Archives &nearr;</a></li>
+                  <li><a href="https://github.com/qizl19" target="_blank" rel="noopener">GitHub &nearr;</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-miniglobe-wrap" aria-hidden="true">
+            <canvas id="aboutMiniGlobe" width="840" height="840"></canvas>
+            <div class="about-miniglobe-vignette"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GLOBAL LIVELY STITCH-BLUE XIAOLI COMPANION (3D Globe + Inner Album Patrol Buddy) -->
+  <div id="xiaoliCompanion" class="xiaoli-companion" data-ctx="globe" data-globe-style="atlas">
+    <div id="xiaoliBubble" class="xiaoli-bubble" aria-live="polite">小七伴游 · 点我随机飞跃一城 &#10022;</div>
+    <div class="xiaoli-stage-track">
+      <div id="xiaoliMover" class="xiaoli-mover">
+        <button type="button" id="xiaoliTopBtn" class="xiaoli-top-btn" title="直达页面顶部" aria-label="直达页面顶部">&uarr; 顶部</button>
+        <button type="button" id="xiaoliTuckBtn" class="xiaoli-tuck-btn" title="让小七暂时歇息" aria-label="暂时收起小七">&times;</button>
+        <button type="button" id="xiaoliActor" class="xiaoli-actor" title="点一点小七互动！" aria-label="小七伴游互动">
+          <span id="xiaoliZzz" class="xiaoli-zzz" aria-hidden="true">zZz</span>
+          <span id="xiaoliSprite" class="xiaoli-sprite" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <button type="button" id="xiaoliWakeBtn" class="xiaoli-wake-pill" title="唤醒小七伴游" aria-label="唤醒小七伴游">
+      <img src="assets/vendor/xiaoli_globe_cutout.webp" alt="" width="22" height="22" />
+      <span>唤醒小七</span>
+    </button>
+  </div>
+
+  <!-- DEEP ENCYCLOPEDIC FIELD ARCHIVE DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="fieldDrawer" class="field-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <span id="drawerCat" class="drawer-cat">FIELD ARCHIVE</span>
+      <button type="button" id="drawerCloseBtn" class="drawer-close" aria-label="Close Archive">&times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- BRIGHT PHOTOSWIPE-STYLE FULLSCREEN LIGHTBOX (z-index 280, above Drawer) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="lb-topbar">
+      <div class="lb-counter" id="lbCounter">1 / 1</div>
+      <div class="lb-actions">
+        <button type="button" id="lbArchiveBtn" class="lb-btn" hidden>&#10022; 深度档案 Archive</button>
+        <a id="lbOpenOrig" href="#" target="_blank" rel="noopener" class="lb-btn">原图 &nearr;</a>
+        <button type="button" id="lbCloseBtn" class="lb-btn lb-btn-close" aria-label="Close Lightbox">&times;</button>
+      </div>
+    </div>
+    <button type="button" id="lbPrevBtn" class="lb-nav lb-prev" aria-label="Previous">&#8592;</button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <button type="button" id="lbNextBtn" class="lb-nav lb-next" aria-label="Next">&#8594;</button>
+    <div class="lb-caption-bar">
+      <div class="lb-cap-title" id="lbTitle"></div>
+      <div class="lb-cap-meta" id="lbMeta"></div>
+    </div>
+  </div>
+
+  <!-- LOCAL VENDOR SCRIPTS -->
+  <script src="assets/vendor/d3-array.min.js"></script>
+  <script src="assets/vendor/d3-geo.min.js"></script>
+  <script src="assets/vendor/topojson-client.min.js"></script>
+  <script src="assets/vendor/land-110m.js"></script>
+  <script src="assets/vendor/countries-110m.js"></script>
+  <script src="assets/vendor/china-provinces.js"></script>
+  <script src="assets/vendor/globe.gl.min.js"></script>
+  <script src="assets/vendor/leaflet.js"></script>
+  <script src="data/portfolio_data.js?v=1797666784"></script>
+  <script src="assets/app.js?v=1797666784"></script>
+</body>
+</html>
