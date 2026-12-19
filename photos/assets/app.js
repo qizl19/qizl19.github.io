@@ -66,6 +66,7 @@
   let journalMarkersLayer = null;
   let journalMarkersById = Object.create(null);
   let journalLastSlug = null;
+  let journalUseGcj02 = false;
   let miniGlobeAnimId = null;
 
   /* ==================== HELPERS ==================== */
@@ -174,30 +175,86 @@
     return heroCountryFeatures || getLandFeatures();
   }
 
-  function createBasemapLayer(style) {
+  /* ---- China-friendly Dual-Region Basemap & Exact WGS-84 -> GCJ-02 Transform ---- */
+  function isChinaCoord(lat, lon) {
+    return lat >= 18.0 && lat <= 55.0 && lon >= 73.0 && lon <= 136.0;
+  }
+
+  function isChinaSketchMap(smap) {
+    if (!smap || !smap.spots || !smap.spots.length) return false;
+    let sumLat = 0, sumLon = 0, n = 0;
+    smap.spots.forEach(s => {
+      if (typeof s.lat === "number" && typeof s.lon === "number") {
+        sumLat += s.lat;
+        sumLon += s.lon;
+        n += 1;
+      }
+    });
+    return n > 0 && isChinaCoord(sumLat / n, sumLon / n);
+  }
+
+  function wgs84ToGcj02(wgLat, wgLon) {
+    if (!isChinaCoord(wgLat, wgLon)) return [wgLat, wgLon];
+    const a = 6378245.0;
+    const ee = 0.00669342162296594323;
+    const x = wgLon - 105.0;
+    const y = wgLat - 35.0;
+    let dLat = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+    dLat += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+    dLat += (20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin(y / 3.0 * Math.PI)) * 2.0 / 3.0;
+    dLat += (160.0 * Math.sin(y / 12.0 * Math.PI) + 320.0 * Math.sin(y * Math.PI / 30.0)) * 2.0 / 3.0;
+    let dLon = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    dLon += (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
+    dLon += (20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin(x / 3.0 * Math.PI)) * 2.0 / 3.0;
+    dLon += (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
+    const radLat = wgLat / 180.0 * Math.PI;
+    let magic = Math.sin(radLat);
+    magic = 1 - ee * magic * magic;
+    const sqrtMagic = Math.sqrt(magic);
+    dLat = (dLat * 180.0) / ((a * (1 - ee)) / (magic * sqrtMagic) * Math.PI);
+    dLon = (dLon * 180.0) / (a / sqrtMagic * Math.cos(radLat) * Math.PI);
+    return [wgLat + dLat, wgLon + dLon];
+  }
+
+  function toMapLatLng(lat, lon, useGcj02) {
+    return useGcj02 ? wgs84ToGcj02(lat, lon) : [lat, lon];
+  }
+
+  function createBasemapLayer(style, region) {
     const L = window.L;
+    const isChina = region === "china";
+    if (isChina) {
+      // AutoNavi / Gaode: 20-90ms direct access in mainland China & globally, full z=18 incl. Longxi/Mohe/Changchun
+      if (style === "satellite") {
+        return L.layerGroup([
+          L.tileLayer(
+            "https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
+            { subdomains: "1234", attribution: "Tiles &copy; 高德地图 AutoNavi", maxZoom: 19, maxNativeZoom: 18 }
+          ),
+          L.tileLayer(
+            "https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
+            { subdomains: "1234", maxZoom: 19, maxNativeZoom: 18, opacity: 0.9 }
+          )
+        ]);
+      }
+      const cls = style === "dark" ? "osm-tile-dark" : (style === "light" ? "osm-tile-light" : "");
+      return L.tileLayer(
+        "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+        { subdomains: "1234", attribution: "Tiles &copy; 高德地图 AutoNavi", maxZoom: 19, maxNativeZoom: 18, className: cls }
+      );
+    }
+
+    // Europe & Global: Esri World_Street_Map / World_Imagery (direct HTTPS access in China & globally, full z=18 in EU, native WGS-84)
     if (style === "satellite") {
       return L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         { attribution: "Tiles &copy; Esri", maxZoom: 19, maxNativeZoom: 17 }
       );
     }
-    if (style === "dark") {
-      return L.tileLayer(
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        { attribution: "&copy; OpenStreetMap", maxZoom: 19, maxNativeZoom: 18, className: "osm-tile-dark" }
-      );
-    }
-    if (style === "light") {
-      return L.tileLayer(
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        { attribution: "&copy; OpenStreetMap", maxZoom: 19, maxNativeZoom: 18, className: "osm-tile-light" }
-      );
-    }
-    // 'streets' & sketchbook journal default: full global street coverage incl. Longxi/Mohe/Fuyuan up to z=18 (WGS-84, zero API key!)
+    const cls = style === "dark" ? "osm-tile-dark" : (style === "light" ? "osm-tile-light" : "");
     return L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      { attribution: "&copy; OpenStreetMap", maxZoom: 19, maxNativeZoom: 18 }
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri", maxZoom: 19, maxNativeZoom: 18, className: cls }
     );
   }
 
@@ -1574,7 +1631,7 @@
         yanbian: 9.5,
       };
       const targetZoom = zoomBySlug[albumSlug] || 13;
-      journalMap.flyTo([spot.lat, spot.lon], Math.max(journalMap.getZoom(), targetZoom), { duration: 0.75 });
+      journalMap.flyTo(toMapLatLng(spot.lat, spot.lon, journalUseGcj02), Math.max(journalMap.getZoom(), targetZoom), { duration: 0.75 });
     }
 
     renderSpotDetailCard(spot);
@@ -1594,7 +1651,7 @@
     if (journalMap && journalTileLayer) {
       journalMap.removeLayer(journalTileLayer);
       const tileType = style === "satellite" ? "satellite" : "streets";
-      journalTileLayer = createBasemapLayer(tileType).addTo(journalMap);
+      journalTileLayer = createBasemapLayer(tileType, journalUseGcj02 ? "china" : "global").addTo(journalMap);
     }
   }
 
@@ -1680,13 +1737,14 @@
             }
           });
         }
+        journalUseGcj02 = isChinaSketchMap(smap);
         const tileType = state.journalStyle === "satellite" ? "satellite" : "streets";
-        journalTileLayer = createBasemapLayer(tileType).addTo(journalMap);
+        journalTileLayer = createBasemapLayer(tileType, journalUseGcj02 ? "china" : "global").addTo(journalMap);
         journalMarkersLayer = window.L.layerGroup().addTo(journalMap);
 
         // Draw delicate dashed sketchbook walking path connecting the PHOTOGRAPHED GPS landmarks
         const walkSpots = smap.spots.filter(s => !s.unphotographed);
-        const walkLatLngs = walkSpots.map(s => [s.lat, s.lon]);
+        const walkLatLngs = walkSpots.map(s => toMapLatLng(s.lat, s.lon, journalUseGcj02));
         if (walkLatLngs.length >= 2) {
           window.L.polyline(walkLatLngs, {
             color: "#c2410c",
@@ -1698,7 +1756,7 @@
 
         // Add die-cut watercolor comic stamp markers at each landmark's REAL GPS coordinates!
         smap.spots.forEach((s, idx) => {
-          const mk = window.L.marker([s.lat, s.lon], {
+          const mk = window.L.marker(toMapLatLng(s.lat, s.lon, journalUseGcj02), {
             icon: makeComicStickerIcon(s, idx === 0),
             zIndexOffset: idx === 0 ? 600 : (s.unphotographed ? 60 : 120)
           });
@@ -1707,7 +1765,7 @@
           journalMarkersById[s.id] = mk;
         });
 
-        const allLatLngs = smap.spots.map(s => [s.lat, s.lon]);
+        const allLatLngs = smap.spots.map(s => toMapLatLng(s.lat, s.lon, journalUseGcj02));
         const fitOpts = { paddingTopLeft: [54, 78], paddingBottomRight: [54, 24], maxZoom: 16.5, animate: false };
         const fitAll = () => {
           if (!journalMap) return;
