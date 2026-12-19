@@ -1,4 +1,5 @@
 let oSpan = document.getElementsByTagName("timing")[0];
+if (oSpan) {
 let localhostTime = new Date();//获取页面打开的时间
 function tow(n) {
     return n >= 0 && n < 10 ? '0' + n : '' + n;
@@ -13,12 +14,9 @@ setInterval(function () {
     second %= 3600; //余数代表 剩下的秒数；
     var minute = Math.floor(second / 60);
     second %= 60;
-    // var str = tow(day) + '<span class="time">天</span>'
-    //     + tow(hour) + '<span class="time">小时</span>'
-    //     + tow(minute) + '<span class="time">分钟</span>'
-    //     + tow(second) + '<span class="time">秒</span>';
     var str = tow(hour) + '<span class="time">小时</span>'
         + tow(minute) + '<span class="time">分钟</span>'
         + tow(second) + '<span class="time">秒</span>';
     oSpan.innerHTML = "您已浏览网页" + str;
-}, 1000)
+}, 1000);
+}

@@ -1,0 +1,65 @@
+/* Local zero-CDN runtime badge & footer pill styles */
+div#runtime {
+  width: fit-content;
+  min-width: 190px;
+  margin: 4px auto 0;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background-color: rgba(15, 23, 42, 0.78);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+[data-theme="dark"] div#runtime {
+  color: #28b4c8;
+  box-shadow: 0 0 5px rgba(28, 69, 218, 0.71);
+}
+.local-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f3d2e;
+  background: linear-gradient(135deg, #c6f6d5, #81e6d9);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+.local-status-pill.is-sleeping {
+  color: #1e293b;
+  background: linear-gradient(135deg, #dbeafe, #c7d2fe);
+}
+.local-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.local-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.local-footer-badge span:first-child {
+  padding: 4px 6px;
+  background: #4b5563;
+  color: #f8fafc;
+}
+.local-footer-badge span:last-child {
+  padding: 4px 7px;
+  color: #ffffff;
+  font-weight: 600;
+}
+.local-footer-badge.b-hexo span:last-child { background: #0e83cd; }
+.local-footer-badge.b-theme span:last-child { background: #5a38d4; }
+.local-footer-badge.b-source span:last-child { background: #24292f; }
+.local-footer-badge.b-cc span:last-child { background: #c53030; }

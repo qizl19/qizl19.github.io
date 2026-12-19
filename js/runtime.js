@@ -26,14 +26,16 @@ setInterval(() => {
     if (second > 0) {
         time[4] = nol(second);
     } //秒
-    //早上7点到晚上10点营业(这里修改为自己博客信息)
+    //早上7点到晚上10点营业(本地零网络状态徽标)
+    var workboard = document.getElementById("workboard");
+    if (!workboard) return;
     if ((Number(time[2]) < 22) && (Number(time[2]) > 7)) {
-        currentTimeHtml = "<img class='boardsign' src='https://img.shields.io/badge/工作中-6adea8?style=social&logo=cakephp' title='距离百年老店也就差不到一百年~'><div id='runtime'>" + time[0] + ' YEAR ' + time[1] + ' DAYS ' + time[2] + ' : ' + time[3] + ' : ' + time[4] + '</div>';
-    } //徽标内容参考站内教程
-    //其余时间打烊(这里修改为自己博客信息)
+        currentTimeHtml = "<span class='boardsign local-status-pill is-working' title='距离百年老店也就差不到一百年~'><i class='fas fa-mug-hot' aria-hidden='true'></i> 工作中</span><div id='runtime'>" + time[0] + ' YEAR ' + time[1] + ' DAYS ' + time[2] + ' : ' + time[3] + ' : ' + time[4] + '</div>';
+    }
+    //其余时间打烊
     else {
-        currentTimeHtml = "<img class='boardsign' src='https://img.shields.io/badge/睡眠中-6adea8?style=social&logo=coffeescript' title='这个点了应该去睡觉啦，熬夜对身体不好哦'><div id='runtime'>" + time[0] + ' YEAR ' + time[1] + ' DAYS ' + time[2] + ' : ' + time[3] + ' : ' + time[4] + '</div>'; //徽标内容参考站内教程
+        currentTimeHtml = "<span class='boardsign local-status-pill is-sleeping' title='这个点了应该去睡觉啦，熬夜对身体不好哦'><i class='fas fa-moon' aria-hidden='true'></i> 睡眠中</span><div id='runtime'>" + time[0] + ' YEAR ' + time[1] + ' DAYS ' + time[2] + ' : ' + time[3] + ' : ' + time[4] + '</div>';
     }
     //覆写挂载标签的内容
-    document.getElementById("workboard").innerHTML = currentTimeHtml;
+    workboard.innerHTML = currentTimeHtml;
 }, 1000);

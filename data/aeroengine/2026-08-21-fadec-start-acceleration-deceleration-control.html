@@ -16,6 +16,13 @@
   <li><strong>响应速度与寿命、稳定裕度互相竞争。</strong>更激进的增油可缩短响应时间，却可能降低喘振裕度、提高温度峰值和热端损伤，不能只优化“到达目标有多快”。</li>
 </ol>
 
+<!-- COVER_ENGINE_MODEL_START -->
+<h2 id="封面代表型号">封面代表型号：普惠 F119-PW-100</h2>
+<figure class="aeroengine-figure"><img src="/p/f39e6def/cover-pw-f119-testcell.webp" alt="普惠 F119-PW-100 真实发动机实拍"><figcaption>封面实拍：普惠 F119-PW-100；摄影/来源：<a href="https://commons.wikimedia.org/wiki/File:Flickr_-_DVIDSHUB_-_Test_Cell_(Image_6_of_9).jpg" target="_blank" rel="noopener noreferrer">Photo by Airman 1st Class Michael Shoemaker（Wikimedia Commons）</a>，<a href="https://commons.wikimedia.org/wiki/Commons:Licensing" target="_blank" rel="noopener noreferrer">Public domain</a>。</figcaption></figure>
+<div class="aeroengine-formula"><strong>型号档案（普惠 F119-PW-100）：</strong>厂商：普拉特·惠特尼（Pratt &amp; Whitney）｜构型：双转子反向旋转低涵道比加力涡扇 + 二元俯仰推力矢量喷管｜核心参数：加力推力约 156 kN 级（35,000 lbf 级），支持超音速干推巡航，双余度第四代 FADEC 控制｜代表配装：F-22 猛禽（Raptor）隐身制空战斗机。</div>
+<p><strong>为何契合本期主题：</strong>在全功率消声试车台（Hush House）的起动、快加速与减推力瞬态中，双余度 FADEC 须以毫秒级闭环同时仲裁供油率、可调静叶与矢量喷管面积，确保推力响应极快且严守喘振、超温与超转边界。</p>
+<!-- COVER_ENGINE_MODEL_END -->
+
 <h2 id="从功率请求到燃油指令"><a href="#从功率请求到燃油指令" class="headerlink" title="从功率请求到燃油指令"></a>从功率请求到燃油指令</h2>
 <p>驾驶员或自动推力系统给出功率请求后，控制器先依据飞行状态、环境条件、引气与取功状态生成目标，例如风扇转速、核心转速、发动机压力比或估算推力。稳态调节器根据目标误差形成候选燃油 W<sub>f,cand</sub>，但它尚不能直接驱动计量阀，因为转子、压气机、燃烧室和涡轮的瞬态响应并不同步。</p>
 <p>增油后涡轮功迅速上升，而转子需要时间加速；此时压气机流量和压比的变化可能暂时把工作点推向喘振线。相反，快速减油会先降低火焰放热，转子和气流却因惯性滞后，局部油气比可能跌破稳定边界。FADEC 因此需要独立的瞬态调度，并用传感器确认实际结果，而不是假定执行机构已精确完成命令。</p>

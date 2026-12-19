@@ -18,6 +18,13 @@
   <li><strong>相似准则有边界。</strong>雷诺数、间隙、表面粗糙度、进气畸变、可调静子、放气、湿空气和高温真实气体效应不一定被两个修正量完全消除。</li>
 </ol>
 
+<!-- COVER_ENGINE_MODEL_START -->
+<h2 id="封面代表型号">封面代表型号：General Electric J79</h2>
+<figure class="aeroengine-figure"><img src="/p/bdbfd129/cover-ge-j79-cutaway.webp" alt="General Electric J79 真实发动机实拍"><figcaption>封面实拍：General Electric J79；摄影/来源：<a href="https://commons.wikimedia.org/wiki/File:General_Electric_J79_turbojet,_sectioned,_Deutsches_Museum.jpg" target="_blank" rel="noopener noreferrer">Wilfredo Rodríguez (Wilfredor)（Wikimedia Commons）</a>，<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>。</figcaption></figure>
+<div class="aeroengine-formula"><strong>型号档案（General Electric J79）：</strong>厂商：通用电气（General Electric）｜构型：单转子 17 级轴流压气机（前 6 级可调静叶 VSV）+ 3 级涡轮 + 加力燃烧室｜核心参数：最大加力推力约 79 kN（17,900 lbf），总压比约 13.5:1，1955 年首飞、产量逾 17,000 台｜代表配装：F-104 星战士、F-4 鬼怪 II、B-58 盗贼等 2 马赫级超音速战机。</div>
+<p><strong>为何契合本期主题：</strong>J79 在从海平面静态起飞到高空 2 马赫巡航的极大进气总温/总压跨度内工作，依赖前 6 级可调静叶随修正转速连续调节，是压气机特性图与换算参数（修正转速、修正流量）的经典工程教材。</p>
+<!-- COVER_ENGINE_MODEL_END -->
+
 <h2 id="为什么要修正"><a href="#为什么要修正" class="headerlink" title="为什么要修正"></a>为什么要修正</h2>
 <p>压气机叶片看到的并不是“每分钟多少转”这一孤立数字，而是叶尖速度、进口轴向速度、声速、密度和流道几何共同形成的速度三角形。进口总温降低时，声速尺度约按 <code>√Tt</code>下降；同一实际转速会对应更高的相对马赫数。进口总压降低时，密度尺度下降；为了保持相似的流量系数，实际质量流量也应随之变化。</p>
 <p>因此，若把高空试验的实际转速和流量直接与海平面台架数据比较，差异中既包含压气机气动变化，也混入环境状态变化。修正量的目的，就是把后者按参考状态折算出去。NASA 的 NPSS、TMATS 与 C-MAPSS 等公开模型都以修正转速、修正流量、压比和效率组织部件特性图，因为循环求解器需要在不同高度、马赫数与控制状态下重复调用同一套部件数据。</p>

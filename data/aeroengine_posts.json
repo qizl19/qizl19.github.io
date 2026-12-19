@@ -8,31 +8,118 @@
     "type": "设计与控制方法",
     "date": "2026-10-26",
     "updated": "2026-10-27",
-    "heroImage": "/p/18d9f054/fan-lpt-match.svg",
+    "heroImage": "/p/18d9f054/cover-ge-ge9x-777x.webp",
     "summary": "沿低压轴追踪风扇与核心增压级的功率需求、低压涡轮的燃气焓降，复算20.6025 MW教学设计点与约299.6 K涡轮温降，并用NASA部件匹配方法说明稳态功率、流量、转速、喷管和工作线须共同闭合。",
     "contentFile": "data/aeroengine/2026-10-26-fan-low-pressure-turbine-power-map-matching.html",
-    "keyConcepts": ["低压轴", "风扇", "核心增压级", "低压涡轮", "轴功平衡", "修正流量", "修正转速", "部件性能图", "工作线", "流量连续", "喷管吞吐", "轴加速"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"低压轴的物理直觉","title":"低压轴的物理直觉"},
-      {"id":"必要公式与变量口径","title":"必要公式与变量口径"},
-      {"id":"可复算的设计点算例","title":"可复算的设计点算例"},
-      {"id":"从功率到工作线的执行步骤","title":"从功率到工作线的执行步骤"},
-      {"id":"常见误区与失效边界","title":"常见误区与失效边界"},
-      {"id":"与整机和控制系统的耦合","title":"与整机和控制系统的耦合"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "低压轴",
+      "风扇",
+      "核心增压级",
+      "低压涡轮",
+      "轴功平衡",
+      "修正流量",
+      "修正转速",
+      "部件性能图",
+      "工作线",
+      "流量连续",
+      "喷管吞吐",
+      "轴加速"
     ],
-    "validationNeedles": ["20.6025 MW", "299.6 K", "修正流量", "流量连续"],
-    "figures": [{"src":"/p/18d9f054/fan-lpt-match.svg","title":"低压轴功与流量匹配原创教学示意","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA/TM-2005-213659 §3.7; NASA Glenn Compressor-Turbine Matching"}],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：General Electric GE9X"
+      },
+      {
+        "id": "低压轴的物理直觉",
+        "title": "低压轴的物理直觉"
+      },
+      {
+        "id": "必要公式与变量口径",
+        "title": "必要公式与变量口径"
+      },
+      {
+        "id": "可复算的设计点算例",
+        "title": "可复算的设计点算例"
+      },
+      {
+        "id": "从功率到工作线的执行步骤",
+        "title": "从功率到工作线的执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和控制系统的耦合",
+        "title": "与整机和控制系统的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "20.6025 MW",
+      "299.6 K",
+      "修正流量",
+      "流量连续"
+    ],
+    "figures": [
+      {
+        "src": "/p/18d9f054/cover-ge-ge9x-777x.webp",
+        "title": "General Electric GE9X 真实发动机封面实拍",
+        "author": "Dan Nevill from Seattle, WA, United States",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(40407364223).jpg"
+      },
+      {
+        "src": "/p/18d9f054/fan-lpt-match.svg",
+        "title": "低压轴功与流量匹配原创教学示意",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA/TM-2005-213659 §3.7; NASA Glenn Compressor-Turbine Matching"
+      }
+    ],
     "sources": [
-      {"title":"NASA/TM-2005-213659, §3.7","url":"https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf"},
-      {"title":"NASA Glenn Compressor–Turbine Matching","url":"https://www.grc.nasa.gov/www/k-12/airplane/ctmatch.html"},
-      {"title":"NASA component flow and work matching","url":"https://ntrs.nasa.gov/api/citations/19910020827/downloads/19910020827.pdf"},
-      {"title":"NASA Turbomachinery Maps","url":"https://ntrs.nasa.gov/api/citations/20070018165/downloads/20070018165.pdf"},
-      {"title":"NASA low-pressure subsystem analysis","url":"https://ntrs.nasa.gov/citations/20050179334"}
+      {
+        "title": "NASA/TM-2005-213659, §3.7",
+        "url": "https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf"
+      },
+      {
+        "title": "NASA Glenn Compressor–Turbine Matching",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/ctmatch.html"
+      },
+      {
+        "title": "NASA component flow and work matching",
+        "url": "https://ntrs.nasa.gov/api/citations/19910020827/downloads/19910020827.pdf"
+      },
+      {
+        "title": "NASA Turbomachinery Maps",
+        "url": "https://ntrs.nasa.gov/api/citations/20070018165/downloads/20070018165.pdf"
+      },
+      {
+        "title": "NASA low-pressure subsystem analysis",
+        "url": "https://ntrs.nasa.gov/citations/20050179334"
+      }
     ],
     "nextTopic": "低压轴瞬态加速与风扇喘振裕度调度：用简化惯量算例连接稳态匹配与FADEC限制"
   },
@@ -45,32 +132,123 @@
     "type": "基础与前置知识",
     "date": "2026-10-23",
     "updated": "2026-10-24",
-    "heroImage": "/p/91573f58/bypass-fan-installation.svg",
+    "heroImage": "/p/91573f58/cover-ge-genx-1b.webp",
     "summary": "以NASA Glenn双流推力公式、NASA 1974年风扇短舱试验及2013年单通道整机研究，解释涵道比与风扇压比如何影响喷流增速、推进效率和短舱安装损失。用两个同推力教学方案复算0.697与0.821的理想效率，再加入假设安装阻力，说明飞机级选型必须重匹配并比较全航段燃油、重量与噪声。",
     "contentFile": "data/aeroengine/2026-10-23-bypass-ratio-fan-pressure-nacelle-installation.html",
-    "keyConcepts": ["涵道比", "风扇压比", "双流动量", "推进效率", "安装净推力", "短舱外阻", "尾流动能", "低压涡轮功", "风扇直径", "任务燃油", "噪声", "性能匹配"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"双流动量账本","title":"双流动量账本"},
-      {"id":"风扇压比与推进效率","title":"风扇压比与推进效率"},
-      {"id":"可复算的简化算例","title":"可复算的简化算例"},
-      {"id":"工程分析执行步骤","title":"工程分析执行步骤"},
-      {"id":"常见误区与边界","title":"常见误区与失效边界"},
-      {"id":"与整机和其他部件耦合","title":"与整机和其他部件的耦合"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "涵道比",
+      "风扇压比",
+      "双流动量",
+      "推进效率",
+      "安装净推力",
+      "短舱外阻",
+      "尾流动能",
+      "低压涡轮功",
+      "风扇直径",
+      "任务燃油",
+      "噪声",
+      "性能匹配"
     ],
-    "validationNeedles": ["33.0 MW", "28.0 MW", "0.821", "92 kN", "BPR=ṁ"],
-    "figures": [{"src":"/p/91573f58/bypass-fan-installation.svg","title":"双流动量与短舱安装损失原创教学图","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA Glenn Turbofan Thrust; NASA/TM-2005-213658"}],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：General Electric GEnx-1B"
+      },
+      {
+        "id": "双流动量账本",
+        "title": "双流动量账本"
+      },
+      {
+        "id": "风扇压比与推进效率",
+        "title": "风扇压比与推进效率"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "工程分析执行步骤",
+        "title": "工程分析执行步骤"
+      },
+      {
+        "id": "常见误区与边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和其他部件耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "33.0 MW",
+      "28.0 MW",
+      "0.821",
+      "92 kN",
+      "BPR=ṁ"
+    ],
+    "figures": [
+      {
+        "src": "/p/91573f58/cover-ge-genx-1b.webp",
+        "title": "General Electric GEnx-1B 真实发动机封面实拍",
+        "author": "Julian Herzog ( Website )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_India_Boeing_787_Dreamliner_N1008S_PAS_2013_07_GEnx-1B.jpg"
+      },
+      {
+        "src": "/p/91573f58/bypass-fan-installation.svg",
+        "title": "双流动量与短舱安装损失原创教学图",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA Glenn Turbofan Thrust; NASA/TM-2005-213658"
+      }
+    ],
     "sources": [
-      {"title":"NASA Glenn Turbofan Thrust","url":"https://www.grc.nasa.gov/www/k-12/BGP/turbfan.html"},
-      {"title":"NASA Glenn General Thrust Equation","url":"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/"},
-      {"title":"NASA-TM-X-3064 1.15 FPR test","url":"https://ntrs.nasa.gov/citations/19740020128"},
-      {"title":"NASA/AIAA 2013 propulsion design trade study","url":"https://ntrs.nasa.gov/citations/20140001089"},
-      {"title":"NASA/TM-2005-213658 installed thrust definitions","url":"https://ntrs.nasa.gov/api/citations/20050207442/downloads/20050207442.pdf"},
-      {"title":"NACA RM E56B03 propulsive efficiency","url":"https://ntrs.nasa.gov/api/citations/19930090341/downloads/19930090341.pdf"}
+      {
+        "title": "NASA Glenn Turbofan Thrust",
+        "url": "https://www.grc.nasa.gov/www/k-12/BGP/turbfan.html"
+      },
+      {
+        "title": "NASA Glenn General Thrust Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/"
+      },
+      {
+        "title": "NASA-TM-X-3064 1.15 FPR test",
+        "url": "https://ntrs.nasa.gov/citations/19740020128"
+      },
+      {
+        "title": "NASA/AIAA 2013 propulsion design trade study",
+        "url": "https://ntrs.nasa.gov/citations/20140001089"
+      },
+      {
+        "title": "NASA/TM-2005-213658 installed thrust definitions",
+        "url": "https://ntrs.nasa.gov/api/citations/20050207442/downloads/20050207442.pdf"
+      },
+      {
+        "title": "NACA RM E56B03 propulsive efficiency",
+        "url": "https://ntrs.nasa.gov/api/citations/19930090341/downloads/19930090341.pdf"
+      }
     ],
     "nextTopic": "设计与控制方法：给定风扇压比与流量后，如何匹配风扇、低压涡轮轴功和工作线"
   },
@@ -86,37 +264,138 @@
     "heroImage": "/p/13fe59c2/leap-1a-a320neo.jpg",
     "summary": "以 CFM、GE Aerospace 与 EASA 原始资料剖析 LEAP-1A 的 78 英寸风扇、最大 33,000 lbf 起飞推力、复合材料风扇、TAPS 燃烧室及热端材料；用同工况推力比油耗算例解释产品级节油宣称，并结合持续改进与高压涡轮适航检查讨论效率和耐久。",
     "contentFile": "data/aeroengine/2026-10-20-cfm-leap-1a-architecture-health.html",
-    "keyConcepts": ["LEAP-1A", "双转子", "高涵道比", "复合材料风扇", "TAPS", "CMC", "钛铝叶片", "推力比油耗", "FADEC", "热端耐久", "适航指令"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"公开参数与口径","title":"公开参数与口径"},
-      {"id":"总体架构与流路","title":"总体架构与流路"},
-      {"id":"风扇压气机与性能取舍","title":"风扇、压气机与性能取舍"},
-      {"id":"燃烧涡轮冷却与材料","title":"燃烧、涡轮、冷却与材料"},
-      {"id":"控制附件与健康管理","title":"控制、附件与健康管理"},
-      {"id":"公式与可复算算例","title":"公式与可复算算例"},
-      {"id":"改型平台与服役事件","title":"改型、平台与服役事件"},
-      {"id":"优势局限与工程分析步骤","title":"优势、局限与工程分析步骤"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图像许可","title":"参考资料与图像许可"}
+    "keyConcepts": [
+      "LEAP-1A",
+      "双转子",
+      "高涵道比",
+      "复合材料风扇",
+      "TAPS",
+      "CMC",
+      "钛铝叶片",
+      "推力比油耗",
+      "FADEC",
+      "热端耐久",
+      "适航指令"
     ],
-    "validationNeedles": ["78 英寸风扇", "33,000 lbf", "61.2 kg/(kN·h)", "2025-0171R2"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "公开参数与口径",
+        "title": "公开参数与口径"
+      },
+      {
+        "id": "总体架构与流路",
+        "title": "总体架构与流路"
+      },
+      {
+        "id": "风扇压气机与性能取舍",
+        "title": "风扇、压气机与性能取舍"
+      },
+      {
+        "id": "燃烧涡轮冷却与材料",
+        "title": "燃烧、涡轮、冷却与材料"
+      },
+      {
+        "id": "控制附件与健康管理",
+        "title": "控制、附件与健康管理"
+      },
+      {
+        "id": "公式与可复算算例",
+        "title": "公式与可复算算例"
+      },
+      {
+        "id": "改型平台与服役事件",
+        "title": "改型、平台与服役事件"
+      },
+      {
+        "id": "优势局限与工程分析步骤",
+        "title": "优势、局限与工程分析步骤"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图像许可",
+        "title": "参考资料与图像许可"
+      }
+    ],
+    "validationNeedles": [
+      "78 英寸风扇",
+      "33,000 lbf",
+      "61.2 kg/(kN·h)",
+      "2025-0171R2"
+    ],
     "figures": [
-      {"src":"/p/13fe59c2/leap-1a-a320neo.jpg","title":"EasyJet A320neo 上在役 LEAP 发动机整体风扇与短舱","author":"Actualcpscm","sourceUrl":"https://commons.wikimedia.org/wiki/File:CFM_International_LEAP_engine_on_a_2023_Airbus_A320neo_operated_by_EasyJet.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-      {"src":"/p/13fe59c2/leap-family-display.jpg","title":"巴黎航展 Safran 展台 LEAP 家族展示件侧面（具体 -1A 子型号未确认）","author":"Marc Lacoste","sourceUrl":"https://commons.wikimedia.org/wiki/File:Paris_Air_Show_2017_LEAP_left_side.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-      {"src":"/p/13fe59c2/leap-family-fan-display.jpg","title":"巴黎航展 Safran 展台 LEAP 家族展示件风扇（具体 -1A 子型号未确认）","author":"Marc Lacoste","sourceUrl":"https://commons.wikimedia.org/wiki/File:Paris_Air_Show_2017_LEAP_fan.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+      {
+        "src": "/p/13fe59c2/leap-1a-a320neo.jpg",
+        "title": "EasyJet A320neo 上在役 LEAP 发动机整体风扇与短舱",
+        "author": "Actualcpscm",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CFM_International_LEAP_engine_on_a_2023_Airbus_A320neo_operated_by_EasyJet.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "src": "/p/13fe59c2/leap-family-display.jpg",
+        "title": "巴黎航展 Safran 展台 LEAP 家族展示件侧面（具体 -1A 子型号未确认）",
+        "author": "Marc Lacoste",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_Air_Show_2017_LEAP_left_side.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "src": "/p/13fe59c2/leap-family-fan-display.jpg",
+        "title": "巴黎航展 Safran 展台 LEAP 家族展示件风扇（具体 -1A 子型号未确认）",
+        "author": "Marc Lacoste",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_Air_Show_2017_LEAP_fan.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     ],
     "sources": [
-      {"title":"CFM LEAP overview","url":"https://www.cfmaeroengines.com/leap"},
-      {"title":"CFM first LEAP-1A production delivery and technologies","url":"https://www.cfmaeroengines.com/press-articles/cfm-delivers-first-production-leap-1a-engines-to-airbus"},
-      {"title":"CFM Pegasus LEAP-1A entry into service","url":"https://www.cfmaeroengines.com/press-articles/pegasus-airlines-enjoys-smooth-entry-into-service--with-leap-1a"},
-      {"title":"EASA E.110 LEAP-1A and LEAP-1C type certificate","url":"https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easae110-leap-1a-leap-1c-series-engines"},
-      {"title":"CFM LEAP continuous improvement","url":"https://www.cfmaeroengines.com/leap/continuous-improvement"},
-      {"title":"EASA AD 2025-0171R2 HPT blade inspection","url":"https://ad.easa.europa.eu/ad/2025-0171R2"},
-      {"title":"GE Aerospace 18 composite fan blades","url":"https://www.geaerospace.com/news/zh-hans/press-releases/joint-ventures/cfm56-reaches-record-production-rate-cfm-delivers-30000th-engine"},
-      {"title":"NLR-TP-2020-114 LEAP-1A26 modeling parameters","url":"https://reports.nlr.nl/bitstream/handle/10921/1544/TP-2020-114.pdf"}
+      {
+        "title": "CFM LEAP overview",
+        "url": "https://www.cfmaeroengines.com/leap"
+      },
+      {
+        "title": "CFM first LEAP-1A production delivery and technologies",
+        "url": "https://www.cfmaeroengines.com/press-articles/cfm-delivers-first-production-leap-1a-engines-to-airbus"
+      },
+      {
+        "title": "CFM Pegasus LEAP-1A entry into service",
+        "url": "https://www.cfmaeroengines.com/press-articles/pegasus-airlines-enjoys-smooth-entry-into-service--with-leap-1a"
+      },
+      {
+        "title": "EASA E.110 LEAP-1A and LEAP-1C type certificate",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easae110-leap-1a-leap-1c-series-engines"
+      },
+      {
+        "title": "CFM LEAP continuous improvement",
+        "url": "https://www.cfmaeroengines.com/leap/continuous-improvement"
+      },
+      {
+        "title": "EASA AD 2025-0171R2 HPT blade inspection",
+        "url": "https://ad.easa.europa.eu/ad/2025-0171R2"
+      },
+      {
+        "title": "GE Aerospace 18 composite fan blades",
+        "url": "https://www.geaerospace.com/news/zh-hans/press-releases/joint-ventures/cfm56-reaches-record-production-rate-cfm-delivers-30000th-engine"
+      },
+      {
+        "title": "NLR-TP-2020-114 LEAP-1A26 modeling parameters",
+        "url": "https://reports.nlr.nl/bitstream/handle/10921/1544/TP-2020-114.pdf"
+      }
     ],
     "nextTopic": "基础/方法：涵道比、风扇压比与短舱阻力如何共同决定推进效率"
   },
@@ -129,34 +408,122 @@
     "type": "设计与控制方法",
     "date": "2026-10-17",
     "updated": "2026-10-19",
-    "heroImage": "/p/f9ef6023/engine-health-evidence.svg",
+    "heroImage": "/p/f9ef6023/cover-rr-trent900-core.webp",
     "summary": "承接第13期齿轮箱热与扭振，本期把气路性能、滑油温度与碎屑、振动等测点放进同一诊断证据链。以 FAA 条件监测建议和 NASA 传感器选择/模型残差原始研究为基础，演示工况匹配、标准化残差与相关通道联合判断；所有阈值和数据均为教学假设，不代替型号维修程序。",
     "contentFile": "data/aeroengine/2026-10-17-engine-health-monitoring-sensor-fusion.html",
-    "keyConcepts": ["发动机健康监测", "传感器选择", "气路性能趋势", "残差", "标准化残差", "协方差", "传感器偏置", "滑油温度", "金属碎屑", "振动阶次", "故障隔离", "误报率"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"概念与物理直觉","title":"概念与物理直觉"},
-      {"id":"测点与证据矩阵","title":"测点与证据矩阵"},
-      {"id":"残差公式与变量","title":"残差公式与变量"},
-      {"id":"可复算算例","title":"可复算的简化算例"},
-      {"id":"工程分析执行步骤","title":"工程分析执行步骤"},
-      {"id":"常见误区与失效边界","title":"常见误区与失效边界"},
-      {"id":"与整机和其他部件耦合","title":"与整机和其他部件的耦合"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "发动机健康监测",
+      "传感器选择",
+      "气路性能趋势",
+      "残差",
+      "标准化残差",
+      "协方差",
+      "传感器偏置",
+      "滑油温度",
+      "金属碎屑",
+      "振动阶次",
+      "故障隔离",
+      "误报率"
     ],
-    "validationNeedles": ["z<sub>EGT</sub>=5", "D²=5²+4²+2²=45", "D²=4+9+1=14", "e<sub>i</sub>=y<sub>i</sub>"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：Rolls-Royce Trent 900"
+      },
+      {
+        "id": "概念与物理直觉",
+        "title": "概念与物理直觉"
+      },
+      {
+        "id": "测点与证据矩阵",
+        "title": "测点与证据矩阵"
+      },
+      {
+        "id": "残差公式与变量",
+        "title": "残差公式与变量"
+      },
+      {
+        "id": "可复算算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "工程分析执行步骤",
+        "title": "工程分析执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和其他部件耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "z<sub>EGT</sub>=5",
+      "D²=5²+4²+2²=45",
+      "D²=4+9+1=14",
+      "e<sub>i</sub>=y<sub>i</sub>"
+    ],
     "figures": [
-      {"src":"/p/f9ef6023/engine-health-evidence.svg","title":"发动机健康监测多通道证据链原创教学图","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"FAA AC 120-113; NASA/TM-2016-218926; NASA/TM-2003-212526"}
+      {
+        "src": "/p/f9ef6023/cover-rr-trent900-core.webp",
+        "title": "Rolls-Royce Trent 900 真实发动机封面实拍",
+        "author": "Dr Brains",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airbus_Lagard%C3%A8re_-_Trent_900_engine_MSN100_(2).JPG"
+      },
+      {
+        "src": "/p/f9ef6023/engine-health-evidence.svg",
+        "title": "发动机健康监测多通道证据链原创教学图",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "FAA AC 120-113; NASA/TM-2016-218926; NASA/TM-2003-212526"
+      }
     ],
     "sources": [
-      {"title":"FAA-H-8083-32B Powerplant Handbook, Chapter 8","url":"https://www.faa.gov/sites/faa.gov/files/10_amtp_ch8.pdf"},
-      {"title":"FAA AC 120-113 CHG 1","url":"https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-113_Chg_1.pdf"},
-      {"title":"NASA/TM-2016-218926 Sensor Selection","url":"https://ntrs.nasa.gov/citations/20160001158"},
-      {"title":"NASA/TM-2003-212526 Kalman filter fault diagnostics","url":"https://ntrs.nasa.gov/citations/20030067984"},
-      {"title":"NASA/TM-2010-216358 On-board trend monitoring","url":"https://ntrs.nasa.gov/citations/20100024368"}
+      {
+        "title": "FAA-H-8083-32B Powerplant Handbook, Chapter 8",
+        "url": "https://www.faa.gov/sites/faa.gov/files/10_amtp_ch8.pdf"
+      },
+      {
+        "title": "FAA AC 120-113 CHG 1",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-113_Chg_1.pdf"
+      },
+      {
+        "title": "NASA/TM-2016-218926 Sensor Selection",
+        "url": "https://ntrs.nasa.gov/citations/20160001158"
+      },
+      {
+        "title": "NASA/TM-2003-212526 Kalman filter fault diagnostics",
+        "url": "https://ntrs.nasa.gov/citations/20030067984"
+      },
+      {
+        "title": "NASA/TM-2010-216358 On-board trend monitoring",
+        "url": "https://ntrs.nasa.gov/citations/20100024368"
+      }
     ],
     "nextTopic": "经典发动机剖析：以公开资料充分的 CFM LEAP-1A 为例，映射气路测点、控制限制与可证实的维护证据"
   },
@@ -169,36 +536,135 @@
     "type": "设计与控制方法",
     "date": "2026-10-14",
     "updated": "2026-10-14",
-    "heroImage": "/p/61773c64/gearbox-energy-thermal.svg",
+    "heroImage": "/p/61773c64/cover-pw1500g-gtf.webp",
     "summary": "承接第12期PW1100G-JM剖析，本期用NASA齿轮损失、热管理和动力学原始研究说明减速齿轮箱的功率损失与滑油散热，并以10 MW输入、99%效率得到100 kW教学热负荷，进一步用两惯量模型估计扭振频率；重点是可复算方法与整机耦合，而非某型号保密参数。",
     "contentFile": "data/aeroengine/2026-10-14-geared-fan-gearbox-thermal-torsion.html",
-    "keyConcepts": ["减速齿轮箱", "齿轮风扇", "传动效率", "热平衡", "滑油", "燃油油冷器", "空气油冷器", "风阻损失", "扭振", "两惯量", "模态", "健康监测"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"概念与物理直觉","title":"概念与物理直觉"},
-      {"id":"功率和热平衡公式","title":"功率与热平衡公式"},
-      {"id":"可复算热负荷算例","title":"可复算的简化算例：热负荷"},
-      {"id":"扭振模型与算例","title":"扭振模型与算例"},
-      {"id":"工程分析执行步骤","title":"工程分析的执行步骤"},
-      {"id":"常见误区与失效边界","title":"常见误区与失效边界"},
-      {"id":"与整机和其他部件耦合","title":"与整机和其他部件的耦合"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "减速齿轮箱",
+      "齿轮风扇",
+      "传动效率",
+      "热平衡",
+      "滑油",
+      "燃油油冷器",
+      "空气油冷器",
+      "风阻损失",
+      "扭振",
+      "两惯量",
+      "模态",
+      "健康监测"
     ],
-    "validationNeedles": ["100 kW", "25 K", "11.25 Hz", "P<sub>loss</sub>", "Q̇<sub>oil</sub>"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：普惠 PW1500G（PurePower GTF）"
+      },
+      {
+        "id": "概念与物理直觉",
+        "title": "概念与物理直觉"
+      },
+      {
+        "id": "功率和热平衡公式",
+        "title": "功率与热平衡公式"
+      },
+      {
+        "id": "可复算热负荷算例",
+        "title": "可复算的简化算例：热负荷"
+      },
+      {
+        "id": "扭振模型与算例",
+        "title": "扭振模型与算例"
+      },
+      {
+        "id": "工程分析执行步骤",
+        "title": "工程分析的执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和其他部件耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "100 kW",
+      "25 K",
+      "11.25 Hz",
+      "P<sub>loss</sub>",
+      "Q̇<sub>oil</sub>"
+    ],
     "figures": [
-      {"src":"/p/61773c64/gearbox-energy-thermal.svg","title":"齿轮箱功率与热量路径原创教学图","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA/CR-168113 and NASA 20170009564; numerical values are stated teaching assumptions"},
-      {"src":"/p/61773c64/gearbox-torsion-model.svg","title":"两惯量扭振与频率计算原创教学图","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA 20130014755; numerical values are stated teaching assumptions"}
+      {
+        "src": "/p/61773c64/cover-pw1500g-gtf.webp",
+        "title": "普惠 PW1500G（PurePower GTF） 真实发动机封面实拍",
+        "author": "Delta News Hub",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bombardier_CS100_(26889780191).jpg"
+      },
+      {
+        "src": "/p/61773c64/gearbox-energy-thermal.svg",
+        "title": "齿轮箱功率与热量路径原创教学图",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA/CR-168113 and NASA 20170009564; numerical values are stated teaching assumptions"
+      },
+      {
+        "src": "/p/61773c64/gearbox-torsion-model.svg",
+        "title": "两惯量扭振与频率计算原创教学图",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA 20130014755; numerical values are stated teaching assumptions"
+      }
     ],
     "sources": [
-      {"title":"NASA/CR-168113 advanced gearbox heat rejection","url":"https://ntrs.nasa.gov/citations/19870019120"},
-      {"title":"NASA meshed gear windage loss experiment","url":"https://ntrs.nasa.gov/citations/20170009564"},
-      {"title":"NASA Gearbox Dynamics Modeling","url":"https://ntrs.nasa.gov/api/citations/20130014755/downloads/20130014755.pdf"},
-      {"title":"NASA geared-fan thermal management architecture","url":"https://ntrs.nasa.gov/citations/20170000881"},
-      {"title":"FAA-H-8083-32B Powerplant Handbook","url":"https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"},
-      {"title":"Pratt & Whitney GTF public architecture","url":"https://www.prattwhitney.com/products/commercial-engines/gtf"}
+      {
+        "title": "NASA/CR-168113 advanced gearbox heat rejection",
+        "url": "https://ntrs.nasa.gov/citations/19870019120"
+      },
+      {
+        "title": "NASA meshed gear windage loss experiment",
+        "url": "https://ntrs.nasa.gov/citations/20170009564"
+      },
+      {
+        "title": "NASA Gearbox Dynamics Modeling",
+        "url": "https://ntrs.nasa.gov/api/citations/20130014755/downloads/20130014755.pdf"
+      },
+      {
+        "title": "NASA geared-fan thermal management architecture",
+        "url": "https://ntrs.nasa.gov/citations/20170000881"
+      },
+      {
+        "title": "FAA-H-8083-32B Powerplant Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"
+      },
+      {
+        "title": "Pratt & Whitney GTF public architecture",
+        "url": "https://www.prattwhitney.com/products/commercial-engines/gtf"
+      }
     ],
     "nextTopic": "传感器与健康管理：把油温、金属碎屑、振动和转子性能漂移组合成可验证的诊断证据"
   },
@@ -214,36 +680,137 @@
     "heroImage": "/p/2c54c8a8/pw1127-installed.webp",
     "summary": "用FAA/EASA认证与新西兰CAA公开资料拆解PW1100G-JM的齿轮驱动风扇、双转子级数、FADEC额定逻辑和装机耦合，并用透明功率—扭矩算例解释齿轮如何交换转速与扭矩；单独审查2024年粉末冶金适航指令的部件与序列边界。",
     "contentFile": "data/aeroengine/2026-08-24-pw1100g-jm-geared-fan-durability.html",
-    "keyConcepts": ["PW1100G-JM", "齿轮风扇", "双转子", "功率平衡", "扭矩", "FADEC额定", "涵道比", "热管理", "粉末冶金", "适航指令"],
-    "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "公开参数与认证口径", "title": "公开参数与认证口径"},
-      {"id": "齿轮风扇与双转子流路", "title": "齿轮风扇与双转子流路"},
-      {"id": "必要公式与简化算例", "title": "必要公式与简化算例"},
-      {"id": "压气机燃烧室涡轮与冷却", "title": "压气机、燃烧室、涡轮与冷却"},
-      {"id": "控制逻辑型号谱系与平台", "title": "控制逻辑、型号谱系与平台"},
-      {"id": "服役经验与适航事件", "title": "服役经验与适航事件"},
-      {"id": "优势代价与失效边界", "title": "优势、代价与失效边界"},
-      {"id": "工程分析执行步骤", "title": "设计与分析执行步骤"},
-      {"id": "与整机和其他部件耦合", "title": "与整机和其他部件的耦合"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+    "keyConcepts": [
+      "PW1100G-JM",
+      "齿轮风扇",
+      "双转子",
+      "功率平衡",
+      "扭矩",
+      "FADEC额定",
+      "涵道比",
+      "热管理",
+      "粉末冶金",
+      "适航指令"
     ],
-    "validationNeedles": ["20 MW", "15.92 kN", "47.27 kN", "3级LPC", "8级HPC", "2级HPT", "3级LPT", "AD 2024-06-15"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "公开参数与认证口径",
+        "title": "公开参数与认证口径"
+      },
+      {
+        "id": "齿轮风扇与双转子流路",
+        "title": "齿轮风扇与双转子流路"
+      },
+      {
+        "id": "必要公式与简化算例",
+        "title": "必要公式与简化算例"
+      },
+      {
+        "id": "压气机燃烧室涡轮与冷却",
+        "title": "压气机、燃烧室、涡轮与冷却"
+      },
+      {
+        "id": "控制逻辑型号谱系与平台",
+        "title": "控制逻辑、型号谱系与平台"
+      },
+      {
+        "id": "服役经验与适航事件",
+        "title": "服役经验与适航事件"
+      },
+      {
+        "id": "优势代价与失效边界",
+        "title": "优势、代价与失效边界"
+      },
+      {
+        "id": "工程分析执行步骤",
+        "title": "设计与分析执行步骤"
+      },
+      {
+        "id": "与整机和其他部件耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "20 MW",
+      "15.92 kN",
+      "47.27 kN",
+      "3级LPC",
+      "8级HPC",
+      "2级HPT",
+      "3级LPT",
+      "AD 2024-06-15"
+    ],
     "figures": [
-      {"src": "/p/2c54c8a8/pw1127-installed.webp", "title": "A320neo上的PW1127G装机外观", "author": "Bene Riobó", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "basis": "Wikimedia Commons file page"},
-      {"src": "/p/2c54c8a8/pw1100g-power-path.svg", "title": "PW1100G-JM齿轮风扇功率路径教学示意", "author": "Qzl's Blog", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "basis": "FAA E00087EN, New Zealand CAA TAR 17/21B/13 and MTU public architecture"},
-      {"src": "/p/2c54c8a8/pw1000g-display.webp", "title": "PW1000G系列展示模型压气机局部", "author": "Bin im Garten", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "basis": "Wikimedia Commons file page"}
+      {
+        "src": "/p/2c54c8a8/pw1127-installed.webp",
+        "title": "A320neo上的PW1127G装机外观",
+        "author": "Bene Riobó",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "basis": "Wikimedia Commons file page"
+      },
+      {
+        "src": "/p/2c54c8a8/pw1100g-power-path.svg",
+        "title": "PW1100G-JM齿轮风扇功率路径教学示意",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "FAA E00087EN, New Zealand CAA TAR 17/21B/13 and MTU public architecture"
+      },
+      {
+        "src": "/p/2c54c8a8/pw1000g-display.webp",
+        "title": "PW1000G系列展示模型压气机局部",
+        "author": "Bin im Garten",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "basis": "Wikimedia Commons file page"
+      }
     ],
     "sources": [
-      {"title": "FAA TCDS E00087EN", "url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID139096157820250415180106.0001"},
-      {"title": "EASA IM.E.093 — PW1100G-JM Series", "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easaime093-pw1100g-jm-series-engines"},
-      {"title": "New Zealand CAA TAR 17/21B/13 Rev 2", "url": "https://www.aviation.govt.nz/assets/aircraft/type-acceptance-reports/PW1100G-PW1400G.pdf"},
-      {"title": "MTU GTF Engine Family", "url": "https://www.mtu.de/engines/commercial-aircraft-engines/narrowbody-and-regional-jets/gtf-engine-family/"},
-      {"title": "FAA AD 2024-06-15", "url": "https://www.federalregister.gov/documents/2024/03/27/2024-06419/airworthiness-directives-international-aero-engines-llc-engines"},
-      {"title": "Pratt & Whitney GTF Multimedia", "url": "https://www.prattwhitney.com/newsroom/multimedia/gtf-engine"}
+      {
+        "title": "FAA TCDS E00087EN",
+        "url": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID139096157820250415180106.0001"
+      },
+      {
+        "title": "EASA IM.E.093 — PW1100G-JM Series",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easaime093-pw1100g-jm-series-engines"
+      },
+      {
+        "title": "New Zealand CAA TAR 17/21B/13 Rev 2",
+        "url": "https://www.aviation.govt.nz/assets/aircraft/type-acceptance-reports/PW1100G-PW1400G.pdf"
+      },
+      {
+        "title": "MTU GTF Engine Family",
+        "url": "https://www.mtu.de/engines/commercial-aircraft-engines/narrowbody-and-regional-jets/gtf-engine-family/"
+      },
+      {
+        "title": "FAA AD 2024-06-15",
+        "url": "https://www.federalregister.gov/documents/2024/03/27/2024-06419/airworthiness-directives-international-aero-engines-llc-engines"
+      },
+      {
+        "title": "Pratt & Whitney GTF Multimedia",
+        "url": "https://www.prattwhitney.com/newsroom/multimedia/gtf-engine"
+      }
     ],
     "nextTopic": "齿轮箱热管理与扭振：如何把效率损失、油路、轴承温度和整机瞬态放入同一验证矩阵"
   },
@@ -256,40 +823,149 @@
     "type": "设计与控制方法",
     "date": "2026-08-21",
     "updated": "2026-08-21",
-    "heroImage": "/p/f39e6def/fadec-transient-state-machine.png",
+    "heroImage": "/p/f39e6def/cover-pw-f119-testcell.webp",
     "summary": "从功率请求到燃油计量阀，拆解FADEC的目标生成、加速上限、减速稀熄下限、温度/转速限制与起动状态机，并用透明教学数据复算限制器仲裁、转子平均加速度和最小喘振裕度。",
     "contentFile": "data/aeroengine/2026-08-21-fadec-start-acceleration-deceleration-control.html",
-    "keyConcepts": ["FADEC", "起动状态机", "燃油调度", "加速限制", "减速稀熄下限", "喘振裕度", "温度限制", "转速限制", "无扰切换", "故障容错"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},
-      {"id":"核心结论","title":"核心结论"},
-      {"id":"从功率请求到燃油指令","title":"从功率请求到燃油指令"},
-      {"id":"限制器仲裁与必要公式","title":"限制器仲裁与必要公式"},
-      {"id":"可复算的简化算例","title":"可复算的简化算例"},
-      {"id":"起动状态机","title":"起动状态机"},
-      {"id":"加速控制与喘振温度权衡","title":"加速控制与喘振—温度权衡"},
-      {"id":"减速熄火与再点火逻辑","title":"减速、熄火与再点火逻辑"},
-      {"id":"故障容错与验证","title":"故障容错与验证"},
-      {"id":"设计分析执行步骤","title":"设计、分析与控制的执行步骤"},
-      {"id":"常见误区与失效边界","title":"常见误区与失效边界"},
-      {"id":"与整机和其他部件耦合","title":"与整机和其他部件的耦合"},
-      {"id":"自测题","title":"自测题"},
-      {"id":"答案与下一期衔接","title":"答案与下一期衔接"},
-      {"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "FADEC",
+      "起动状态机",
+      "燃油调度",
+      "加速限制",
+      "减速稀熄下限",
+      "喘振裕度",
+      "温度限制",
+      "转速限制",
+      "无扰切换",
+      "故障容错"
     ],
-    "validationNeedles": ["min(0.88", "0.72", "13.25%/s", "12.8%", "0.24", "4.76%", "0.76%", "W<sub>f,dec/LBO</sub>"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：普惠 F119-PW-100"
+      },
+      {
+        "id": "从功率请求到燃油指令",
+        "title": "从功率请求到燃油指令"
+      },
+      {
+        "id": "限制器仲裁与必要公式",
+        "title": "限制器仲裁与必要公式"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "起动状态机",
+        "title": "起动状态机"
+      },
+      {
+        "id": "加速控制与喘振温度权衡",
+        "title": "加速控制与喘振—温度权衡"
+      },
+      {
+        "id": "减速熄火与再点火逻辑",
+        "title": "减速、熄火与再点火逻辑"
+      },
+      {
+        "id": "故障容错与验证",
+        "title": "故障容错与验证"
+      },
+      {
+        "id": "设计分析执行步骤",
+        "title": "设计、分析与控制的执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和其他部件耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "min(0.88",
+      "0.72",
+      "13.25%/s",
+      "12.8%",
+      "0.24",
+      "4.76%",
+      "0.76%",
+      "W<sub>f,dec/LBO</sub>"
+    ],
     "figures": [
-      {"src":"/p/f39e6def/fadec-transient-state-machine.svg","fallback":"/p/f39e6def/fadec-transient-state-machine.png","title":"FADEC燃油限制器仲裁、教学加速曲线和起动状态机","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"FAA AC 33.28-3, 14 CFR 33.28/33.73, NASA 19750015501, 19930089108, 20150021871 and 20240000148"}
+      {
+        "src": "/p/f39e6def/cover-pw-f119-testcell.webp",
+        "title": "普惠 F119-PW-100 真实发动机封面实拍",
+        "author": "Photo by Airman 1st Class Michael Shoemaker",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_DVIDSHUB_-_Test_Cell_(Image_6_of_9).jpg"
+      },
+      {
+        "src": "/p/f39e6def/fadec-transient-state-machine.svg",
+        "fallback": "/p/f39e6def/fadec-transient-state-machine.png",
+        "title": "FADEC燃油限制器仲裁、教学加速曲线和起动状态机",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "FAA AC 33.28-3, 14 CFR 33.28/33.73, NASA 19750015501, 19930089108, 20150021871 and 20240000148"
+      }
     ],
     "sources": [
-      {"title":"FAA AC 33.28-3: Engine Control Systems","url":"https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33_28-3.pdf"},
-      {"title":"14 CFR 33.28: Engine Control Systems","url":"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-C/section-33.28"},
-      {"title":"14 CFR 33.73: Power or Thrust Response","url":"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.73"},
-      {"title":"NASA: Aircraft Engine Controls","url":"https://ntrs.nasa.gov/citations/19750015501"},
-      {"title":"NACA RM E56C08: Temperature-Scheduled Acceleration Control","url":"https://ntrs.nasa.gov/citations/19930089108"},
-      {"title":"NASA: Closed-Loop Performance and Operability Requirements","url":"https://ntrs.nasa.gov/citations/20150021871"},
-      {"title":"NASA/TM-20240000148: Transient Optimization of an Electrified Gas Turbine Engine","url":"https://ntrs.nasa.gov/citations/20240000148"},
-      {"title":"EASA CS-E Engines","url":"https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-e-engines"}
+      {
+        "title": "FAA AC 33.28-3: Engine Control Systems",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33_28-3.pdf"
+      },
+      {
+        "title": "14 CFR 33.28: Engine Control Systems",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-C/section-33.28"
+      },
+      {
+        "title": "14 CFR 33.73: Power or Thrust Response",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.73"
+      },
+      {
+        "title": "NASA: Aircraft Engine Controls",
+        "url": "https://ntrs.nasa.gov/citations/19750015501"
+      },
+      {
+        "title": "NACA RM E56C08: Temperature-Scheduled Acceleration Control",
+        "url": "https://ntrs.nasa.gov/citations/19930089108"
+      },
+      {
+        "title": "NASA: Closed-Loop Performance and Operability Requirements",
+        "url": "https://ntrs.nasa.gov/citations/20150021871"
+      },
+      {
+        "title": "NASA/TM-20240000148: Transient Optimization of an Electrified Gas Turbine Engine",
+        "url": "https://ntrs.nasa.gov/citations/20240000148"
+      },
+      {
+        "title": "EASA CS-E Engines",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-e-engines"
+      }
     ],
     "nextTopic": "经典型号剖析：选择一台公开资料充分、控制与可靠性事件可核验的代表性发动机，重点阅读认证参数、轴系级数、限制逻辑和改型代价"
   },
@@ -302,26 +978,146 @@
     "type": "基础与前置知识",
     "date": "2026-08-18",
     "updated": "2026-08-18",
-    "heroImage": "/p/0ef0310c/combustor-stability-map.png",
+    "heroImage": "/p/0ef0310c/cover-ge-f404-burner.webp",
     "summary": "用雾化、蒸发、回流输运与时间尺度解释稀熄和高空再点火，借教学算例复算Damköhler数，并把燃烧稳定下限放入FADEC加减速、温度、超转与喘振限制的共同约束中。",
     "contentFile": "data/aeroengine/2026-08-18-combustor-lean-blowout-stability.html",
-    "keyConcepts": ["稀熄LBO", "火焰稳定", "回流区", "燃油雾化", "高空再点火", "Damköhler数", "停留时间", "FADEC", "加减速调度", "燃烧稳定边界"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},{"id":"核心结论","title":"核心结论"},{"id":"从雾化到火焰锚定","title":"从雾化到火焰锚定"},{"id":"时间尺度与Damkohler数","title":"时间尺度与 Damköhler 数"},{"id":"压力温度与高空再点火","title":"压力、温度与高空再点火"},{"id":"可复算简化算例","title":"可复算的简化算例"},{"id":"加减速中的燃油调度","title":"加减速中的燃油调度"},{"id":"点火与再点火","title":"点火与再点火"},{"id":"设计分析执行步骤","title":"设计、分析与控制的执行步骤"},{"id":"常见误区与失效边界","title":"常见误区与失效边界"},{"id":"与整机部件耦合","title":"与整机、部件和排放的耦合"},{"id":"自测题","title":"自测题"},{"id":"答案与下一期衔接","title":"答案与下一期衔接"},{"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "稀熄LBO",
+      "火焰稳定",
+      "回流区",
+      "燃油雾化",
+      "高空再点火",
+      "Damköhler数",
+      "停留时间",
+      "FADEC",
+      "加减速调度",
+      "燃烧稳定边界"
     ],
-    "validationNeedles": ["Da<sub>eff</sub>", "7.5 ms", "2.50", "1.50", "下降 40%", "φ=0.096", "φ=0.087", "600-1000 K", "5-30 atm"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：General Electric F404"
+      },
+      {
+        "id": "从雾化到火焰锚定",
+        "title": "从雾化到火焰锚定"
+      },
+      {
+        "id": "时间尺度与Damkohler数",
+        "title": "时间尺度与 Damköhler 数"
+      },
+      {
+        "id": "压力温度与高空再点火",
+        "title": "压力、温度与高空再点火"
+      },
+      {
+        "id": "可复算简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "加减速中的燃油调度",
+        "title": "加减速中的燃油调度"
+      },
+      {
+        "id": "点火与再点火",
+        "title": "点火与再点火"
+      },
+      {
+        "id": "设计分析执行步骤",
+        "title": "设计、分析与控制的执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机部件耦合",
+        "title": "与整机、部件和排放的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "Da<sub>eff</sub>",
+      "7.5 ms",
+      "2.50",
+      "1.50",
+      "下降 40%",
+      "φ=0.096",
+      "φ=0.087",
+      "600-1000 K",
+      "5-30 atm"
+    ],
     "figures": [
-      {"src":"/p/0ef0310c/combustor-stability-map.svg","fallback":"/p/0ef0310c/combustor-stability-map.png","title":"燃烧室回流稳焰、定性稀熄边界与FADEC多重约束","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA NTRS 20205004395, 20190032081, 19940024763, 19870015145 and FAA AC 33.28-3"}
+      {
+        "src": "/p/0ef0310c/cover-ge-f404-burner.webp",
+        "title": "General Electric F404 真实发动机封面实拍",
+        "author": "RoyKabanlit",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FA-50PH_-_Engine_(Balikatan_2016).JPG"
+      },
+      {
+        "src": "/p/0ef0310c/combustor-stability-map.svg",
+        "fallback": "/p/0ef0310c/combustor-stability-map.png",
+        "title": "燃烧室回流稳焰、定性稀熄边界与FADEC多重约束",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA NTRS 20205004395, 20190032081, 19940024763, 19870015145 and FAA AC 33.28-3"
+      }
     ],
     "sources": [
-      {"title":"NASA: LBO Simulations in an RQL Gas Turbine Combustor","url":"https://ntrs.nasa.gov/citations/20205004395"},
-      {"title":"NASA: Fuel Sensitivity of Lean Blowout in an RQL Combustor","url":"https://ntrs.nasa.gov/citations/20190032081"},
-      {"title":"NASA: Studies of Lean Blowout in a Research Combustor","url":"https://ntrs.nasa.gov/citations/19940024763"},
-      {"title":"NASA CR-179582: Altitude Relight Rig","url":"https://ntrs.nasa.gov/api/citations/19870015145/downloads/19870015145.pdf"},
-      {"title":"NASA: Cycle Variables in a Lean Premixed Primary Zone","url":"https://ntrs.nasa.gov/citations/19780059658"},
-      {"title":"FAA AC 33.28-3: Engine Control Systems","url":"https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33_28-3.pdf"},
-      {"title":"14 CFR 33.73: Power or Thrust Response","url":"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.73"},
-      {"title":"EASA CS-E Engines","url":"https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-e-engines"}
+      {
+        "title": "NASA: LBO Simulations in an RQL Gas Turbine Combustor",
+        "url": "https://ntrs.nasa.gov/citations/20205004395"
+      },
+      {
+        "title": "NASA: Fuel Sensitivity of Lean Blowout in an RQL Combustor",
+        "url": "https://ntrs.nasa.gov/citations/20190032081"
+      },
+      {
+        "title": "NASA: Studies of Lean Blowout in a Research Combustor",
+        "url": "https://ntrs.nasa.gov/citations/19940024763"
+      },
+      {
+        "title": "NASA CR-179582: Altitude Relight Rig",
+        "url": "https://ntrs.nasa.gov/api/citations/19870015145/downloads/19870015145.pdf"
+      },
+      {
+        "title": "NASA: Cycle Variables in a Lean Premixed Primary Zone",
+        "url": "https://ntrs.nasa.gov/citations/19780059658"
+      },
+      {
+        "title": "FAA AC 33.28-3: Engine Control Systems",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33_28-3.pdf"
+      },
+      {
+        "title": "14 CFR 33.73: Power or Thrust Response",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.73"
+      },
+      {
+        "title": "EASA CS-E Engines",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-e-engines"
+      }
     ],
     "nextTopic": "FADEC起动、加速与减速控制：把燃油比调度、转子加速度、喘振裕度、温度限制和自动再点火写成可执行状态机"
   },
@@ -337,25 +1133,162 @@
     "heroImage": "/p/c4863d43/trent-xwb-97-hero.webp",
     "summary": "以EASA型号合格证为认证基线，拆解Trent XWB-97的三转子流路、431.5 kN起飞额定、TGT与TIT口径、N1禁止稳定区、引气源切换及热端耐久性，并用XWB-84对照复算推力、干重和导出推重比变化。",
     "contentFile": "data/aeroengine/2026-08-15-trent-xwb-97-three-spool-durability.html",
-    "keyConcepts": ["Trent XWB-97", "三转子匹配", "97,000 lbf", "总压比", "TGT与TIT", "FADEC", "N1禁止稳定区", "涡轮冷却", "热端耐久性", "适航指令"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},{"id":"核心结论","title":"核心结论"},{"id":"公开参数与认证口径","title":"公开参数与认证口径"},{"id":"三转子流路与轴系","title":"三转子流路与轴系"},{"id":"风扇压气机与燃烧室","title":"风扇、压气机与燃烧室"},{"id":"涡轮冷却与温度口径","title":"涡轮、冷却与温度口径"},{"id":"控制逻辑与运行限制","title":"控制逻辑与运行限制"},{"id":"型号谱系与应用平台","title":"型号谱系与应用平台"},{"id":"可复算的简化算例","title":"可复算的简化算例"},{"id":"服役可靠性与适航事件","title":"服役可靠性与适航事件"},{"id":"优势代价与失效边界","title":"优势、代价与失效边界"},{"id":"工程分析步骤与整机耦合","title":"工程分析步骤与整机耦合"},{"id":"自测题","title":"自测题"},{"id":"答案与下一期衔接","title":"答案与下一期衔接"},{"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "Trent XWB-97",
+      "三转子匹配",
+      "97,000 lbf",
+      "总压比",
+      "TGT与TIT",
+      "FADEC",
+      "N1禁止稳定区",
+      "涡轮冷却",
+      "热端耐久性",
+      "适航指令"
     ],
-    "validationNeedles": ["431.5 kN", "7549 kg", "15.22%", "3.74%", "5.829", "64%–84%", "900 ℃", "AD 2024-0182"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "公开参数与认证口径",
+        "title": "公开参数与认证口径"
+      },
+      {
+        "id": "三转子流路与轴系",
+        "title": "三转子流路与轴系"
+      },
+      {
+        "id": "风扇压气机与燃烧室",
+        "title": "风扇、压气机与燃烧室"
+      },
+      {
+        "id": "涡轮冷却与温度口径",
+        "title": "涡轮、冷却与温度口径"
+      },
+      {
+        "id": "控制逻辑与运行限制",
+        "title": "控制逻辑与运行限制"
+      },
+      {
+        "id": "型号谱系与应用平台",
+        "title": "型号谱系与应用平台"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "服役可靠性与适航事件",
+        "title": "服役可靠性与适航事件"
+      },
+      {
+        "id": "优势代价与失效边界",
+        "title": "优势、代价与失效边界"
+      },
+      {
+        "id": "工程分析步骤与整机耦合",
+        "title": "工程分析步骤与整机耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "431.5 kN",
+      "7549 kg",
+      "15.22%",
+      "3.74%",
+      "5.829",
+      "64%–84%",
+      "900 ℃",
+      "AD 2024-0182"
+    ],
     "figures": [
-      {"src":"/p/c4863d43/trent-xwb-display.webp","title":"航展展示的Trent XWB系列发动机","author":"Matti Blume","sourceUrl":"https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_XWB,_ILA_2018.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modification":"缩放并转换为WebP"},
-      {"src":"/p/c4863d43/trent-xwb-97-flowpath.svg","fallback":"/p/c4863d43/trent-xwb-97-flowpath.png","title":"Trent XWB-97公开流路与三根同轴转子","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"EASA.E.111 Issue 20 and Rolls-Royce Trent XWB high-resolution poster"},
-      {"src":"/p/c4863d43/trent-xwb-fan.webp","title":"Trent XWB系列风扇正面","author":"Matti Blume","sourceUrl":"https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_XWB_Fan,_ILA_2018.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modification":"缩放并转换为WebP"},
-      {"src":"/p/c4863d43/a350-1000-installation.webp","title":"Qatar Airways Airbus A350-1000与Trent XWB-97装机状态","author":"Md Shaifuzzaman Ayon","sourceUrl":"https://commons.wikimedia.org/wiki/File:Qatar_Airways_A7-ANF_Airbus_A350-1041_MSN-161.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modification":"缩放并转换为WebP"},
-      {"src":"/p/c4863d43/trent-xwb-97-rating-comparison.svg","fallback":"/p/c4863d43/trent-xwb-97-rating-comparison.png","title":"XWB-84与XWB-97认证推力干重和导出推重比比较","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","sourceData":"/data/aeroengine/trent-xwb-97-rating-comparison.csv"}
+      {
+        "src": "/p/c4863d43/trent-xwb-display.webp",
+        "title": "航展展示的Trent XWB系列发动机",
+        "author": "Matti Blume",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_XWB,_ILA_2018.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "缩放并转换为WebP"
+      },
+      {
+        "src": "/p/c4863d43/trent-xwb-97-flowpath.svg",
+        "fallback": "/p/c4863d43/trent-xwb-97-flowpath.png",
+        "title": "Trent XWB-97公开流路与三根同轴转子",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "EASA.E.111 Issue 20 and Rolls-Royce Trent XWB high-resolution poster"
+      },
+      {
+        "src": "/p/c4863d43/trent-xwb-fan.webp",
+        "title": "Trent XWB系列风扇正面",
+        "author": "Matti Blume",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_XWB_Fan,_ILA_2018.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "缩放并转换为WebP"
+      },
+      {
+        "src": "/p/c4863d43/a350-1000-installation.webp",
+        "title": "Qatar Airways Airbus A350-1000与Trent XWB-97装机状态",
+        "author": "Md Shaifuzzaman Ayon",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_A7-ANF_Airbus_A350-1041_MSN-161.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "缩放并转换为WebP"
+      },
+      {
+        "src": "/p/c4863d43/trent-xwb-97-rating-comparison.svg",
+        "fallback": "/p/c4863d43/trent-xwb-97-rating-comparison.png",
+        "title": "XWB-84与XWB-97认证推力干重和导出推重比比较",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceData": "/data/aeroengine/trent-xwb-97-rating-comparison.csv"
+      }
     ],
     "sources": [
-      {"title":"EASA TCDS EASA.E.111 Issue 20","url":"https://www.easa.europa.eu/en/downloads/7635/en"},
-      {"title":"Rolls-Royce Trent XWB high-resolution poster","url":"https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-XWB.pdf"},
-      {"title":"Rolls-Royce: Trent XWB family surpasses 20 million flying hours","url":"https://www.rolls-royce.com/media/our-stories/discover/2024/trent-xwb-family-surpasses-20-million-flying-hours-and-its-just-the-beginning.aspx"},
-      {"title":"Rolls-Royce: A more robust Trent XWB-97 in the Middle East","url":"https://www.rolls-royce.com/media/our-stories/discover/2024/a-more-robust-trent-xwb-97-in-the-middle-east.aspx"},
-      {"title":"EASA follow-up airworthiness directive for Trent XWB engines","url":"https://www.easa.europa.eu/en/newsroom-and-events/news/easa-issues-follow-airworthiness-directive-trent-xwb-engines"},
-      {"title":"Airbus: Qatar Airways receives first A350-1000","url":"https://www.airbus.com/en/newsroom/news/2018-02-ready-for-service-qatar-airways-is-the-first-airline-to-receive-airbus-a350"}
+      {
+        "title": "EASA TCDS EASA.E.111 Issue 20",
+        "url": "https://www.easa.europa.eu/en/downloads/7635/en"
+      },
+      {
+        "title": "Rolls-Royce Trent XWB high-resolution poster",
+        "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-XWB.pdf"
+      },
+      {
+        "title": "Rolls-Royce: Trent XWB family surpasses 20 million flying hours",
+        "url": "https://www.rolls-royce.com/media/our-stories/discover/2024/trent-xwb-family-surpasses-20-million-flying-hours-and-its-just-the-beginning.aspx"
+      },
+      {
+        "title": "Rolls-Royce: A more robust Trent XWB-97 in the Middle East",
+        "url": "https://www.rolls-royce.com/media/our-stories/discover/2024/a-more-robust-trent-xwb-97-in-the-middle-east.aspx"
+      },
+      {
+        "title": "EASA follow-up airworthiness directive for Trent XWB engines",
+        "url": "https://www.easa.europa.eu/en/newsroom-and-events/news/easa-issues-follow-airworthiness-directive-trent-xwb-engines"
+      },
+      {
+        "title": "Airbus: Qatar Airways receives first A350-1000",
+        "url": "https://www.airbus.com/en/newsroom/news/2018-02-ready-for-service-qatar-airways-is-the-first-airline-to-receive-airbus-a350"
+      }
     ],
     "nextTopic": "燃烧室稀熄与稳定边界：把燃油雾化、回流区、点火、压力与加减速控制连成同一张图"
   },
@@ -368,24 +1301,133 @@
     "type": "设计与控制方法",
     "date": "2026-08-12",
     "updated": "2026-08-12",
-    "heroImage": "/p/5791113c/cooling-flow-match.png",
+    "heroImage": "/p/5791113c/cover-olympus-593.webp",
     "summary": "从压气机抽气站位出发，用孔口临界压比和堵塞流量算例，把冷却气的质量流、供压、燃烧旁路、逐排掺混、涡轮效率修正与轴功闭合纳入同一个可复算的部件匹配流程。",
     "contentFile": "data/aeroengine/2026-08-12-turbine-cooling-flow-component-matching.html",
-    "keyConcepts": ["涡轮冷却流量", "压气机引气", "孔口堵塞", "临界压比", "掺混总温", "逐叶排加气", "涡轮效率修正", "轴功闭合", "喘振裕度"],
-    "headings": [
-      {"id":"本期问题与学习目标","title":"本期问题与学习目标"},{"id":"核心结论","title":"核心结论"},{"id":"从压气机到涡轮的守恒链","title":"从压气机到涡轮的守恒链"},{"id":"孔口流量与压比","title":"孔口流量与压比"},{"id":"可复算简化算例","title":"可复算简化算例"},{"id":"冷气如何改变部件匹配","title":"冷气如何改变部件匹配"},{"id":"设计分析与控制步骤","title":"设计、分析与控制步骤"},{"id":"常见误区与失效模式","title":"常见误区与失效模式"},{"id":"整机耦合与工程取舍","title":"整机耦合与工程取舍"},{"id":"自测题","title":"自测题"},{"id":"答案与下一期衔接","title":"答案与下一期衔接"},{"id":"参考资料与图示许可","title":"参考资料与图示许可"}
+    "keyConcepts": [
+      "涡轮冷却流量",
+      "压气机引气",
+      "孔口堵塞",
+      "临界压比",
+      "掺混总温",
+      "逐叶排加气",
+      "涡轮效率修正",
+      "轴功闭合",
+      "喘振裕度"
     ],
-    "validationNeedles": ["0.528", "0.4375", "0.93 kg/s", "1.86%", "1683.4 K", "16.6 K", "m_dot∝Pt/√Tt", "逐排"],
+    "headings": [
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：Rolls-Royce/Snecma Olympus 593"
+      },
+      {
+        "id": "从压气机到涡轮的守恒链",
+        "title": "从压气机到涡轮的守恒链"
+      },
+      {
+        "id": "孔口流量与压比",
+        "title": "孔口流量与压比"
+      },
+      {
+        "id": "可复算简化算例",
+        "title": "可复算简化算例"
+      },
+      {
+        "id": "冷气如何改变部件匹配",
+        "title": "冷气如何改变部件匹配"
+      },
+      {
+        "id": "设计分析与控制步骤",
+        "title": "设计、分析与控制步骤"
+      },
+      {
+        "id": "常见误区与失效模式",
+        "title": "常见误区与失效模式"
+      },
+      {
+        "id": "整机耦合与工程取舍",
+        "title": "整机耦合与工程取舍"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
+    ],
+    "validationNeedles": [
+      "0.528",
+      "0.4375",
+      "0.93 kg/s",
+      "1.86%",
+      "1683.4 K",
+      "16.6 K",
+      "m_dot∝Pt/√Tt",
+      "逐排"
+    ],
     "figures": [
-      {"src":"/p/5791113c/cooling-flow-match.svg","fallback":"/p/5791113c/cooling-flow-match.png","title":"涡轮冷却流量进入部件匹配的质量与功率链","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","basis":"NASA-TM-81453 and NASA/CR-2010-216794"},
-      {"src":"/p/5791113c/cooling-flow-example.svg","fallback":"/p/5791113c/cooling-flow-example.png","title":"冷却孔口堵塞判定和混合温度算例","author":"Qzl's Blog","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","sourceData":"/data/aeroengine/turbine-cooling-flow-example.csv"}
+      {
+        "src": "/p/5791113c/cover-olympus-593.webp",
+        "title": "Rolls-Royce/Snecma Olympus 593 真实发动机封面实拍",
+        "author": "jabberwock",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snecma_Olympus_593_engine.jpg"
+      },
+      {
+        "src": "/p/5791113c/cooling-flow-match.svg",
+        "fallback": "/p/5791113c/cooling-flow-match.png",
+        "title": "涡轮冷却流量进入部件匹配的质量与功率链",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "NASA-TM-81453 and NASA/CR-2010-216794"
+      },
+      {
+        "src": "/p/5791113c/cooling-flow-example.svg",
+        "fallback": "/p/5791113c/cooling-flow-example.png",
+        "title": "冷却孔口堵塞判定和混合温度算例",
+        "author": "Qzl's Blog",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceData": "/data/aeroengine/turbine-cooling-flow-example.csv"
+      }
     ],
     "sources": [
-      {"title":"NASA-TM-81453: Algorithm for Calculating Turbine Cooling Flow and Efficiency Decrease","url":"https://ntrs.nasa.gov/citations/19800011581"},
-      {"title":"NASA TM X-1572: Analytical Methods for Cooled Turbine Performance","url":"https://ntrs.nasa.gov/api/citations/19680012223/downloads/19680012223.pdf"},
-      {"title":"NACA RM E51E24: Cooling Flow, Altitude and Compressor Bleed Point Effects","url":"https://ntrs.nasa.gov/citations/19930086721"},
-      {"title":"NASA/CR-2010-216794 Vol.2: Cooling-flow and Mixed-out Loss Calculation","url":"https://ntrs.nasa.gov/api/citations/20100042398/downloads/20100042398.pdf"},
-      {"title":"NASA NTRS: Effects of Film Injection on Performance of a Cooled Turbine","url":"https://ntrs.nasa.gov/citations/19780040993"}
+      {
+        "title": "NASA-TM-81453: Algorithm for Calculating Turbine Cooling Flow and Efficiency Decrease",
+        "url": "https://ntrs.nasa.gov/citations/19800011581"
+      },
+      {
+        "title": "NASA TM X-1572: Analytical Methods for Cooled Turbine Performance",
+        "url": "https://ntrs.nasa.gov/api/citations/19680012223/downloads/19680012223.pdf"
+      },
+      {
+        "title": "NACA RM E51E24: Cooling Flow, Altitude and Compressor Bleed Point Effects",
+        "url": "https://ntrs.nasa.gov/citations/19930086721"
+      },
+      {
+        "title": "NASA/CR-2010-216794 Vol.2: Cooling-flow and Mixed-out Loss Calculation",
+        "url": "https://ntrs.nasa.gov/api/citations/20100042398/downloads/20100042398.pdf"
+      },
+      {
+        "title": "NASA NTRS: Effects of Film Injection on Performance of a Cooled Turbine",
+        "url": "https://ntrs.nasa.gov/citations/19780040993"
+      }
     ],
     "nextTopic": "燃烧室稀熄与稳定边界：把燃油雾化、回流区、点火、压力与加减速控制连成同一张图"
   },
@@ -398,7 +1440,7 @@
     "type": "基础与前置知识",
     "date": "2026-08-09",
     "updated": "2026-08-09",
-    "heroImage": "/p/ce999041/temperature-stations.png",
+    "heroImage": "/p/ce999041/cover-eurojet-ej200.webp",
     "summary": "以NASA站位、FAA测温说明和EASA GE90 T49认证限制为主线，区分T3、T4/TIT、ITT、T49和EGT，建立总温/静温、传感器链路、内部冷却、气膜、TBC、局部金属温度、热应力与任务谱寿命之间的可复算闭环。",
     "contentFile": "data/aeroengine/2026-08-09-turbine-cooling-temperature-stations.html",
     "keyConcepts": [
@@ -414,21 +1456,70 @@
       "任务谱寿命"
     ],
     "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "站位与温度词典", "title": "站位与温度词典"},
-      {"id": "总温静温与测量链", "title": "总温、静温与测量链"},
-      {"id": "为什么EGT不等于T4", "title": "为什么 EGT 不等于 T4"},
-      {"id": "冷却的物理直觉", "title": "冷却的物理直觉"},
-      {"id": "冷却有效度与简化算例", "title": "冷却有效度与简化算例"},
-      {"id": "设计与分析步骤", "title": "设计与分析步骤"},
-      {"id": "寿命预算与温度裕度", "title": "寿命预算与温度裕度"},
-      {"id": "控制监测与失效模式", "title": "控制、监测与失效模式"},
-      {"id": "整机耦合与工程取舍", "title": "整机耦合与工程取舍"},
-      {"id": "常见误区", "title": "常见误区"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：Eurojet EJ200"
+      },
+      {
+        "id": "站位与温度词典",
+        "title": "站位与温度词典"
+      },
+      {
+        "id": "总温静温与测量链",
+        "title": "总温、静温与测量链"
+      },
+      {
+        "id": "为什么EGT不等于T4",
+        "title": "为什么 EGT 不等于 T4"
+      },
+      {
+        "id": "冷却的物理直觉",
+        "title": "冷却的物理直觉"
+      },
+      {
+        "id": "冷却有效度与简化算例",
+        "title": "冷却有效度与简化算例"
+      },
+      {
+        "id": "设计与分析步骤",
+        "title": "设计与分析步骤"
+      },
+      {
+        "id": "寿命预算与温度裕度",
+        "title": "寿命预算与温度裕度"
+      },
+      {
+        "id": "控制监测与失效模式",
+        "title": "控制、监测与失效模式"
+      },
+      {
+        "id": "整机耦合与工程取舍",
+        "title": "整机耦合与工程取舍"
+      },
+      {
+        "id": "常见误区",
+        "title": "常见误区"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
     ],
     "validationNeedles": [
       "Tt3 / T3",
@@ -443,6 +1534,14 @@
       "NASALIFE"
     ],
     "figures": [
+      {
+        "src": "/p/ce999041/cover-eurojet-ej200.webp",
+        "title": "Eurojet EJ200 真实发动机封面实拍",
+        "author": "Julian Herzog ( Website )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Afterburner_Eurojet_EJ200_turbofan_engine_for_Eurofighter_Typhoon_ILA_Berlin_2016_01.jpg"
+      },
       {
         "src": "/p/ce999041/temperature-stations.svg",
         "fallback": "/p/ce999041/temperature-stations.png",
@@ -463,16 +1562,46 @@
       }
     ],
     "sources": [
-      {"title": "NASA Glenn: Gas Turbine Schematic and Station Numbers", "url": "https://www.grc.nasa.gov/www/k-12/airplane/turbdraw.html"},
-      {"title": "NASA Glenn: Engine Temperature Variation", "url": "https://www.grc.nasa.gov/www/k-12/airplane/etr.html"},
-      {"title": "FAA-H-8083-32A Powerplant Handbook", "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-32-AMT-Powerplant-Vol-2.pdf"},
-      {"title": "FAA 14 CFR 33 / CS-E Turbine Engine Validation Guidance", "url": "https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/engine_prop/SSD_Turbine_Engines_List_14_CFR_33_Amdt_34_and_CS-E_Amdt_5.pdf"},
-      {"title": "EASA TCDS IM.E.002 Issue 05: GE90 Series Engines", "url": "https://www.easa.europa.eu/en/downloads/7799/en"},
-      {"title": "NASA TM-112760: Coolant Temperature and Mass Flow on Film Cooling", "url": "https://ntrs.nasa.gov/citations/19970026860"},
-      {"title": "NASA/TM-2007-214933: Thermal Barrier Coatings and Turbine Cooling", "url": "https://ntrs.nasa.gov/citations/20080002104"},
-      {"title": "NASA-TM-81453: Cooling Flow and Turbine Efficiency Decrease", "url": "https://ntrs.nasa.gov/citations/19800011581"},
-      {"title": "NASA NASALIFE: Predicting Lifetime of a Thermomechanically Loaded Component", "url": "https://ntrs.nasa.gov/citations/20110013627"},
-      {"title": "NASA-TP-1310: Film Cooling with Thermal-Barrier Coating", "url": "https://ntrs.nasa.gov/citations/19780023166"}
+      {
+        "title": "NASA Glenn: Gas Turbine Schematic and Station Numbers",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/turbdraw.html"
+      },
+      {
+        "title": "NASA Glenn: Engine Temperature Variation",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/etr.html"
+      },
+      {
+        "title": "FAA-H-8083-32A Powerplant Handbook",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-32-AMT-Powerplant-Vol-2.pdf"
+      },
+      {
+        "title": "FAA 14 CFR 33 / CS-E Turbine Engine Validation Guidance",
+        "url": "https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/engine_prop/SSD_Turbine_Engines_List_14_CFR_33_Amdt_34_and_CS-E_Amdt_5.pdf"
+      },
+      {
+        "title": "EASA TCDS IM.E.002 Issue 05: GE90 Series Engines",
+        "url": "https://www.easa.europa.eu/en/downloads/7799/en"
+      },
+      {
+        "title": "NASA TM-112760: Coolant Temperature and Mass Flow on Film Cooling",
+        "url": "https://ntrs.nasa.gov/citations/19970026860"
+      },
+      {
+        "title": "NASA/TM-2007-214933: Thermal Barrier Coatings and Turbine Cooling",
+        "url": "https://ntrs.nasa.gov/citations/20080002104"
+      },
+      {
+        "title": "NASA-TM-81453: Cooling Flow and Turbine Efficiency Decrease",
+        "url": "https://ntrs.nasa.gov/citations/19800011581"
+      },
+      {
+        "title": "NASA NASALIFE: Predicting Lifetime of a Thermomechanically Loaded Component",
+        "url": "https://ntrs.nasa.gov/citations/20110013627"
+      },
+      {
+        "title": "NASA-TP-1310: Film Cooling with Thermal-Barrier Coating",
+        "url": "https://ntrs.nasa.gov/citations/19780023166"
+      }
     ],
     "nextTopic": "涡轮冷却流量如何进入部件匹配：从压气机引气、孔口压比到主流掺混和效率修正"
   },
@@ -500,21 +1629,66 @@
       "适航与转子完整性"
     ],
     "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "公开参数与认证口径", "title": "公开参数与认证口径"},
-      {"id": "双转子流路与轴系", "title": "双转子流路与轴系"},
-      {"id": "大风扇与复合材料叶片", "title": "大风扇与复合材料叶片"},
-      {"id": "压气机燃烧室与涡轮", "title": "压气机、燃烧室与涡轮"},
-      {"id": "控制逻辑与运行限制", "title": "控制逻辑与运行限制"},
-      {"id": "型号谱系与应用平台", "title": "型号谱系与应用平台"},
-      {"id": "可复算的简化算例", "title": "可复算的简化算例"},
-      {"id": "服役可靠性与适航事件", "title": "服役可靠性与适航事件"},
-      {"id": "优势代价与失效边界", "title": "优势、代价与失效边界"},
-      {"id": "工程分析步骤与整机耦合", "title": "工程分析步骤与整机耦合"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "公开参数与认证口径",
+        "title": "公开参数与认证口径"
+      },
+      {
+        "id": "双转子流路与轴系",
+        "title": "双转子流路与轴系"
+      },
+      {
+        "id": "大风扇与复合材料叶片",
+        "title": "大风扇与复合材料叶片"
+      },
+      {
+        "id": "压气机燃烧室与涡轮",
+        "title": "压气机、燃烧室与涡轮"
+      },
+      {
+        "id": "控制逻辑与运行限制",
+        "title": "控制逻辑与运行限制"
+      },
+      {
+        "id": "型号谱系与应用平台",
+        "title": "型号谱系与应用平台"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "服役可靠性与适航事件",
+        "title": "服役可靠性与适航事件"
+      },
+      {
+        "id": "优势代价与失效边界",
+        "title": "优势、代价与失效边界"
+      },
+      {
+        "id": "工程分析步骤与整机耦合",
+        "title": "工程分析步骤与整机耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
     ],
     "validationNeedles": [
       "513.95 kN",
@@ -574,15 +1748,42 @@
       }
     ],
     "sources": [
-      {"title": "EASA TCDS IM.E.002 Issue 05：GE90 series engines", "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easaime002-general-electric-ge90-series-engines"},
-      {"title": "GE Aerospace：GE90 Engine", "url": "https://www.geaerospace.com/zh-hans/node/5141"},
-      {"title": "GE Aerospace Aviation History：GE90-115B", "url": "https://www.geaerospace.com/company/about-us/history"},
-      {"title": "GE90-115B Fan Completing Blade Testing", "url": "https://www.geaerospace.com/news/press-releases/commercial-engines/ge90-115b-fan-completing-blade-testing-schedule-first-engine-test"},
-      {"title": "GE Composite Fan Blade Revolution", "url": "https://www.geaerospace.com/news/ko/press-releases/commercial-engines/ges-composite-fan-blade-revolution-turns-20-years-old"},
-      {"title": "GE90-115B Development Progress", "url": "https://www.geaerospace.com/news/press-releases/commercial-engines/impressive-progress-ge90-115b-engine-continues"},
-      {"title": "Boeing 777 Design Highlights", "url": "https://www.boeing.com/commercial/777/design-highlights"},
-      {"title": "FAA Emergency AD 2019-21-51", "url": "https://ad.easa.europa.eu/blob/2019-21-51_Emergency.pdf/EAD_US-2019-21-51_1"},
-      {"title": "NASA：Recent Progress in Engine Noise Reduction Technologies", "url": "https://ntrs.nasa.gov/api/citations/20030032214/downloads/20030032214.pdf"}
+      {
+        "title": "EASA TCDS IM.E.002 Issue 05：GE90 series engines",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easaime002-general-electric-ge90-series-engines"
+      },
+      {
+        "title": "GE Aerospace：GE90 Engine",
+        "url": "https://www.geaerospace.com/zh-hans/node/5141"
+      },
+      {
+        "title": "GE Aerospace Aviation History：GE90-115B",
+        "url": "https://www.geaerospace.com/company/about-us/history"
+      },
+      {
+        "title": "GE90-115B Fan Completing Blade Testing",
+        "url": "https://www.geaerospace.com/news/press-releases/commercial-engines/ge90-115b-fan-completing-blade-testing-schedule-first-engine-test"
+      },
+      {
+        "title": "GE Composite Fan Blade Revolution",
+        "url": "https://www.geaerospace.com/news/ko/press-releases/commercial-engines/ges-composite-fan-blade-revolution-turns-20-years-old"
+      },
+      {
+        "title": "GE90-115B Development Progress",
+        "url": "https://www.geaerospace.com/news/press-releases/commercial-engines/impressive-progress-ge90-115b-engine-continues"
+      },
+      {
+        "title": "Boeing 777 Design Highlights",
+        "url": "https://www.boeing.com/commercial/777/design-highlights"
+      },
+      {
+        "title": "FAA Emergency AD 2019-21-51",
+        "url": "https://ad.easa.europa.eu/blob/2019-21-51_Emergency.pdf/EAD_US-2019-21-51_1"
+      },
+      {
+        "title": "NASA：Recent Progress in Engine Noise Reduction Technologies",
+        "url": "https://ntrs.nasa.gov/api/citations/20030032214/downloads/20030032214.pdf"
+      }
     ],
     "nextTopic": "涡轮冷却与温度口径：T3、T4/TIT、EGT/T49与寿命预算"
   },
@@ -595,7 +1796,7 @@
     "type": "设计与控制方法",
     "date": "2026-08-03",
     "updated": "2026-08-03",
-    "heroImage": "/p/5fbab4c7/multistage-compressor-matching-cover.png",
+    "heroImage": "/p/5fbab4c7/cover-rr-avon-cutaway.webp",
     "summary": "从局部修正转速/流量、级堆叠与固定环道出发，解释低速时常见的前级失速—后级堵塞耦合，并用四级算例复算 VSV 与 8% 放气如何重匹配及其性能代价。",
     "contentFile": "data/aeroengine/2026-08-03-multistage-compressor-matching.html",
     "keyConcepts": [
@@ -610,19 +1811,62 @@
       "起动瞬态"
     ],
     "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "同一根轴为何不是同一修正状态", "title": "同一根轴为何不是同一修正状态"},
-      {"id": "级堆叠如何闭合", "title": "级堆叠如何闭合"},
-      {"id": "低速时前级失速后级堵塞", "title": "低速时为何前级失速、后级堵塞"},
-      {"id": "vsv与放气如何重匹配", "title": "VSV 与放气如何重匹配"},
-      {"id": "可复算的简化算例", "title": "可复算的简化算例"},
-      {"id": "设计分析与控制步骤", "title": "设计、分析与控制步骤"},
-      {"id": "常见误区与失效边界", "title": "常见误区与失效边界"},
-      {"id": "与整机和其他部件的耦合", "title": "与整机和其他部件的耦合"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：Rolls-Royce Avon"
+      },
+      {
+        "id": "同一根轴为何不是同一修正状态",
+        "title": "同一根轴为何不是同一修正状态"
+      },
+      {
+        "id": "级堆叠如何闭合",
+        "title": "级堆叠如何闭合"
+      },
+      {
+        "id": "低速时前级失速后级堵塞",
+        "title": "低速时为何前级失速、后级堵塞"
+      },
+      {
+        "id": "vsv与放气如何重匹配",
+        "title": "VSV 与放气如何重匹配"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "设计分析与控制步骤",
+        "title": "设计、分析与控制步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机和其他部件的耦合",
+        "title": "与整机和其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
     ],
     "validationNeedles": [
       "2.248",
@@ -633,6 +1877,14 @@
       "0.3 个百分点"
     ],
     "figures": [
+      {
+        "src": "/p/5fbab4c7/cover-rr-avon-cutaway.webp",
+        "title": "Rolls-Royce Avon 真实发动机封面实拍",
+        "author": "Andrew Basterfield",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jet_engine,_cutaway_(27441073466).jpg"
+      },
       {
         "src": "/p/5fbab4c7/multistage-compressor-matching.svg",
         "fallback": "/p/5fbab4c7/multistage-compressor-matching.png",
@@ -652,13 +1904,34 @@
       }
     ],
     "sources": [
-      {"title": "NASA-TP-2020：STGSTK", "url": "https://ntrs.nasa.gov/citations/19820017374"},
-      {"title": "NASA/ASME GT2012-69115：Stage Stacking Procedure", "url": "https://ntrs.nasa.gov/citations/20120011934"},
-      {"title": "NACA-RM-E52D07：Stage Matching", "url": "https://ntrs.nasa.gov/citations/19930087307"},
-      {"title": "NACA-RM-E52L03：16-stage Off-design", "url": "https://ntrs.nasa.gov/citations/19930087454"},
-      {"title": "NACA-RM-E54C29：Multiple Performance and Rotating Stall", "url": "https://ntrs.nasa.gov/citations/19930088374"},
-      {"title": "NASA：Starting Aerodynamics and Stage Matching", "url": "https://ntrs.nasa.gov/citations/19970003321"},
-      {"title": "NASA：Shrouded Stator Cavity Flows", "url": "https://ntrs.nasa.gov/citations/19970001608"}
+      {
+        "title": "NASA-TP-2020：STGSTK",
+        "url": "https://ntrs.nasa.gov/citations/19820017374"
+      },
+      {
+        "title": "NASA/ASME GT2012-69115：Stage Stacking Procedure",
+        "url": "https://ntrs.nasa.gov/citations/20120011934"
+      },
+      {
+        "title": "NACA-RM-E52D07：Stage Matching",
+        "url": "https://ntrs.nasa.gov/citations/19930087307"
+      },
+      {
+        "title": "NACA-RM-E52L03：16-stage Off-design",
+        "url": "https://ntrs.nasa.gov/citations/19930087454"
+      },
+      {
+        "title": "NACA-RM-E54C29：Multiple Performance and Rotating Stall",
+        "url": "https://ntrs.nasa.gov/citations/19930088374"
+      },
+      {
+        "title": "NASA：Starting Aerodynamics and Stage Matching",
+        "url": "https://ntrs.nasa.gov/citations/19970003321"
+      },
+      {
+        "title": "NASA：Shrouded Stator Cavity Flows",
+        "url": "https://ntrs.nasa.gov/citations/19970001608"
+      }
     ],
     "nextTopic": "GE90-115B：高涵道比与复合材料风扇系统"
   },
@@ -671,7 +1944,7 @@
     "type": "设计与控制方法",
     "date": "2026-07-31",
     "updated": "2026-07-31",
-    "heroImage": "/p/358da19b/compressor-operating-line-surge-margin.png",
+    "heroImage": "/p/358da19b/cover-pw-f100-100.webp",
     "summary": "从整机匹配出发区分工作线、喘振线与瞬态轨迹，声明并复算流量—压比综合喘振裕度，进一步把稳态裕度拆成不确定性和瞬态预留，理解燃油、可调静子、放气及 FADEC 的控制取舍。",
     "contentFile": "data/aeroengine/2026-07-31-compressor-operating-line-surge-margin.html",
     "keyConcepts": [
@@ -693,6 +1966,10 @@
       {
         "id": "核心结论",
         "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：普惠 F100-PW-100"
       },
       {
         "id": "工作线为何由整机匹配形成",
@@ -748,6 +2025,14 @@
       "AC 33.65-1 已于 2022 年取消"
     ],
     "figures": [
+      {
+        "src": "/p/358da19b/cover-pw-f100-100.webp",
+        "title": "普惠 F100-PW-100 真实发动机封面实拍",
+        "author": "Daderot",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pratt_%26_Whitney_F100-100_turbofan_engine,_1968_-_Evergreen_Aviation_%26_Space_Museum_-_McMinnville,_Oregon_-_DSC00869.jpg"
+      },
       {
         "src": "/p/358da19b/compressor-operating-line-surge-margin.svg",
         "fallback": "/p/358da19b/compressor-operating-line-surge-margin.png",
@@ -985,7 +2270,7 @@
     "type": "基础与前置知识",
     "date": "2026-07-25",
     "updated": "2026-07-25",
-    "heroImage": "/p/bdbfd129/aeroengine-corrected-map-cover.webp",
+    "heroImage": "/p/bdbfd129/cover-ge-j79-cutaway.webp",
     "summary": "从进口总温总压出发，推导修正转速与修正流量，复算两个环境状态如何折叠为同一相似工作点，并学会读取压气机图中的等修正转速线、喘振边界、堵塞端、效率岛和整机工作线。",
     "contentFile": "data/aeroengine/2026-07-25-corrected-parameters.html",
     "keyConcepts": [
@@ -998,18 +2283,58 @@
       "工作线"
     ],
     "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "为什么要修正", "title": "为什么要修正"},
-      {"id": "修正转速与修正流量", "title": "修正转速与修正流量"},
-      {"id": "压气机特性图怎么读", "title": "压气机特性图怎么读"},
-      {"id": "可复算的简化算例", "title": "可复算的简化算例"},
-      {"id": "工程分析与数据处理步骤", "title": "工程分析与数据处理步骤"},
-      {"id": "常见误区与失效边界", "title": "常见误区与失效边界"},
-      {"id": "与整机控制及其他部件的耦合", "title": "与整机、控制及其他部件的耦合"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：General Electric J79"
+      },
+      {
+        "id": "为什么要修正",
+        "title": "为什么要修正"
+      },
+      {
+        "id": "修正转速与修正流量",
+        "title": "修正转速与修正流量"
+      },
+      {
+        "id": "压气机特性图怎么读",
+        "title": "压气机特性图怎么读"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "工程分析与数据处理步骤",
+        "title": "工程分析与数据处理步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机控制及其他部件的耦合",
+        "title": "与整机、控制及其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
     ],
     "validationNeedles": [
       "Nc = N / √θ",
@@ -1019,6 +2344,14 @@
       "堵塞端"
     ],
     "figures": [
+      {
+        "src": "/p/bdbfd129/cover-ge-j79-cutaway.webp",
+        "title": "General Electric J79 真实发动机封面实拍",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Electric_J79_turbojet,_sectioned,_Deutsches_Museum.jpg"
+      },
       {
         "src": "/p/bdbfd129/corrected-parameter-normalization.svg",
         "fallback": "/p/bdbfd129/corrected-parameter-normalization.png",
@@ -1039,13 +2372,34 @@
       }
     ],
     "sources": [
-      {"title": "NASA/TM-2014-216663：T-MATS User's Guide", "url": "https://ntrs.nasa.gov/citations/20140012486"},
-      {"title": "NASA/TM-2007-214690：NPSS User Guide", "url": "https://ntrs.nasa.gov/citations/20070018165"},
-      {"title": "NASA/TM-2010-216831：C-MAPSS40k", "url": "https://ntrs.nasa.gov/citations/20100037767"},
-      {"title": "NASA Glenn：Corrected Airflow per Area", "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/wcora.html"},
-      {"title": "NASA-CR-159812：Core Compressor Exit Stage Study", "url": "https://ntrs.nasa.gov/citations/19800014823"},
-      {"title": "NASA-TM-X-3515：J85-13 Compressor with Distorted Inlet Flow", "url": "https://ntrs.nasa.gov/citations/19770017195"},
-      {"title": "FAA Aviation Maintenance Technician Handbook—Powerplant", "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"}
+      {
+        "title": "NASA/TM-2014-216663：T-MATS User's Guide",
+        "url": "https://ntrs.nasa.gov/citations/20140012486"
+      },
+      {
+        "title": "NASA/TM-2007-214690：NPSS User Guide",
+        "url": "https://ntrs.nasa.gov/citations/20070018165"
+      },
+      {
+        "title": "NASA/TM-2010-216831：C-MAPSS40k",
+        "url": "https://ntrs.nasa.gov/citations/20100037767"
+      },
+      {
+        "title": "NASA Glenn：Corrected Airflow per Area",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/wcora.html"
+      },
+      {
+        "title": "NASA-CR-159812：Core Compressor Exit Stage Study",
+        "url": "https://ntrs.nasa.gov/citations/19800014823"
+      },
+      {
+        "title": "NASA-TM-X-3515：J85-13 Compressor with Distorted Inlet Flow",
+        "url": "https://ntrs.nasa.gov/citations/19770017195"
+      },
+      {
+        "title": "FAA Aviation Maintenance Technician Handbook—Powerplant",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"
+      }
     ],
     "nextTopic": "压气机工作线与喘振裕度"
   },
@@ -1058,7 +2412,7 @@
     "type": "基础与前置知识",
     "date": "2026-07-22",
     "updated": "2026-07-22",
-    "heroImage": "/p/5d68a0e8/aeroengine-brayton-cover.webp",
+    "heroImage": "/p/5d68a0e8/cover-rb211-cutaway.webp",
     "summary": "用站位、总温总压和轴功平衡建立航空发动机的第一张系统地图：压气机为何升温，燃烧室为何损失总压，涡轮为何必须先偿还压气机功，喷管又能拿到多少剩余能量。",
     "contentFile": "data/aeroengine/2026-07-22-brayton-cycle.html",
     "keyConcepts": [
@@ -1070,20 +2424,68 @@
       "喷管可用压比"
     ],
     "headings": [
-      {"id": "本期问题与学习目标", "title": "本期问题与学习目标"},
-      {"id": "核心结论", "title": "核心结论"},
-      {"id": "站位与总参数", "title": "站位与总参数"},
-      {"id": "brayton-循环的物理直觉", "title": "Brayton 循环的物理直觉"},
-      {"id": "必要公式与适用假设", "title": "必要公式与适用假设"},
-      {"id": "可复算的简化算例", "title": "可复算的简化算例"},
-      {"id": "设计与分析的执行步骤", "title": "设计与分析的执行步骤"},
-      {"id": "常见误区与失效边界", "title": "常见误区与失效边界"},
-      {"id": "与整机控制及其他部件的耦合", "title": "与整机、控制及其他部件的耦合"},
-      {"id": "自测题", "title": "自测题"},
-      {"id": "答案与下一期衔接", "title": "答案与下一期衔接"},
-      {"id": "参考资料与图示许可", "title": "参考资料与图示许可"}
+      {
+        "id": "本期问题与学习目标",
+        "title": "本期问题与学习目标"
+      },
+      {
+        "id": "核心结论",
+        "title": "核心结论"
+      },
+      {
+        "id": "封面代表型号",
+        "title": "封面代表型号：Rolls-Royce RB211-22"
+      },
+      {
+        "id": "站位与总参数",
+        "title": "站位与总参数"
+      },
+      {
+        "id": "brayton-循环的物理直觉",
+        "title": "Brayton 循环的物理直觉"
+      },
+      {
+        "id": "必要公式与适用假设",
+        "title": "必要公式与适用假设"
+      },
+      {
+        "id": "可复算的简化算例",
+        "title": "可复算的简化算例"
+      },
+      {
+        "id": "设计与分析的执行步骤",
+        "title": "设计与分析的执行步骤"
+      },
+      {
+        "id": "常见误区与失效边界",
+        "title": "常见误区与失效边界"
+      },
+      {
+        "id": "与整机控制及其他部件的耦合",
+        "title": "与整机、控制及其他部件的耦合"
+      },
+      {
+        "id": "自测题",
+        "title": "自测题"
+      },
+      {
+        "id": "答案与下一期衔接",
+        "title": "答案与下一期衔接"
+      },
+      {
+        "id": "参考资料与图示许可",
+        "title": "参考资料与图示许可"
+      }
     ],
     "figures": [
+      {
+        "src": "/p/5d68a0e8/cover-rb211-cutaway.webp",
+        "title": "Rolls-Royce RB211-22 真实发动机封面实拍",
+        "author": "Dr. S. G. Hooker, Rolls-Royce Ltd. (Derby, U.K.)",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_RB211-22_Turbofan_Engine,_Cutaway_-_DPLA_-_bf7d8306447aaec033f8dd4098b4cab1_(page_3).jpg"
+      },
       {
         "src": "/p/5d68a0e8/brayton-cycle-map.svg",
         "fallback": "/p/5d68a0e8/brayton-cycle-map.png",
@@ -1103,12 +2505,30 @@
       }
     ],
     "sources": [
-      {"title": "NASA Glenn：Brayton Cycle", "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/brayton.html"},
-      {"title": "NASA Glenn：Compressor Thermodynamics", "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/compth.html"},
-      {"title": "NASA Glenn：Compressor-Turbine Matching", "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/ctmatch.html"},
-      {"title": "NASA TM-2007-214690：NPSS User Guide", "url": "https://ntrs.nasa.gov/citations/20070018165"},
-      {"title": "MIT Unified Engineering：Ideal Cycle Analysis", "url": "https://ocw.mit.edu/ans7870/16/16.unified/propulsionS04/UnifiedPropulsion8/UnifiedPropulsion8.htm"},
-      {"title": "FAA Aviation Maintenance Technician Handbook—Powerplant", "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"}
+      {
+        "title": "NASA Glenn：Brayton Cycle",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/brayton.html"
+      },
+      {
+        "title": "NASA Glenn：Compressor Thermodynamics",
+        "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/compth.html"
+      },
+      {
+        "title": "NASA Glenn：Compressor-Turbine Matching",
+        "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/ctmatch.html"
+      },
+      {
+        "title": "NASA TM-2007-214690：NPSS User Guide",
+        "url": "https://ntrs.nasa.gov/citations/20070018165"
+      },
+      {
+        "title": "MIT Unified Engineering：Ideal Cycle Analysis",
+        "url": "https://ocw.mit.edu/ans7870/16/16.unified/propulsionS04/UnifiedPropulsion8/UnifiedPropulsion8.htm"
+      },
+      {
+        "title": "FAA Aviation Maintenance Technician Handbook—Powerplant",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-aviation-maintenance-technician"
+      }
     ],
     "nextTopic": "总参数、修正流量与相似准则"
   }

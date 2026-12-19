@@ -1474,7 +1474,7 @@ input::placeholder {
   z-index: -999;
   width: 100%;
   height: 100%;
-  background: url(https://images.alphacoders.com/986/986566.jpg);
+  background: url('/img/web_bg.webp');
   background-attachment: local;
   background-position: center;
   -webkit-background-size: cover;
@@ -3246,15 +3246,6 @@ span.categoryBar-list-count::after {
   position: relative;
   right: -100%;
 }
-li.categoryBar-list-item:nth-child(1) {
-  background: url('https://code.visualstudio.com/opengraphimg/opengraph-home.png');
-}
-li.categoryBar-list-item:nth-child(2) {
-  background: url('https://img.tukuppt.com/png_preview/00/15/55/zt3WwrLtto.jpg');
-}
-li.categoryBar-list-item:nth-child(3) {
-  background: url('https://uploadfile.bizhizu.cn/up/f3/c5/57/f3c5570fe4c8322d35ae5cc19da496a6.jpg');
-}
 li.categoryBar-list-item:nth-child(1)>span::after {
   content: 'bug,bug全消灭' !important;
 }
@@ -3275,9 +3266,21 @@ li.categoryBar-list-item.category-cad-cae {
   background-position: center !important;
 }
 li.categoryBar-list-item.category-aeroengine {
-  background-image: linear-gradient(rgba(0,0,0,0.12) 15%, rgba(0,0,0,0.62) 100%), url('/p/18d9f054/fan-lpt-match.svg') !important;
+  background-image: linear-gradient(rgba(0,0,0,0.12) 15%, rgba(0,0,0,0.62) 100%), url('/p/18d9f054/cover-ge-ge9x-777x.webp') !important;
   background-size: cover !important;
   background-position: center !important;
+}
+/* Mobile category cards use lightweight -thumb.webp tiers (~25 KB each) */
+@media screen and (max-width: 900px) {
+  li.categoryBar-list-item.category-aircraft {
+    background-image: linear-gradient(rgba(0,0,0,0.18) 15%, rgba(0,0,0,0.62) 100%), url('/p/eacebbb9/y20-000-thumb.webp') !important;
+  }
+  li.categoryBar-list-item.category-cad-cae {
+    background-image: linear-gradient(rgba(0,0,0,0.12) 15%, rgba(0,0,0,0.58) 100%), url('/p/698de3a2/cad-cae-weekly-cover-2026-12-07-thumb.webp') !important;
+  }
+  li.categoryBar-list-item.category-aeroengine {
+    background-image: linear-gradient(rgba(0,0,0,0.12) 15%, rgba(0,0,0,0.62) 100%), url('/p/18d9f054/cover-ge-ge9x-777x-thumb.webp') !important;
+  }
 }
 li.categoryBar-list-item.category-aircraft>span::after {
   content: '代表机型档案' !important;
@@ -6600,3 +6603,209 @@ blockquote.pullquote.right {
   .random-aircraft-button,
   .aircraft-model-load { transition: none !important; }
 }
+
+/* PHOTO_ARCHIVE_CARD_START */
+#aside-content .card-photo-archive {
+  position: relative;
+  overflow: hidden;
+}
+.photo-side-corner-art {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 114px;
+  height: 114px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 1;
+  filter: drop-shadow(0 5px 12px rgba(15, 23, 42, .22));
+}
+[data-theme='dark'] .photo-side-corner-art {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .48));
+}
+.photo-side-header {
+  position: relative;
+  z-index: 3;
+  padding-right: 92px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+#aside-content .card-photo-archive .item-headline {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+#aside-content .card-photo-archive .item-headline i {
+  color: #1697a5;
+}
+.photo-side-cover {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: 12px 0 11px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #142233;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+}
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  animation: photoSideFade 24s infinite ease-in-out;
+  animation-delay: calc(var(--si) * 4s - 25s);
+  will-change: opacity, transform;
+}
+.photo-side-cover:hover .photo-slide {
+  animation-play-state: paused;
+}
+.photo-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.0);
+  transition: transform .5s ease;
+}
+.photo-side-cover:hover .photo-slide img {
+  transform: scale(1.05);
+}
+.photo-slide-cap {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: .69rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #fff;
+  background: rgba(15, 23, 42, .68);
+  backdrop-filter: blur(6px);
+}
+@keyframes photoSideFade {
+  0%      { opacity: 0; transform: scale(1.045); z-index: 1; }
+  4.17%   { opacity: 1; transform: scale(1.02);  z-index: 2; }
+  16.67%  { opacity: 1; transform: scale(1.0);   z-index: 2; }
+  20.83%  { opacity: 0; transform: scale(1.0);   z-index: 1; }
+  100%    { opacity: 0; transform: scale(1.045); z-index: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-slide { animation: none; opacity: 0; }
+  .photo-slide:first-child { opacity: 1; }
+}
+.photo-side-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #fff !important;
+  text-decoration: none !important;
+  background: linear-gradient(135deg, #1697a5, #49b1f5);
+  transition: filter .18s ease, transform .18s ease;
+}
+.photo-side-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+/* 3-Category Bar Balance (code记录 removed -> 3 symmetrical cards) */
+li.categoryBar-list-item {
+  width: 32.33% !important;
+}
+@media screen and (max-width: 650px) {
+  .categoryBar-list {
+    max-height: none !important;
+    overflow: visible !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+  }
+  li.categoryBar-list-item {
+    width: 100% !important;
+    height: 112px !important;
+    margin: 0 !important;
+    padding: 10px 8px !important;
+    box-sizing: border-box !important;
+  }
+  a.categoryBar-list-link,
+  a.categoryBar-list-link::before {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+  }
+  span.categoryBar-list-count {
+    font-size: 13.5px !important;
+    margin-top: 4px !important;
+  }
+  span.categoryBar-list-count::before {
+    padding-right: 6px !important;
+  }
+}
+/* Mobile Homepage Layout Reorder (<= 900px):
+   Move 个人名片 (.card-info), 摄影与视觉博物志 (.card-photo-archive), and 那年今日 (.card-history)
+   directly ABOVE GitHub 贡献日历 (#github-contributions) without touching Desktop! */
+@media screen and (max-width: 900px) {
+  #content-inner:has(#github-contributions) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts,
+  #content-inner:has(#github-contributions) > #aside-content,
+  #content-inner:has(#github-contributions) > #aside-content > .sticky_layout {
+    display: contents !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts > .recent-post-item,
+  #content-inner:has(#github-contributions) > #aside-content > .card-widget,
+  #content-inner:has(#github-contributions) > #aside-content > .sticky_layout > .card-widget {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 0 0 14px 0 !important;
+    box-sizing: border-box !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts > .recent-post-item {
+    order: 10 !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts > .recent-post-item:has(#categoryBar) {
+    order: 1 !important;
+  }
+  #content-inner:has(#github-contributions) > #aside-content > .card-info {
+    order: 2 !important;
+  }
+  #content-inner:has(#github-contributions) > #aside-content > .card-photo-archive {
+    order: 3 !important;
+  }
+  #content-inner:has(#github-contributions) > #aside-content > .sticky_layout > .card-history {
+    order: 4 !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts > #github-contributions {
+    order: 5 !important;
+  }
+  #content-inner:has(#github-contributions) > #recent-posts > #random-aircraft {
+    order: 6 !important;
+  }
+  #content-inner:has(#github-contributions) > #aside-content > .sticky_layout > .card-recent-post {
+    order: 20 !important;
+  }
+  #content-inner:has(#github-contributions) > #aside-content > .sticky_layout > .card-webinfo {
+    order: 21 !important;
+  }
+}
+/* PHOTO_ARCHIVE_CARD_END */

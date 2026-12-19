@@ -1,25 +1,15 @@
 body {
-    cursor: url(https://cdn.jsdelivr.net/gh/sviptzk/HexoStaticFile@latest/Hexo/img/default.cur),
-        default;
+    cursor: default;
 }
 
 a,
 img {
-    cursor: url(https://cdn.jsdelivr.net/gh/sviptzk/HexoStaticFile@latest/Hexo/img/pointer.cur),
-        default;
-}
-
-@font-face {
-    font-family: 'tzy';
-    /* 字体名自定义即可 */
-    src: url('https://cdn.jsdelivr.net/gh/tzy13755126023/BLOG_SOURCE/font/ZhuZiAWan.woff2');
-    /* 字体文件路径 */
-    font-display: swap;
+    cursor: pointer;
 }
 
 body,
 .gitcalendar {
-    font-family: tzy !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif !important;
 }
 
 /* 文章标题居中 */

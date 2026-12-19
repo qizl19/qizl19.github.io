@@ -23,6 +23,7 @@ REQUIRED_SECTIONS = [
 REMOVED_POSTS = {
     "330e82f5": "直升机，不是直升飞机",
     "4a17b156": "Hello World",
+    "3694e76f": "使用matlab实现排序问题",
 }
 
 
@@ -41,7 +42,7 @@ def main() -> None:
         if aeroengine_path.is_file()
         else []
     )
-    expected_total_posts = len(profiles) + len(weekly_posts) + len(aeroengine_posts) + 2
+    expected_total_posts = len(profiles) + len(weekly_posts) + len(aeroengine_posts) + 1
     errors: list[str] = []
 
     if (root / "aircraft").exists():
@@ -197,7 +198,7 @@ def main() -> None:
             errors.append(f"Independent archive link remains in {path}")
 
     for path in root.rglob("*.html"):
-        if ".git" in path.parts or "tmp" in path.parts:
+        if ".git" in path.parts or "tmp" in path.parts or "photos" in path.parts:
             continue
         content = path.read_text(encoding="utf-8")
         if 'href="/aircraft/"' in content:
@@ -213,9 +214,8 @@ def main() -> None:
 
     expected_listing_counts = {
         root / "archives" / "index.html": expected_total_posts,
-        root / "archives" / "2022" / "index.html": 2,
+        root / "archives" / "2022" / "index.html": 1,
         root / "archives" / "2022" / "03" / "index.html": 1,
-        root / "archives" / "2022" / "01" / "index.html": 1,
         # The category and tag also contain the legacy "欧洲直升机" article,
         # which is intentionally not part of aircraft_posts.json.
         root / "categories" / "飞机资料整理" / "index.html": len(profiles) + 1,
@@ -319,7 +319,7 @@ def main() -> None:
         "GitCalendarInit",
     ]
     for path in root.rglob("*.html"):
-        if ".git" in path.parts or "tmp" in path.parts:
+        if ".git" in path.parts or "tmp" in path.parts or "photos" in path.parts:
             continue
         content = path.read_text(encoding="utf-8")
         for token in legacy_calendar_tokens:

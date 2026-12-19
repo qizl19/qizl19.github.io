@@ -1,8 +1,11 @@
 (() => {
   "use strict";
 
+  const CHART_LOCAL_URL = "/lib/aircraft/chart.umd.min.js";
   const CHART_URL = "https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js";
+  const MERMAID_LOCAL_URL = "/lib/aircraft/mermaid.min.js";
   const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs";
+  const MODEL_VIEWER_LOCAL_URL = "/lib/aircraft/model-viewer.min.js";
   const MODEL_VIEWER_URL = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js";
   const observers = new Set();
   const charts = new Set();
@@ -57,18 +60,24 @@
     });
   }
 
+  function loadModuleScript(url, key) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = url;
+      script.dataset.aircraftLibrary = key;
+      script.addEventListener("load", () => resolve(), { once: true });
+      script.addEventListener("error", () => reject(new Error(`${key} load failed`)), { once: true });
+      document.head.append(script);
+    });
+  }
+
   function loadModelViewer() {
     if (customElements.get("model-viewer")) return Promise.resolve();
     if (!modelViewerPromise) {
-      modelViewerPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.type = "module";
-        script.src = MODEL_VIEWER_URL;
-        script.dataset.aircraftLibrary = "model-viewer";
-        script.addEventListener("load", () => customElements.whenDefined("model-viewer").then(resolve), { once: true });
-        script.addEventListener("error", () => reject(new Error("model-viewer load failed")), { once: true });
-        document.head.append(script);
-      });
+      modelViewerPromise = loadModuleScript(MODEL_VIEWER_LOCAL_URL, "model-viewer")
+        .catch(() => loadModuleScript(MODEL_VIEWER_URL, "model-viewer-fallback"))
+        .then(() => customElements.whenDefined("model-viewer"));
     }
     return modelViewerPromise;
   }
@@ -188,7 +197,7 @@
     widget.dataset.widgetInitialized = "true";
     observeOnce(widget, async () => {
       try {
-        chartPromise ||= loadClassicScript(CHART_URL, "Chart");
+        chartPromise ||= loadClassicScript(CHART_LOCAL_URL, "Chart").catch(() => loadClassicScript(CHART_URL, "Chart"));
         const Chart = await chartPromise;
         const payload = JSON.parse(widget.dataset.chart);
         const canvas = widget.querySelector("canvas");
@@ -226,7 +235,7 @@
     widget.dataset.widgetInitialized = "true";
     observeOnce(widget, async () => {
       try {
-        mermaidPromise ||= import(MERMAID_URL).then((module) => module.default);
+        mermaidPromise ||= loadClassicScript(MERMAID_LOCAL_URL, "mermaid").catch(() => import(MERMAID_URL).then((module) => module.default));
         const mermaid = await mermaidPromise;
         mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
         const source = widget.querySelector(".aircraft-mermaid-source")?.textContent || "";

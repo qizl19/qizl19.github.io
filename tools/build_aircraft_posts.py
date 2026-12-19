@@ -34,7 +34,31 @@ POST_IDS = {
     "concorde": "6e9a9f42",
     "y-20-kunpeng": "eacebbb9",
 }
-OLD_HERO = "https://cdn.jsdelivr.net/gh/qizl19/Typora_PicGo/dbb44aed2e738bd4c1841401ad8b87d6277ff95d-16473576156451.webp"
+OLD_HERO = "/p/ed3590dd/dbb44aed2e738bd4c1841401ad8b87d6277ff95d.webp"
+ACTIVE_ROOT: Path = Path(__file__).resolve().parent.parent
+
+
+def _variant_url(url: str, suffix: str) -> str:
+    if not url or not url.startswith("/"):
+        return url
+    rel = url.lstrip("/")
+    p = ACTIVE_ROOT / rel
+    cand = p.with_name(f"{p.stem}-{suffix}.webp")
+    if cand.is_file():
+        return "/" + cand.relative_to(ACTIVE_ROOT).as_posix()
+    return url
+
+
+def card_image_url(url: str) -> str:
+    return _variant_url(url, "card")
+
+
+def thumb_image_url(url: str) -> str:
+    return _variant_url(url, "thumb")
+
+
+def web_image_url(url: str) -> str:
+    return _variant_url(url, "web")
 HEADINGS = [
     "基本资料",
     "研制背景与时间线",
@@ -60,19 +84,8 @@ OLD_POSTS = [
         "tagUrl": TAG_URL,
         "summary": "欧洲主要直升机型号与技术特点整理。",
     },
-    {
-        "postId": "3694e76f",
-        "nameZh": "使用matlab实现排序问题",
-        "date": "2022-01-25",
-        "heroImage": "https://images8.alphacoders.com/984/984617.jpg",
-        "category": "code记录",
-        "categoryUrl": CODE_CATEGORY_URL,
-        "tagName": "Matlab",
-        "tagUrl": "/tags/Matlab/",
-        "summary": "使用 Matlab 实现排序问题的记录。",
-    },
 ]
-REMOVED_POST_IDS = ("330e82f5", "4a17b156")
+REMOVED_POST_IDS = ("330e82f5", "4a17b156", "3694e76f")
 
 
 def esc(value: object) -> str:
@@ -239,8 +252,11 @@ def heading(title: str) -> str:
 
 
 def render_photo(photo: dict) -> str:
+    orig_src = photo["src"]
+    web_src = web_image_url(orig_src)
     return (
-        f'<p><img src="{LAZY_PLACEHOLDER}" data-original="{esc(photo["src"])}" alt="{esc(photo["alt"])}"></p>'
+        f'<p><a href="{esc(orig_src)}" data-fancybox="gallery" data-caption="{esc(photo["caption"])}" data-thumb="{esc(web_src)}">'
+        f'<img src="{esc(web_src)}" loading="lazy" decoding="async" alt="{esc(photo["alt"])}"></a></p>'
         f'<center style="font-size:13px;color:#666;line-height:1.8">{esc(photo["caption"])}<br>'
         f'摄影 / 作者：{esc(photo["credit"])}；'
         f'<a target="_blank" rel="noopener" href="{esc(photo["sourceUrl"])}">原始来源</a>；'
@@ -251,12 +267,13 @@ def render_photo(photo: dict) -> str:
 def render_model_widget(profile: dict) -> str:
     model = profile["model"]
     if model.get("kind") == "unavailable":
+        poster_src = web_image_url(model["poster"])
         return (
             '<section class="aircraft-widget aircraft-model-card" data-aircraft-model-unavailable>'
             '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">3D QA FALLBACK</span>'
             f'<h3>{esc(profile["nameZh"])}：暂无可验证模型</h3></div><span class="aircraft-widget-badge">保留静态照片</span></div>'
             '<div class="aircraft-model-poster">'
-            f'<img src="{LAZY_PLACEHOLDER}" data-original="{esc(model["poster"])}" alt="{esc(profile["nameZh"])}三维模型缺席时的静态全机照片">'
+            f'<img src="{esc(poster_src)}" loading="lazy" decoding="async" alt="{esc(profile["nameZh"])}三维模型缺席时的静态全机照片">'
             '</div><p class="aircraft-widget-status" role="status">未下载 GLB，也未初始化 WebGL。</p>'
             f'<p id="aircraft-model-note" class="aircraft-model-note"><strong>暂无可验证模型。</strong> {esc(model["note"])}</p>'
             f'<p class="aircraft-model-credit">质检方法：<a target="_blank" rel="noopener" href="{esc(model["sourceUrl"])}">{esc(model["method"])}</a>；'
@@ -272,12 +289,13 @@ def render_model_widget(profile: dict) -> str:
             f'重建引擎：<a target="_blank" rel="noopener" href="{esc(model["engineUrl"])}">{esc(model["engine"])}</a> '
             f'（{esc(model["engineLicense"])}）。'
         )
+    poster_src = web_image_url(model["poster"])
     return (
         '<section class="aircraft-widget aircraft-model-card" data-aircraft-model>'
         '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">ON-DEMAND 3D</span>'
         f'<h3>{esc(profile["nameZh"])}轻量三维外形</h3></div><span class="aircraft-widget-badge">点击后下载 GLB</span></div>'
         '<div class="aircraft-model-poster">'
-        f'<img src="{LAZY_PLACEHOLDER}" data-original="{esc(model["poster"])}" alt="{esc(profile["nameZh"])}三维模型加载前的静态预览">'
+        f'<img src="{esc(poster_src)}" loading="lazy" decoding="async" alt="{esc(profile["nameZh"])}三维模型加载前的静态预览">'
         f'<button class="aircraft-model-load" type="button" data-model-src="{esc(model["src"])}" data-model-title="{esc(profile["nameZh"])}" aria-describedby="aircraft-model-note">'
         '<i class="fas fa-cube" aria-hidden="true"></i><span>加载三维模型</span><small>仅在点击后初始化 WebGL</small></button>'
         '</div><div class="aircraft-model-host" hidden></div>'
@@ -461,7 +479,8 @@ def pagination_side(post: dict, side: str) -> str:
     image_css = "prev-cover" if side == "prev" else "next-cover"
     info_css = "prev_info" if side == "prev" else "next_info"
     label = "上一篇" if side == "prev" else "下一篇"
-    return f'<div class="{css}"><a href="{post_url(post)}"><img class="{image_css}" src="{esc(post["heroImage"])}" onerror="onerror=null;src=\'/img/404.jpg\'" alt="cover"><div class="pagination-info"><div class="label">{label}</div><div class="{info_css}">{esc(post_title(post))}</div></div></a></div>'
+    cover_src = thumb_image_url(post["heroImage"])
+    return f'<div class="{css}"><a href="{post_url(post)}"><img class="{image_css}" src="{esc(cover_src)}" loading="lazy" decoding="async" onerror="onerror=null;src=\'/img/404.jpg\'" alt="cover"><div class="pagination-info"><div class="label">{label}</div><div class="{info_css}">{esc(post_title(post))}</div></div></a></div>'
 
 
 def render_pagination(profile: dict, ordered: list[dict]) -> str:
@@ -494,9 +513,10 @@ def replace_meta(text: str, profile: dict, article: str) -> str:
         text = re.sub(pattern, value, text, count=1, flags=re.S)
     text = re.sub(r"title: '.*?',\n  isPost", f"title: '{title}',\n  isPost", text, count=1)
     text = re.sub(r"postUpdate: '.*?'", f"postUpdate: '{modified_date} 09:00:00'", text, count=1)
+    header_bg = card_image_url(profile["heroImage"])
     text = re.sub(
         r'<header class="post-bg" id="page-header" style="background-image: url\(\'.*?\'\)">',
-        f'<header class="post-bg" id="page-header" style="background-image: url(\'{esc(profile["heroImage"])}\')">',
+        f'<header class="post-bg" id="page-header" style="background-image: url(\'{esc(header_bg)}\')">',
         text,
         count=1,
     )
@@ -546,20 +566,24 @@ def render_home_card(post: dict, index: int) -> str:
     side = "left" if index % 2 == 0 else "right"
     excerpt = esc(post.get("summary", "")[:100])
     title = post_title(post)
+    cover_src = card_image_url(post["heroImage"])
+    img_attrs = 'fetchpriority="high" decoding="async"' if index < 3 else 'loading="lazy" decoding="async"'
     tag_html = ""
     if post_tag(post):
         tag_html = f'<span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="{post_tag_url(post)}">{esc(post_tag(post))}</a></span>'
-    return f'<div class="recent-post-item"><div class="post_cover {side}"><a href="{post_url(post)}" title="{esc(title)}"><img class="post_bg" src="{esc(post["heroImage"])}" onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a></div><div class="recent-post-info"><a class="article-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="{post_category_url(post)}">{esc(post_category(post))}</a></span>{tag_html}</div><div class="content">{excerpt}</div></div></div>'
+    return f'<div class="recent-post-item"><div class="post_cover {side}"><a href="{post_url(post)}" title="{esc(title)}"><img class="post_bg" src="{esc(cover_src)}" {img_attrs} onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a></div><div class="recent-post-info"><a class="article-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="{post_category_url(post)}">{esc(post_category(post))}</a></span>{tag_html}</div><div class="content">{excerpt}</div></div></div>'
 
 
 def render_sort_item(post: dict) -> str:
     title = post_title(post)
-    return f'<div class="article-sort-item"><a class="article-sort-item-img" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(post["heroImage"])}" alt="{esc(title)}" onerror="this.onerror=null;this.src=\'/img/404.jpg\'"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div><a class="article-sort-item-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a></div></div>'
+    thumb_src = thumb_image_url(post["heroImage"])
+    return f'<div class="article-sort-item"><a class="article-sort-item-img" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" alt="{esc(title)}" onerror="this.onerror=null;this.src=\'/img/404.jpg\'"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div><a class="article-sort-item-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a></div></div>'
 
 
 def render_aside_item(post: dict) -> str:
     title = post_title(post)
-    return f'<div class="aside-list-item"><a class="thumbnail" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(post["heroImage"])}" onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a><div class="content"><a class="title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div></div>'
+    thumb_src = thumb_image_url(post["heroImage"])
+    return f'<div class="aside-list-item"><a class="thumbnail" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a><div class="content"><a class="title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div></div>'
 
 
 def replace_block(text: str, marker: str, content: str, anchor: str) -> str:
@@ -742,7 +766,6 @@ def update_index_pages(
     )
     homepage = homepage[:managed_end] + legacy_cards + homepage[legacy_end:]
     category_cards = (
-        '<li class="categoryBar-list-item category-code"><a class="categoryBar-list-link" href="/categories/code%E8%AE%B0%E5%BD%95/">code记录</a><span class="categoryBar-list-count">1</span></li>'
         f'<li class="categoryBar-list-item category-aircraft"><a class="categoryBar-list-link" href="{CATEGORY_URL}">飞机资料整理</a><span class="categoryBar-list-count">{len(profiles) + legacy_category_count("飞机资料整理")}</span></li>'
         f'<li class="categoryBar-list-item category-cad-cae"><a class="categoryBar-list-link" href="{WEEKLY_CATEGORY_URL}">{WEEKLY_CATEGORY}</a><span class="categoryBar-list-count">{len(weekly_posts)}</span></li>'
         f'<li class="categoryBar-list-item category-aeroengine"><a class="categoryBar-list-link" href="{AEROENGINE_CATEGORY_URL}">{AEROENGINE_CATEGORY}</a><span class="categoryBar-list-count">{len(aeroengine_posts)}</span></li>'
@@ -814,13 +837,22 @@ def update_index_pages(
     legacy_archives = {
         Path("archives/2022/index.html"): OLD_POSTS,
         Path("archives/2022/03/index.html"): [post for post in OLD_POSTS if post["date"].startswith("2022-03")],
-        Path("archives/2022/01/index.html"): [post for post in OLD_POSTS if post["date"].startswith("2022-01")],
     }
     for relative, posts in legacy_archives.items():
         path = root / relative
+        if not path.is_file():
+            continue
         content = replace_article_sort(path.read_text(encoding="utf-8"), render_grouped_listing(posts))
         content = re.sub(r"文章总览 - \d+", f"文章总览 - {len(posts)}", content, count=1)
         path.write_text(content, encoding="utf-8")
+
+    for obsolete_dir in (
+        root / "categories" / "code记录",
+        root / "tags" / "Matlab",
+        root / "archives" / "2022" / "01",
+    ):
+        if obsolete_dir.exists():
+            shutil.rmtree(obsolete_dir)
 
     build_taxonomy_page(
         root,
@@ -861,6 +893,11 @@ def update_index_pages(
 
     categories_path = root / "categories" / "index.html"
     categories = categories_path.read_text(encoding="utf-8")
+    categories = re.sub(
+        r'<li class="category-list-item"><a class="category-list-link" href="/categories/code%E8%AE%B0%E5%BD%95/">.*?</a><span class="category-list-count">\d+</span></li>',
+        "",
+        categories,
+    )
     categories = re.sub(
         r'(<a class="category-list-link" href="/categories/%E9%A3%9E%E6%9C%BA%E8%B5%84%E6%96%99%E6%95%B4%E7%90%86/">飞机资料整理</a><span class="category-list-count">)\d+(</span>)',
         rf"\g<1>{len(profiles) + legacy_category_count('飞机资料整理')}\g<2>",
@@ -921,6 +958,109 @@ def update_search(
     path.write_text(text, encoding="utf-8")
 
 
+LOCAL_FOOTER_BADGES_HTML = (
+    '<div id="workboard"></div>'
+    '<div id="ghbdages" class="local-footer-badges">'
+    '<a class="local-footer-badge b-hexo" target="_blank" rel="noopener" href="https://hexo.io/" title="博客框架为 Hexo v5.4.0"><span>Frame</span><span>Hexo</span></a>'
+    '<a class="local-footer-badge b-theme" target="_blank" rel="noopener" href="https://butterfly.js.org/" title="主题版本 Butterfly v3.8.2"><span>Theme</span><span>Butterfly</span></a>'
+    '<a class="local-footer-badge b-source" target="_blank" rel="noopener" href="https://github.com/qizl19" title="本站托管于 GitHub Pages"><span>Source</span><span>GitHub</span></a>'
+    '<a class="local-footer-badge b-cc" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" title="知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议"><span>License</span><span>CC BY-NC-SA 4.0</span></a>'
+    '</div>'
+)
+
+
+def sanitize_and_localize_html(text: str) -> str:
+    """Eliminate all runtime external CDN dependencies, duplicate Swipers, and blocking third-party scripts."""
+    # 1. Remove obsolete preconnect hints
+    text = re.sub(r'<link[^>]+rel="preconnect"[^>]+(?:cdn\.jsdelivr\.net|busuanzi\.ibruce\.info)[^>]*/?>', "", text, flags=re.I)
+
+    # 2. Rewrite localized frontend CSS/JS URLs -> /lib/...
+    exact_map = {
+        "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css": "/lib/fontawesome/css/all.min.css",
+        "https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css": "/lib/snackbar/snackbar.min.css",
+        "https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js": "/lib/snackbar/snackbar.min.js",
+        "https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css": "/lib/fancybox/fancybox.css",
+        "https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js": "/lib/fancybox/fancybox.umd.js",
+        "https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2/dist/fjGallery.min.js": "/lib/fjgallery/fjGallery.min.js",
+        "https://cdn.jsdelivr.net/npm/flickr-justified-gallery@2/dist/fjGallery.min.css": "/lib/fjgallery/fjGallery.min.css",
+        "https://cdn.jsdelivr.net/gh/Zfour/Butterfly-double-row-display@1.00/cardlistpost.min.css": "/lib/butterfly/cardlistpost.min.css",
+        "https://cdn.jsdelivr.net/npm/hexo-butterfly-footer-beautify@1.0.0/lib/runtime.css": "/lib/butterfly/runtime.css",
+        "https://cdn.jsdelivr.net/npm/typed.js/lib/typed.min.js": "/lib/typed/typed.min.js",
+        "https://cdn.jsdelivr.net/npm/social-share.js/dist/css/share.min.css": "/lib/social-share/css/share.min.css",
+        "https://cdn.jsdelivr.net/npm/social-share.js/dist/js/social-share.min.js": "/lib/social-share/js/social-share.min.js",
+        "https://i.loli.net/2020/05/01/gkihqEjXxJ5UZ1C.jpg": "/img/xiaoli_avatar.webp",
+        "/img/topimg.jpg": "/img/topimg.webp",
+    }
+    for old_url, new_url in exact_map.items():
+        text = text.replace(old_url, new_url)
+
+    # 3. Strip ALL 3 duplicate Swipers + swiperbdage_init_js + QWeather + Fireworks + Busuanzi
+    strip_patterns = [
+        r'<link[^>]+(?:unpkg\.com/swiper|cdn\.jsdelivr\.net/npm/swiper|hexo-butterfly-swiper/lib/swiper)[^>]*>',
+        r'<script[^>]+(?:unpkg\.com/swiper|cdn\.jsdelivr\.net/npm/swiper|hexo-butterfly-swiper/lib/swiper|swiperbdage_init_js\.min\.js)[^>]*></script>',
+        r'<script[^>]+widget\.qweather\.net[^>]*></script>',
+        r'<script[^>]+/js/weather\.js[^>]*></script>',
+        r'<canvas[^>]+class="fireworks"[^>]*></canvas>',
+        r'<script[^>]+fireworks\.min\.js[^>]*></script>',
+        r'<script[^>]+busuanzi\.ibruce\.info[^>]*></script>',
+        # Strip dead MathJax loader block (0 articles use LaTeX math!)
+        r'<script>if \(!window\.MathJax\).*?MathJax\.typeset\(\)\s*\}</script>',
+        # Strip duplicate baiduhistory CSS/JS tags (we keep ONE clean local CSS + ONE local JS after injector!)
+        r'<link[^>]+Butterfly-card-history/baiduhistory/css/main\.css[^>]*>',
+        r'<script[^>]+Butterfly-card-history/baiduhistory/js/main\.js[^>]*></script>',
+    ]
+    for pat in strip_patterns:
+        text = re.sub(pat, "", text, flags=re.S | re.I)
+
+    # 4. Ensure ONE clean local history CSS in <head> and ONE clean local history JS after injector
+    if "/lib/history/main.css" not in text and '<link rel="stylesheet" href="/css/gundongtiao.css">' in text:
+        text = text.replace(
+            '<link rel="stylesheet" href="/css/gundongtiao.css">',
+            '<link rel="stylesheet" href="/css/gundongtiao.css"><link rel="stylesheet" href="/lib/history/main.css">',
+            1,
+        )
+    if "/lib/history/main.js" not in text and "history_calendar_injector_config()" in text:
+        text = re.sub(
+            r"(history_calendar_injector_config\(\)\s*\}\s*</script>)",
+            r'\1<script defer src="/lib/history/main.js"></script>',
+            text,
+            count=1,
+            flags=re.S,
+        )
+
+    # 5. Replace 7 external img.shields.io badges in footer beautify injector with zero-network CSS pills
+    text = re.sub(
+        r"var item_html = '<div id=\"workboard\"></div><div id=\"ghbdages\".*?';",
+        f"var item_html = '{LOCAL_FOOTER_BADGES_HTML}';",
+        text,
+        flags=re.S,
+    )
+
+    # 6. Strip legacy GIF lazy-load boilerplate where no data-original remains, and convert any remaining ed3590dd GIF lazy imgs
+    text = re.sub(
+        r'<img src="[\\/]img[\\/]5-160914192R3\.gif" data-original="([^"]+)"([^>]*)>',
+        r'<img src="\1" loading="lazy" decoding="async"\2>',
+        text,
+    )
+
+    # 7. Strip leftover Typora_PicGo URLs if any slipped into metadata/templates
+    text = text.replace(
+        "https://cdn.jsdelivr.net/gh/qizl19/Typora_PicGo/dbb44aed2e738bd4c1841401ad8b87d6277ff95d-16473576156451.webp",
+        OLD_HERO,
+    )
+    return text
+
+
+def add_lazy_to_article_imgs(article_html: str) -> str:
+    """Add native loading=lazy & decoding=async to body images in pre-authored articles."""
+    def _repl(m: re.Match) -> str:
+        tag = m.group(0)
+        if "loading=" not in tag:
+            tag = tag[:-1] + ' loading="lazy" decoding="async">'
+        return tag
+    return re.sub(r"<img\b[^>]*>", _repl, article_html)
+
+
 def update_global_shell(
     root: Path,
     profiles: list[dict],
@@ -941,10 +1081,11 @@ def update_global_shell(
     category_item = '<li class="categoryBar-list-item"><a class="categoryBar-list-link" href="/aircraft/">飞机资料库</a><span class="categoryBar-list-count">4</span></li>'
     recent_prefix = '<div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list">'
     for path in root.rglob("*.html"):
-        if ".git" in path.parts or "tmp" in path.parts or "aircraft" in path.parts or "data" in path.parts:
+        if ".git" in path.parts or "tmp" in path.parts or "aircraft" in path.parts or "data" in path.parts or "photos" in path.parts or "lib" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
         text = remove_legacy_gitcalendar(text)
+        text = sanitize_and_localize_html(text)
         text = text.replace(menu_item, "").replace(category_item, "")
         text = re.sub(
             r'<div class="headline">文章</div><div class="length-num">\d+</div>',
@@ -968,12 +1109,12 @@ def update_global_shell(
         )
         text = re.sub(
             r'(<a href="/tags/"><div class="headline">标签</div><div class="length-num">)\d+(</div>)',
-            r"\g<1>4\g<2>",
+            r"\g<1>3\g<2>",
             text,
         )
         text = re.sub(
             r'(<a href="/categories/"><div class="headline">分类</div><div class="length-num">)\d+(</div>)',
-            r"\g<1>4\g<2>",
+            r"\g<1>3\g<2>",
             text,
         )
         text = re.sub(
@@ -1019,7 +1160,7 @@ def build_posts(
     )
     ordered = managed_posts + OLD_POSTS
     for profile in managed_posts:
-        article = profile.get("articleHtml") or render_article(profile)
+        article = add_lazy_to_article_imgs(profile["articleHtml"]) if profile.get("articleHtml") else render_article(profile)
         page = replace_meta(template, profile, article)
         page = re.sub(
             r'<nav class="pagination-post" id="pagination">.*?</nav>',
@@ -1087,6 +1228,14 @@ def update_category_backgrounds(
         css, count = re.subn(pattern, rf"\g<1>{hero}\g<2>", css, count=1, flags=re.S)
         if count != 1:
             raise RuntimeError(f"Could not update category background for {class_name}")
+        thumb_hero = thumb_image_url(hero)
+        mobile_pat = (
+            rf"(@media screen and \(max-width: 900px\) \{{.*?li\.categoryBar-list-item\.{re.escape(class_name)}\s*\{{.*?"
+            rf"background-image:\s*linear-gradient\(rgba\(0,0,0,0\.12\) 15%, "
+            rf"rgba\(0,0,0,{re.escape(lower_opacity)}\) 100%\), url\(')[^']+"
+            rf"('\) !important;)"
+        )
+        css = re.sub(mobile_pat, rf"\g<1>{thumb_hero}\g<2>", css, count=1, flags=re.S)
     css_path.write_text(css, encoding="utf-8")
 
 
@@ -1111,7 +1260,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build aircraft profiles as ordinary Butterfly blog posts.")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
+    global ACTIVE_ROOT
     root = args.root.resolve()
+    ACTIVE_ROOT = root
     data_path = root / "data" / "aircraft_posts.json"
     profiles = (
         json.loads(data_path.read_text(encoding="utf-8"))
