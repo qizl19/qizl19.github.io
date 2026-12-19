@@ -1314,6 +1314,12 @@ html[data-theme="darkroom"] .tag-chip {
   grid-template-columns: 118px minmax(0, 1fr);
   gap: 1.05rem;
   align-items: start;
+  max-width: 100%;
+  overflow: hidden;
+}
+.ja-spot-detail > * {
+  min-width: 0;
+  max-width: 100%;
 }
 .ja-spot-stamp {
   width: 118px;
@@ -1864,8 +1870,8 @@ html[data-album-slug="cosmos"] .sp-svg-box.is-emblem {
 }
 @media (max-width: 680px) {
   .sp-grid,
-  .sp-grid.sp-grid-3 { grid-template-columns: 1fr; }
-  .ja-spot-detail { grid-template-columns: 1fr; }
+  .sp-grid.sp-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .ja-spot-detail { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==================== TOOLBAR (VIEW MODE + MEDIUM FILTER) ==================== */
@@ -3614,15 +3620,16 @@ html[data-theme="darkroom"] .art-poem-box {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1120px) {
-  .dossier-cards { grid-template-columns: 1fr; }
+  .dossier-cards { grid-template-columns: minmax(0, 1fr); }
   .dossier-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .masonry-grid { column-count: 2; }
-  .art-interlude-card { grid-template-columns: 1fr; }
+  .art-interlude-card { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 820px) {
   html, body {
     overflow-x: clip;
+    max-width: 100%;
   }
 
   /* ---- 1. Mobile 3D Globe Landing (Unobstructed Earth + Bottom Destination Dock) ---- */
@@ -3840,6 +3847,8 @@ html[data-theme="darkroom"] .art-poem-box {
   /* ---- 2. Mobile Inner Shell: Sticky Top Bar + Left Slide-Over Album Drawer ---- */
   .inner-shell {
     flex-direction: column;
+    width: 100%;
+    max-width: 100%;
     padding: 0 0 2.6rem;
     gap: 0;
   }
@@ -3850,6 +3859,10 @@ html[data-theme="darkroom"] .art-poem-box {
     gap: 0.5rem;
     position: sticky;
     top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
     z-index: 160;
     height: calc(52px + env(safe-area-inset-top));
     padding: env(safe-area-inset-top) 0.85rem 0;
@@ -3962,6 +3975,8 @@ html[data-theme="darkroom"] .art-poem-box {
 
   .main-stage {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 0.9rem 0.85rem 0;
   }
 
@@ -3969,6 +3984,8 @@ html[data-theme="darkroom"] .art-poem-box {
   .album-meta-card {
     padding: 1rem 0.95rem 1.05rem;
     border-radius: 0.75rem;
+    max-width: 100%;
+    overflow: hidden;
   }
   .meta-main-row {
     flex-direction: column;
@@ -4000,6 +4017,21 @@ html[data-theme="darkroom"] .art-poem-box {
   .journal-atlas-box {
     padding: 0.9rem 0.85rem;
     border-radius: 0.75rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .specimen-card {
+    padding: 0.95rem 0.85rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .sp-folio-top {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .sp-tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
   .ja-header {
     flex-direction: column;
@@ -4013,6 +4045,8 @@ html[data-theme="darkroom"] .art-poem-box {
     gap: 0.35rem;
   }
   .ja-capsules {
+    width: 100%;
+    max-width: 100%;
     flex-wrap: nowrap !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -4029,36 +4063,78 @@ html[data-theme="darkroom"] .art-poem-box {
   }
   .ja-map-stage {
     position: relative;
+    max-width: 100%;
   }
   .ja-leaflet-canvas {
     height: 280px !important;
   }
   .ja-spot-detail {
-    grid-template-columns: 1fr !important;
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.65rem;
     padding: 0.85rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .ja-spot-detail > * {
+    min-width: 0;
+    max-width: 100%;
   }
   .ja-spot-stamp {
-    width: 68px !important;
-    height: 68px !important;
+    width: 74px !important;
+    height: 58px !important;
   }
   .ja-spot-top {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
+    gap: 0.2rem;
+    max-width: 100%;
+  }
+  .ja-spot-name {
+    font-size: 0.98rem;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .ja-spot-en {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.14rem;
+    font-size: 0.71rem;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .ja-spot-fact {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .ja-spot-bio {
+    font-size: 0.84rem;
+    line-height: 1.66;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .ja-spot-photos {
+    display: flex;
     flex-wrap: nowrap;
+    max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+  .ja-spot-photos::-webkit-scrollbar { display: none; }
   .ja-spot-actions {
+    display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.42rem;
+    max-width: 100%;
   }
   .ja-btn {
-    min-height: 36px;
-    font-size: 0.77rem;
+    min-height: 35px;
+    padding: 0.34rem 0.68rem;
+    font-size: 0.76rem;
+    white-space: normal;
+    max-width: 100%;
   }
 
   /* ---- 4. Mobile Gallery, Overlays, Paper Editions & 2-Column Masonry ---- */
@@ -4077,7 +4153,7 @@ html[data-theme="darkroom"] .art-poem-box {
     padding: 0.45rem 0.5rem;
     font-size: 0.78rem;
   }
-  .ed-row-pair { grid-template-columns: 1fr; gap: 1.5rem; }
+  .ed-row-pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .cap-head {
     flex-direction: column;
     align-items: flex-start;
@@ -4099,7 +4175,7 @@ html[data-theme="darkroom"] .art-poem-box {
     font-size: 0.64rem !important;
   }
   .art-interlude-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0.95rem;
     gap: 1rem;
   }
@@ -4125,7 +4201,7 @@ html[data-theme="darkroom"] .art-poem-box {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
   .about-contacts {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 1.25rem;
   }
   .about-miniglobe-wrap {
@@ -4172,8 +4248,8 @@ html[data-theme="darkroom"] .art-poem-box {
 }
 
 @media (max-width: 390px) {
-  .dr-specs { grid-template-columns: 1fr; }
-  .dossier-metrics { grid-template-columns: 1fr; }
+  .dr-specs { grid-template-columns: minmax(0, 1fr); }
+  .dossier-metrics { grid-template-columns: minmax(0, 1fr); }
 }
 
 .osm-tile-light {
@@ -4257,15 +4333,16 @@ html[data-album-slug="cosmos"] .ja-btn.accent {
     align-items: center;
     gap: 0.3rem;
     position: absolute;
+    top: 10px;
     right: 10px;
-    bottom: 10px;
+    bottom: auto;
     z-index: 650;
-    padding: 0.36rem 0.72rem;
+    padding: 0.34rem 0.68rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
     background: rgba(255, 255, 255, 0.94);
     color: #0f172a;
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 600;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
   }
@@ -4283,4 +4360,21 @@ html[data-album-slug="cosmos"] .archive-pill-btn {
 html[data-album-slug="cosmos"] .art-poem-box {
   border-left-color: #d4a373;
   color: #e2e8f0;
+}
+html[data-album-slug="cosmos"] .mobile-topbar {
+  background: rgba(11, 16, 28, 0.92);
+  border-bottom-color: rgba(148, 163, 184, 0.22);
+}
+html[data-album-slug="cosmos"] .mtb-title {
+  color: #eef2fa;
+}
+html[data-album-slug="cosmos"] .mtb-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+}
+html[data-album-slug="cosmos"] .mtb-menu-btn {
+  background: #e07a5f;
+  border-color: #e07a5f;
+  color: #0b101d;
 }
