@@ -327,12 +327,12 @@
   function buildGlobePoints() {
     const pts = [];
     DATA.albums.forEach(alb => {
-      if (alb.type === "COLLECTION" || alb.slug === "airshow") return;
+      if (alb.type === "COLLECTION" || alb.slug === "airshow" || alb.slug === "cosmos") return;
       const upcoming = alb.status === "upcoming";
       pts.push({
         lat: alb.lat,
         lng: alb.lng,
-        radius: upcoming ? 0.22 : 0.28,
+        radius: upcoming ? 0.20 : 0.24,
         upcoming,
         label: alb.title + " · " + alb.title_cn
       });
@@ -394,13 +394,35 @@
     return arcs;
   }
 
+  // Hand-tuned cartographic dot orientations ("top" = above dot, "bottom" = below dot, "right" = east of dot)
+  // preventing any adjacent city text collision across China & Europe.
+  const GLOBE_LABEL_ORIENT = {
+    beijing: "right",
+    shanxi: "bottom",
+    changchun: "top",
+    yanbian: "right",
+    shanghai: "top",
+    ningbo: "bottom",
+    mohe: "top",
+    fuyuan: "right",
+    longxi: "bottom",
+    luoyang: "bottom",
+    wuhan: "bottom",
+    paris: "top",
+    porto: "top",
+    seville: "bottom",
+    munich: "bottom",
+    romania: "right",
+  };
+
   function buildGlobeLabels() {
     return DATA.albums
-      .filter(a => a.type !== "COLLECTION" && a.slug !== "airshow")
+      .filter(a => a.type !== "COLLECTION" && a.slug !== "airshow" && a.slug !== "cosmos")
       .map(a => ({
         lat: a.lat,
         lng: a.lng,
         text: a.title,
+        orient: GLOBE_LABEL_ORIENT[a.slug] || "bottom",
         upcoming: a.status === "upcoming"
       }));
   }
@@ -481,8 +503,9 @@
         .arcStroke(0.52)
         .labelsData(buildGlobeLabels())
         .labelText("text")
-        .labelSize(d => d.upcoming ? 0.72 : 0.82)
-        .labelDotRadius(d => d.upcoming ? 0.18 : 0.24)
+        .labelDotOrientation(d => d.orient || "bottom")
+        .labelSize(d => d.upcoming ? 0.56 : 0.62)
+        .labelDotRadius(d => d.upcoming ? 0.16 : 0.20)
         .labelColor(d => {
           if (isDark) return d.upcoming ? "rgba(148, 163, 184, 0.75)" : "#f8fafc";
           return d.upcoming ? "rgba(100, 116, 139, 0.82)" : "#0f172a";
@@ -505,8 +528,9 @@
         .arcStroke(0.68)
         .labelsData(buildGlobeLabels())
         .labelText("text")
-        .labelSize(d => d.upcoming ? 0.8 : 0.96)
-        .labelDotRadius(d => d.upcoming ? 0.24 : 0.30)
+        .labelDotOrientation(d => d.orient || "bottom")
+        .labelSize(d => d.upcoming ? 0.64 : 0.72)
+        .labelDotRadius(d => d.upcoming ? 0.20 : 0.24)
         .labelColor(d => d.upcoming ? "rgba(219, 234, 254, 0.78)" : "rgba(255, 251, 235, 0.96)")
         .labelResolution(2)
         .labelAltitude(0.010);
@@ -526,8 +550,9 @@
         .arcStroke(0.72)
         .labelsData(buildGlobeLabels())
         .labelText("text")
-        .labelSize(d => d.upcoming ? 0.8 : 0.96)
-        .labelDotRadius(d => d.upcoming ? 0.24 : 0.30)
+        .labelDotOrientation(d => d.orient || "bottom")
+        .labelSize(d => d.upcoming ? 0.64 : 0.72)
+        .labelDotRadius(d => d.upcoming ? 0.20 : 0.24)
         .labelColor(d => d.upcoming ? "rgba(191, 219, 254, 0.8)" : "#fde68a")
         .labelResolution(2)
         .labelAltitude(0.010);
