@@ -1,5 +1,235 @@
 [
   {
+    "slug": "boeing-777-300er",
+    "nameZh": "波音777-300ER",
+    "nameEn": "Boeing 777-300ER",
+    "eyebrow": "飞机资料整理 · 第 34 期",
+    "subtitle": "GE90-115B、斜削翼尖与远程双发宽体标杆",
+    "date": "2026-12-19",
+    "updated": "2026-12-19",
+    "nation": "美国",
+    "category": "双发远程宽体客机",
+    "era": "2000年代至今",
+    "tags": [
+      "航空",
+      "民航",
+      "宽体客机"
+    ],
+    "status": "商用客运生产已逐步向777X与777F体系过渡；全球大量现役机队仍在运营，是跨洋远程干线的核心宽体主力",
+    "metrics": {
+      "firstFlightYear": 2003,
+      "lengthM": 73.86,
+      "wingspanM": 64.8,
+      "maxTakeoffWeightT": 351.534,
+      "speedLabel": "ACAP Rev G 巡航曲线基准 M0.84；最大审定高度 43100 英尺（13140 米），具体速度限制以飞机飞行手册（AFM）为准",
+      "rangeLabel": "波音777产品页列最高约7500海里（13890千米）；实际航程随空机重量、客舱构型、燃油与风场显著变化"
+    },
+    "diagram": [
+      "需求：替代老一代四发大型客机、覆盖跨洋高密度远程干线",
+      "结构：73.86米加长宽体机身、64.80米斜削翼尖与6轮半杠杆式主起落架",
+      "动力：两台GE90-115B超大涵道比涡扇与碳纤维复合材料风扇叶片",
+      "约束：ICAO E类65米翼展边界、长机身擦尾防护与大推力单发双发延程（ETOPS）保障"
+    ],
+    "firstFlight": "2003年2月24日首飞；2004年3月16日获FAA（T00001SE）与EASA/JAA（IM.A.003）型号认证",
+    "accent": "#1e4e79",
+    "heroImage": "/p/49f9502c/ba-gstbm-takeoff.jpg",
+    "model": {
+      "kind": "sourced-open-model",
+      "src": "/p/49f9502c/models/boeing-777-300er-sourced.glb",
+      "poster": "/p/49f9502c/ba-gstbm-takeoff.jpg",
+      "author": "Bilawal Sidhu / gods-eye-view",
+      "sourceUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/public/models/fleet/aircraft/b77w.glb",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/LICENSE",
+      "method": "源自 gods-eye-view 开源 MIT 许可机队模型 b77w.glb（ICAO 代码 B77W 对应波音777-300ER），经 glTF-Transform 解压 EXT_meshopt_compression 与去量化转为标准无扩展 glTF 2.0，并经八视角核对加长机身、斜削翼尖、翼下双发与常规尾翼",
+      "outputSha256": "e013a3640ff8eec36231cdb2570fe4d21e10a528083a05a541b31ab83e238e8f",
+      "note": "源模型来自 gods-eye-view 项目按程序化建模生成的 B77W（波音777-300ER）开源资产（原始压缩文件 22268 字节，SHA256 a212b80bdfa977a34166cbe270fcae750fc9ebb93b169626ecb4e411aa8ca113，MIT 许可）。为适配站内离线 model-viewer，无损解包 meshopt 并去量化为标准 glTF v2（88812 字节、2386 三角面、1792 顶点、无必选扩展、SHA256 e013a3640ff8eec36231cdb2570fe4d21e10a528083a05a541b31ab83e238e8f）。八视角可辨双通道加长机身、翼下大型双发、无上翘小翼的斜削翼尖、常规尾翼与严格左右对称；网格不水密，模型外廓尺寸为 73.90×63.51×16.91 米（翼展与机高略小于实机 64.80 米与 18.5 米）。该模型仅作波音777-300ER近似外形可视化示意，不可用于制造、仿真、尺寸测量或适航判断。"
+    },
+    "statement": "波音777-300ER以两台GE90-115B涡扇、斜削翼尖和半杠杆式6轮主起落架，在双发架构下实现了接近传统四发大型客机的载客量与远程航程；不同适航文件与机场规划手册在重量、座位和推力口径上存在差异，须分开核对。",
+    "summary": "波音777-300ER（Extended Range）是777第一代家族中航程、商载与商业表现最具代表性的远程加长型号，于2000年2月启动，2003年2月24日首飞，2004年3月16日同步获得FAA与EASA/JAA型号认证，同年4月29日交付首家运营用户法国航空。波音2024年12月修订版机场规划文件（D6-58329-2 Rev G）列其总长73.86米、翼展64.80米、最大设计起飞重量351534千克、可用燃油181283升与下货舱容积213.8立方米；EASA型号合格证数据单（IM.A.003 Issue 20.0）则区分基准型340194千克与可选增重型351534千克两档MTOW，并列应急撤离上限550座与最大审定高度43100英尺。全系独家配装两台GE Aerospace GE90-115B高涵道比涡扇发动机，产品页标称最高航程约7500海里（13890千米）。",
+    "facts": [
+      {
+        "label": "首飞与取证",
+        "value": "2003年2月24日首飞；2004年3月16日获FAA（TCDS T00001SE）与EASA/JAA（TCDS IM.A.003）型号认证，2004年4月交付法国航空投入运营。"
+      },
+      {
+        "label": "机身与机高",
+        "value": "ACAP Rev G 图纸列总长73.86米（机身长73.08米，机身外宽6.20米，客舱内宽5.82–5.84米）；波音产品页约整为长73.9米、高18.5米，EASA IM.A.003列长73.8米、高18.5米。",
+        "note": "三份文件均对应242英尺4英寸总长，差异来自米制约整口径；ACAP地面净高表列垂尾顶高随姿态在18.24–18.85米间变化。"
+      },
+      {
+        "label": "翼展与翼面积",
+        "value": "加装斜削翼尖后翼展64.80米（212英尺7英寸，产品页与EASA均列64.8米），机翼面积427.8平方米，平均气动弦长7.08米。",
+        "note": "翼展落在ICAO飞行区E类（52–65米）上限内，较基础型777-300（60.9米）增加约3.9米。"
+      },
+      {
+        "label": "座位配置",
+        "value": "波音产品页列典型两舱350–425座；ACAP Rev G 基准表列两舱339座、三舱370座；EASA IM.A.003列最大应急撤离审定载客550人（两侧各5扇A型舱门）。"
+      },
+      {
+        "label": "最大起飞重量",
+        "value": "EASA IM.A.003列两档审定构型：基准型340194千克（750000磅）与增重型351534千克（775000磅）；ACAP Rev G按增重型列MTW 352441千克、MTOW 351534千克、MLW 251290千克、MZFW 237682千克；产品页约整列351530千克。",
+        "note": "EASA IM.A.003所列最大无油重量（MZFW）上限为239950千克（529000磅），高于ACAP基准表的237682千克。"
+      },
+      {
+        "label": "航程与运行包线",
+        "value": "波音产品页列最高约7500海里（13890千米）；ACAP Rev G 3.2.2载重-航程图按M0.84巡航给出；EASA IM.A.003列最大审定高度43100英尺（13140米）与CAT III全天候能力。",
+        "note": "ACAP载重-航程图基于标准大气、静风与典型任务规则，明确要求设施规划前须按航空公司具体空机重量与运行程序核对；具体速度限制以AFM为准。"
+      },
+      {
+        "label": "燃油与货舱",
+        "value": "ACAP Rev G列可用燃油181283升（47890美制加仑 / 145570千克）；下货舱总容积213.8立方米（前18个LD3、后14个LD3加17.0立方米散货舱）。",
+        "note": "EASA IM.A.003按选装构型列前货舱94.0–107.4立方米、后货舱70.5–89.5立方米、散货舱17.0立方米。"
+      },
+      {
+        "label": "动力系统",
+        "value": "独家配装两台GE Aerospace GE90-115B高涵道比涡扇；EASA IM.E.002列海平面起飞静推力513.95千牛（115540磅力），GE产品页列115300磅力。"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "2000年2月",
+        "event": "波音正式启动远程版777-300ER与超远程版777-200LR项目，选定GE90高推力衍生型作为独家动力。"
+      },
+      {
+        "year": "2003年2月24日",
+        "event": "首架波音777-300ER在华盛顿州完成首次飞行，随后展开包括高推力单发与长航时ETOPS验证在内的试飞科目。"
+      },
+      {
+        "year": "2003年12月18日",
+        "event": "GE90-110B1/-113B/-115B系列涡扇发动机获EASA型号认证（IM.E.002，对应FAA TCDS E00049EN）。"
+      },
+      {
+        "year": "2004年3月16日",
+        "event": "波音777-300ER同日取得FAA与EASA/JAA型号认证，并同步获批180分钟ETOPS构型能力。"
+      },
+      {
+        "year": "2004年4月29日",
+        "event": "首架777-300ER经由ILFC交付启动运营用户法国航空，开启远程大运力双发客机时代。"
+      },
+      {
+        "year": "2005年—2009年",
+        "event": "同技术平台的超远程型777-200LR与全货机型777F相继首飞并取证交付，共享强化机翼、斜削翼尖与GE90-110B1/-115B核心动力体系。"
+      },
+      {
+        "year": "2011年12月",
+        "event": "FAA批准波音777（GE90动力构型）最高330分钟ETOPS型号设计能力，拓展南太平洋与极地直飞航路冗余。"
+      },
+      {
+        "year": "2013年—2020年代",
+        "event": "波音启动新一代换发加长后继机型777X（777-9/-8），777-300ER在完成800余架规模交付后逐步淡出新机客运生产，但全球现役机队仍长期担当主力。"
+      }
+    ],
+    "designPoints": [
+      "在777-300的73.86米加长双通道机身基础上大幅加强机翼翼盒、中央翼段、前机身与主起落架结构，支撑最大起飞重量由基础型提升至351.5吨级。",
+      "机翼翼尖加装每侧约1.95米级后掠斜削翼尖（Raked Wingtips），将翼展增至64.80米以降低诱导阻力、改善起飞爬升与巡航燃油效率，同时恰好控制在ICAO E类65米机位上限内。",
+      "采用每侧6轮三轴小车式主起落架（全机12主轮）并配备777-300ER专属半杠杆式起落架（Semi-Levered Gear, SLG）：起飞抬轮时液压作动筒锁定小车前部，使机体重心绕后轴旋转，有效增大抬轮离地间隙并缩短起飞滑跑距离。",
+      "结合可收放机械尾撬（Tail Skid）与电传飞控防擦尾保护（Tail-Strike Protection），共同缓解加长机身在大重量起飞与着陆拉平时的后机身擦地风险。",
+      "主起落架高净空与机翼布局使直径超过3.7米级包络的GE90-115B短舱在全态装卸下仍保持0.73–0.99米离地间隙；同时保留6.20米圆形机身截面，兼顾3-3-3与3-4-3经济舱布置及下货舱双排LD3标准集装箱运载。"
+    ],
+    "power": "波音777-300ER独家配装两台GE Aerospace GE90-115B高涵道比双转子轴流涡扇发动机。据EASA发动机型号合格证数据单IM.E.002（Issue 05，2023年3月5日），GE90-110B1/-113B/-115B采用1级单级风扇+4级低压压气机+9级高压压气机+2级高压涡轮+6级低压涡轮布局与双通道FADEC控制（较早期GE90-76B至-94B的3级低压+10级高压方案重新优化压缩系统），全机长度7281毫米（286.7英寸）、最大包络宽3769毫米、高3926毫米，干重8761千克；其中GE90-115B在30°C平台温度下海平面5分钟静起飞推力审定为513.95千牛（115540磅力），最大连续推力489.30千牛（110000磅力）。GE Aerospace产品页按商用宣传口径列其海平面最大推力115300磅力、最大直径135英寸、最大功率总压比42，并采用标志性碳纤维复合材料三维弯掠风扇叶片；该系列发动机试车曾达到127900磅力推力纪录（后由GE9X在取证试验中以134300磅力刷新）。两套官方推力口径略有差异，适航核算须以TCDS与装机评定插头（FADEC Rating Plug）构型为准。",
+    "variants": [
+      {
+        "name": "777-300ER（基准型 / 增重型）",
+        "description": "本期资料主体型号；EASA TCDS列出340.194吨基准构型与351.534吨可选增重构型，配装GE90-115B，是777第一代家族产量最高、服役最广的成员。"
+      },
+      {
+        "name": "777-200LR",
+        "description": "与-300ER同属第二代远程777项目，保留63.7米较短机身与64.80米斜削翼尖，配装GE90-110B1/-115B，波音产品页列最高航程约8500海里，2005年11月曾创下11664海里商业客机不经停飞行纪录。"
+      },
+      {
+        "name": "777F（货机）",
+        "description": "基于777-200LR机体与GE90-110B1/-115B动力研制的双发远程全货机，ACAP Rev G列MTOW 347.814吨、全机货舱总容积633.4立方米，仍在持续生产。"
+      },
+      {
+        "name": "777-200 / -200ER / -300（早期型）",
+        "description": "第一代基础型号，翼展60.9米无斜削翼尖，提供PW4000、Trent 800与早期GE90三种动力选择；机体强化程度、MTOW与航程均低于-300ER，参数不可混用。"
+      },
+      {
+        "name": "777-300ERSF（客改货）",
+        "description": "第三方主导（如IAI/AerCap）的777-300ER客改货改装项目，并非波音原厂型号合格证直接出厂构型，重量与货舱限值须按对应补充型号合格证（STC）核对。"
+      },
+      {
+        "name": "777X（777-9 / 777-8）",
+        "description": "新一代换装复合材料折叠翼尖机翼与GE9X发动机的后继家族，翼展展开达71.8米级，属于独立换代构型，不可与现役777-300ER混为一谈。"
+      }
+    ],
+    "strengths": [
+      "在双发构型下实现了350–425座级载客量与跨洋远程航程，兼顾单座燃油效率与213.8立方米超大腹舱货运收益，长期成为多家中大型枢纽航司的远程旗舰。",
+      "GE90-115B高推力冗余与高可靠性使777-300ER在180分钟至330分钟级ETOPS跨洋与极地航线上表现稳定，有效替代传统四发宽体客机。",
+      "64.80米翼展无需折叠翼尖即可适配全球主流ICAO E类廊桥与跑滑基础设施，6轮主起落架也改善了高重下的道面载荷分布。"
+    ],
+    "limits": [
+      "机身结构以传统铝合金为主，相较新一代碳纤维机身/机翼双发宽体机（如A350-1000、787系列与未来777-9），在结构减重与巡航单位油耗上逐步显现代际差距。",
+      "73.86米加长机身结合高起飞重量导致抬轮擦尾裕度相对敏感，高度依赖半杠杆式主起落架、尾撬与规范抬轮速率控制；高密度10座一排经济舱布局也会压缩单座宽度。",
+      "两台超大尺寸GE90-115B发动机在单发大修、航材备件与专用运输保障方面成本显著，且波音产品页（351.530吨、73.9米、7500海里）、ACAP Rev G（351.534吨、73.86米）与EASA TCDS（340.194/351.534吨、73.8米）存在不同口径与约整，引用时不可直接拼接。"
+    ],
+    "photos": [
+      {
+        "src": "/p/49f9502c/ba-gstbm-takeoff.jpg",
+        "alt": "英国航空波音777-336ER起飞爬升仰视三分之四全机外形",
+        "caption": "英国航空波音777-300ER（G-STBM）离地爬升仰视三分之四视角，双台GE90-115B大型短舱、斜削翼尖、6轮三轴主起落架及两侧5扇A型舱门清晰可辨；仅按EXIF矫正并缩放压缩。",
+        "credit": "JCSigma2000",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:G-STBM(BA_B777-336ER)27L(TAKEOFF).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "src": "/p/49f9502c/emirates-a6enj-apron.jpg",
+        "alt": "阿联酋航空波音777-31H(ER)机坪前左三分之四视角",
+        "caption": "阿联酋航空波音777-300ER（A6-ENJ）在新加坡樟宜机场机坪接受牵引，前机身“BOEING 777-300ER”字样、巨型GE90-115B进气口与6轮主起落架小车结构清晰可见；仅缩放与压缩。",
+        "credit": "S5A-0043",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Emirates_Boeing_777-31HER_A6-ENJ_@_WSSS_2025-01-21_-_2.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "/p/49f9502c/anz-zkokv-landing.jpg",
+        "alt": "新西兰航空波音777-300ER着陆滑跑反推展开侧面全机",
+        "caption": "新西兰航空波音777-300ER（ZK-OKV）在桃园机场着陆滑跑侧面全机，可见73.86米修长机身比例、GE90-115B滑动整流罩反推展开与机翼扰流板升起状态；仅缩放与压缩。",
+        "credit": "4300streetcar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_New_Zealand_Boeing_777-300ER_ZK-OKV_landing_at_Taoyuan_February_2026.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "波音777官方产品页与公开规格",
+        "url": "https://www.boeing.com/commercial/777"
+      },
+      {
+        "label": "波音777-200LR/-300ER/-Freighter机场规划文件 D6-58329-2 Rev G（2024年12月）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf"
+      },
+      {
+        "label": "波音官方历史年表（777-300ER、777-200LR与777F里程碑）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing-Chronology.pdf"
+      },
+      {
+        "label": "EASA型号合格证数据单 EASA.IM.A.003（Boeing 777系列，Issue 20.0）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaima003-boeing-777"
+      },
+      {
+        "label": "EASA发动机型号合格证数据单 EASA.IM.E.002（GE90系列，Issue 05）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/engine-cs-e/easaime002-general-electric-ge90-series-engines"
+      },
+      {
+        "label": "GE Aerospace GE90发动机官方产品页",
+        "url": "https://www.geaerospace.com/commercial/aircraft-engines/ge90"
+      },
+      {
+        "label": "波音777X与商用货机（777F）官方页面",
+        "url": "https://www.boeing.com/commercial/777x"
+      },
+      {
+        "label": "gods-eye-view开源B77W模型与MIT许可",
+        "url": "https://github.com/bilawalsidhu/gods-eye-view"
+      }
+    ],
+    "postId": "49f9502c"
+  },
+  {
     "slug": "boeing-737-800",
     "nameZh": "波音737-800",
     "nameEn": "Boeing 737-800",

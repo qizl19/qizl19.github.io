@@ -61,6 +61,7 @@ async function main() {
   const browserExecutable = process.env.PLAYWRIGHT_BROWSER_PATH ||
     "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
   const browser = await chromium.launch({ headless: true, executablePath: browserExecutable });
+  try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   const localErrors = [];
   await page.route("**/*", async (route) => {
@@ -144,7 +145,8 @@ async function main() {
   await page.goto(`${origin}/p/${latestWeekly.postId}.html`, { waitUntil: "domcontentloaded" });
   await settle(page);
   const weeklyHero = await page.locator("#page-header").evaluate((element) => getComputedStyle(element).backgroundImage);
-  if (!weeklyHero.includes(latestWeekly.heroImage)) throw new Error("Latest CAD/CAE weekly hero image mismatch");
+  const weeklyHeroCard = latestWeekly.heroImage.replace(/\.[^.]+$/, "-card.webp");
+  if (!weeklyHero.includes(latestWeekly.heroImage) && !weeklyHero.includes(weeklyHeroCard)) throw new Error("Latest CAD/CAE weekly hero image mismatch");
   if ((await page.locator("#article-container > h2").count()) !== latestWeekly.headings.length) throw new Error("Latest CAD/CAE weekly article section count mismatch");
   if ((await page.locator("#card-toc .toc-item").count()) !== latestWeekly.headings.length) throw new Error("Latest CAD/CAE weekly TOC count mismatch");
   if ((await page.getByText("全文转写", { exact: false }).count()) !== 0) throw new Error("CAD/CAE weekly article contains transcript wording");
@@ -178,9 +180,11 @@ async function main() {
     const removedPost = await page.request.get(`${origin}/p/${id}.html`);
     if (removedPost.status() !== 404) throw new Error(`/p/${id}.html returned ${removedPost.status()}, expected 404`);
   }
-  await browser.close();
   if (localErrors.length) throw new Error(localErrors.join("\n"));
   console.log(`Blog browser QA passed; screenshots written to ${output}`);
+  } finally {
+    await browser.close();
+  }
 }
 
 main()

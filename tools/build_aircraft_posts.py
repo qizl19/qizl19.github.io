@@ -1230,7 +1230,8 @@ def update_category_backgrounds(
             raise RuntimeError(f"Could not update category background for {class_name}")
         thumb_hero = thumb_image_url(hero)
         mobile_pat = (
-            rf"(@media screen and \(max-width: 900px\) \{{.*?li\.categoryBar-list-item\.{re.escape(class_name)}\s*\{{.*?"
+            rf"(/\* Mobile category cards[^\n]*\*/\s*@media screen and \(max-width: 900px\) \{{.*?"
+            rf"li\.categoryBar-list-item\.{re.escape(class_name)}\s*\{{.*?"
             rf"background-image:\s*linear-gradient\(rgba\(0,0,0,0\.12\) 15%, "
             rf"rgba\(0,0,0,{re.escape(lower_opacity)}\) 100%\), url\(')[^']+"
             rf"('\) !important;)"

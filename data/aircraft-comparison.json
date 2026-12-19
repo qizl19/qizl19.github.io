@@ -1,5 +1,16 @@
 [
   {
+    "slug": "boeing-777-300er",
+    "name": "波音777-300ER",
+    "url": "/p/49f9502c.html",
+    "firstFlightYear": 2003,
+    "lengthM": 73.86,
+    "wingspanM": 64.8,
+    "maxTakeoffWeightT": 351.534,
+    "speedLabel": "ACAP Rev G 巡航曲线基准 M0.84；最大审定高度 43100 英尺（13140 米），具体速度限制以飞机飞行手册（AFM）为准",
+    "rangeLabel": "波音777产品页列最高约7500海里（13890千米）；实际航程随空机重量、客舱构型、燃油与风场显著变化"
+  },
+  {
     "slug": "boeing-737-800",
     "name": "波音737-800",
     "url": "/p/11ac7aaa.html",
