@@ -4033,28 +4033,6 @@ html[data-theme="darkroom"] .art-poem-box {
   .ja-leaflet-canvas {
     height: 280px !important;
   }
-  .ja-touch-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 650;
-    padding: 0.36rem 0.72rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.94);
-    color: #0f172a;
-    font-size: 0.73rem;
-    font-weight: 600;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
-  }
-  .ja-touch-toggle.is-unlocked {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
   .ja-spot-detail {
     grid-template-columns: 1fr !important;
     gap: 0.75rem;
@@ -4238,15 +4216,64 @@ html[data-album-slug="cosmos"] .art-interlude-card {
   border-color: rgba(148, 163, 184, 0.18);
 }
 html[data-album-slug="cosmos"] .ja-spot-card,
-html[data-album-slug="cosmos"] .ja-cap {
+html[data-album-slug="cosmos"] .ja-spot-detail,
+html[data-album-slug="cosmos"] .ja-cap,
+html[data-album-slug="cosmos"] .spot-capsule {
   background: rgba(20, 27, 44, 0.92);
-  border-color: rgba(148, 163, 184, 0.22);
+  border-color: rgba(148, 163, 184, 0.24);
   color: #e2e8f0;
 }
-html[data-album-slug="cosmos"] .ja-cap.is-active {
+html[data-album-slug="cosmos"] .ja-cap.is-active,
+html[data-album-slug="cosmos"] .spot-capsule.is-active {
   background: #1e293b;
   border-color: #e07a5f;
   color: #ffffff;
+}
+html[data-album-slug="cosmos"] .ja-spot-detail {
+  margin-top: 0.65rem;
+}
+html[data-album-slug="cosmos"] .ja-btn {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+html[data-album-slug="cosmos"] .ja-btn.primary {
+  background: #e07a5f;
+  border-color: #e07a5f;
+  color: #0b101d;
+  font-weight: 600;
+}
+html[data-album-slug="cosmos"] .ja-btn.accent {
+  background: rgba(224, 122, 95, 0.22);
+  border-color: #e07a5f;
+  color: #ffd5c7;
+}
+.journal-atlas.is-no-map .ja-capsules {
+  margin-bottom: 0.25rem;
+}
+@media (hover: none) and (pointer: coarse) {
+  .ja-touch-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 650;
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    font-size: 0.73rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  }
+  .ja-touch-toggle.is-unlocked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
 }
 html[data-album-slug="cosmos"] .archive-pill-btn {
   background: rgba(224, 122, 95, 0.14);

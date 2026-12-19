@@ -1665,7 +1665,12 @@
     }
 
     box.hidden = false;
-    const needRebuildDom = journalLastSlug !== album.slug || !document.getElementById("albumJournalLeaflet");
+    const noMap = !!smap.no_map;
+    box.classList.toggle("is-no-map", noMap);
+    const needRebuildDom =
+      journalLastSlug !== album.slug ||
+      (!noMap && !document.getElementById("albumJournalLeaflet")) ||
+      (noMap && !document.getElementById("jaSpotDetail"));
     if (needRebuildDom) {
       if (journalMap) {
         journalMap.remove();
@@ -1690,38 +1695,54 @@
         `;
       }).join("");
 
-      box.innerHTML = `
-        <div class="ja-header">
-          <div class="ja-title-wrap">
-            <div class="ja-title">${esc(smap.title)}</div>
-            ${smap.subtitle ? `<div class="ja-sub">${esc(smap.subtitle)}</div>` : ""}
-          </div>
+      const toolsHtml = noMap ? "" : `
           <div class="ja-tools">
             <button type="button" class="chip-btn ${state.journalStyle === "paper" ? "active" : ""}" data-jstyle="paper">手账暖纸</button>
             <button type="button" class="chip-btn ${state.journalStyle === "vivid" ? "active" : ""}" data-jstyle="vivid">高清街景</button>
             <button type="button" class="chip-btn ${state.journalStyle === "satellite" ? "active" : ""}" data-jstyle="satellite">实景卫星</button>
             <button type="button" class="chip-btn" id="jaFitAllBtn">全景复位</button>
           </div>
-        </div>
-        <div class="ja-capsules">${capsulesHtml}</div>
+      `;
+      const mapStageHtml = noMap ? "" : `
         <div id="jaMapStage" class="ja-map-stage ${state.journalStyle === "paper" ? "style-paper" : "style-vivid"}">
           <div id="albumJournalLeaflet" class="ja-leaflet-canvas"></div>
           <button type="button" id="jaTouchUnlockBtn" class="ja-touch-toggle" aria-pressed="false">&#128275; 解锁地图拖动</button>
         </div>
+      `;
+
+      box.innerHTML = `
+        <div class="ja-header">
+          <div class="ja-title-wrap">
+            <div class="ja-title">${esc(smap.title)}</div>
+            ${smap.subtitle ? `<div class="ja-sub">${esc(smap.subtitle)}</div>` : ""}
+          </div>
+          ${toolsHtml}
+        </div>
+        <div class="ja-capsules">${capsulesHtml}</div>
+        ${mapStageHtml}
         <div id="jaSpotDetail" class="ja-spot-detail"></div>
       `;
 
       // Initialize real zoomable Leaflet map with mouse-wheel zoom & comic watercolor stamp icons!
-      const mapEl = document.getElementById("albumJournalLeaflet");
+      const mapEl = !noMap ? document.getElementById("albumJournalLeaflet") : null;
       if (mapEl && window.L) {
-        const isMobileTouch = window.innerWidth <= 820;
+        const isCoarseTouchOnly = Boolean(
+          window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches
+        );
         journalMap = window.L.map(mapEl, {
-          scrollWheelZoom: !isMobileTouch,
-          dragging: !isMobileTouch,
-          tap: true,
+          scrollWheelZoom: !isCoarseTouchOnly,
+          dragging: !isCoarseTouchOnly,
+          tap: false,
           wheelPxPerZoomLevel: 90,
           zoomSnap: 0.25
         });
+        // Guarantee desktop mouse/trackpad ALWAYS drags smoothly (including narrow split-screen windows & hybrid touch laptops)
+        mapEl.addEventListener("pointerdown", e => {
+          if (e.pointerType === "mouse" && journalMap) {
+            if (journalMap.dragging && !journalMap.dragging.enabled()) journalMap.dragging.enable();
+            if (journalMap.scrollWheelZoom && !journalMap.scrollWheelZoom.enabled()) journalMap.scrollWheelZoom.enable();
+          }
+        }, { capture: true });
         const unlockBtn = document.getElementById("jaTouchUnlockBtn");
         if (unlockBtn) {
           unlockBtn.addEventListener("click", () => {
@@ -3066,7 +3087,19 @@
   /* ==================== GLOBAL EVENT BINDINGS ==================== */
   function bindEvents() {
     window.addEventListener("hashchange", applyRoute);
-    window.addEventListener("resize", resizeHeroGlobe);
+    window.addEventListener("resize", () => {
+      resizeHeroGlobe();
+      if (journalMap) {
+        journalMap.invalidateSize();
+        const isCoarseOnly = Boolean(
+          window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches
+        );
+        if (!isCoarseOnly) {
+          if (journalMap.dragging && !journalMap.dragging.enabled()) journalMap.dragging.enable();
+          if (journalMap.scrollWheelZoom && !journalMap.scrollWheelZoom.enabled()) journalMap.scrollWheelZoom.enable();
+        }
+      }
+    });
 
     document.getElementById("globeThemeBtn").addEventListener("click", toggleTheme);
     document.getElementById("sidebarThemeBtn").addEventListener("click", toggleTheme);
