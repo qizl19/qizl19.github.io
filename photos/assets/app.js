@@ -59,9 +59,47 @@
   let heroCountryFeatures = null;
   let hoverLeaveTimer = null;
   let currentHoverAlbum = null;
+  let activeGlobePolygonKey = null;
   // Visited European countries only (France metropolitan only, Spain, Portugal, Germany, Romania)
   // China is rendered via 34 official provincial polygons (with Taiwan as a Chinese province; only visited provinces highlighted!)
   const VISITED_EUROPE_IDS = new Set(["250", "724", "620", "276", "642"]);
+  const EUROPE_COUNTRY_META = {
+    "250": { cn: "法国", en: "France", slugs: ["paris"] },
+    "724": { cn: "西班牙", en: "Spain", slugs: ["seville"] },
+    "620": { cn: "葡萄牙", en: "Portugal", slugs: ["porto", "airshow"] },
+    "276": { cn: "德国", en: "Germany", slugs: ["munich"] },
+    "642": { cn: "罗马尼亚", en: "Romania", slugs: ["romania"] }
+  };
+  const CHINA_PROV_TO_SLUGS = {
+    "110000": ["beijing"],
+    "140000": ["shanxi"],
+    "220000": ["changchun", "yanbian"],
+    "230000": ["fuyuan", "mohe"],
+    "310000": ["shanghai"],
+    "330000": ["ningbo"],
+    "410000": ["luoyang"],
+    "420000": ["wuhan"],
+    "620000": ["longxi"]
+  };
+  const ALBUM_TO_POLYGON_KEY = {
+    paris: "eu:250",
+    seville: "eu:724",
+    porto: "eu:620",
+    airshow: "eu:620",
+    munich: "eu:276",
+    romania: "eu:642",
+    beijing: "cn:110000",
+    shanxi: "cn:140000",
+    changchun: "cn:220000",
+    yanbian: "cn:220000",
+    fuyuan: "cn:230000",
+    mohe: "cn:230000",
+    shanghai: "cn:310000",
+    ningbo: "cn:330000",
+    luoyang: "cn:410000",
+    wuhan: "cn:420000",
+    longxi: "cn:620000"
+  };
   let worldMap = null;
   let worldTileLayer = null;
   let worldMarkersLayer = null;
@@ -121,6 +159,99 @@
 
   function isFeatureHighlighted(d) {
     return getFeatureVisitTier(d) === "published";
+  }
+
+  function getPolygonKey(d) {
+    if (!d) return "";
+    const p = d.properties || {};
+    if (p.isChinaProvince) return `cn:${String(p.adcode || p.name || "")}`;
+    const idStr = String(d.id || "");
+    if (p.visitedEurope && EUROPE_COUNTRY_META[idStr]) return `eu:${idStr}`;
+    return `w:${idStr || p.name || ""}`;
+  }
+
+  function getFeatureFocusLatLng(d, clickCoords) {
+    const geom = d && d.geometry;
+    if (!geom || !geom.coordinates) {
+      return clickCoords && typeof clickCoords.lat === "number"
+        ? { lat: clickCoords.lat, lng: clickCoords.lng }
+        : { lat: 35, lng: 105 };
+    }
+    let bestRing = null;
+    let bestSpanScore = -1;
+    const inspectRing = ring => {
+      if (!ring || !ring.length) return;
+      let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      for (let i = 0; i < ring.length; i++) {
+        const lon = ring[i][0], lat = ring[i][1];
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+      const span = Math.max(0.01, (maxLon - minLon) * (maxLat - minLat));
+      if (span > bestSpanScore) {
+        bestSpanScore = span;
+        bestRing = { minLon, maxLon, minLat, maxLat, ring };
+      }
+    };
+    if (geom.type === "Polygon") {
+      inspectRing(geom.coordinates[0]);
+    } else if (geom.type === "MultiPolygon") {
+      geom.coordinates.forEach(poly => inspectRing(poly && poly[0]));
+    }
+    if (!bestRing) {
+      return clickCoords && typeof clickCoords.lat === "number"
+        ? { lat: clickCoords.lat, lng: clickCoords.lng }
+        : { lat: 35, lng: 105 };
+    }
+    const lonSpan = bestRing.maxLon - bestRing.minLon;
+    const latSpan = bestRing.maxLat - bestRing.minLat;
+    // For huge countries (Russia/USA/Canada/Brazil/Australia), zoom right where user clicked!
+    if ((lonSpan > 32 || latSpan > 26) && clickCoords && typeof clickCoords.lat === "number") {
+      return { lat: clickCoords.lat, lng: clickCoords.lng };
+    }
+    return {
+      lat: (bestRing.minLat + bestRing.maxLat) / 2,
+      lng: (bestRing.minLon + bestRing.maxLon) / 2
+    };
+  }
+
+  function pickAlbumForPolygon(d, clickCoords) {
+    if (!d) return null;
+    const p = d.properties || {};
+    let slugs = null;
+    if (p.isChinaProvince) {
+      slugs = CHINA_PROV_TO_SLUGS[String(p.adcode || "")] || null;
+    } else if (p.visitedEurope) {
+      const meta = EUROPE_COUNTRY_META[String(d.id || "")];
+      slugs = meta ? meta.slugs : null;
+    }
+    if (!slugs || !slugs.length) return null;
+    const cands = slugs.map(s => ALBUM_BY_SLUG[s]).filter(Boolean);
+    if (!cands.length) return null;
+    if (cands.length === 1 || !clickCoords || typeof clickCoords.lat !== "number") {
+      return cands[0];
+    }
+    let best = cands[0];
+    let bestDist = Infinity;
+    cands.forEach(alb => {
+      const dLat = (alb.lat || 0) - clickCoords.lat;
+      const dLng = ((alb.lng || 0) - clickCoords.lng) * Math.cos(clickCoords.lat * Math.PI / 180);
+      const dist = dLat * dLat + dLng * dLng;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = alb;
+      }
+    });
+    return best;
+  }
+
+  function syncDesktopNavHighlight(slug) {
+    document.querySelectorAll("#globeAlbumList .globe-album-link").forEach(a => {
+      const hit = Boolean(slug) && a.getAttribute("data-slug") === slug;
+      a.classList.toggle("is-globe-synced", hit);
+    });
   }
 
   function getCountryFeatures() {
@@ -464,6 +595,17 @@
         .polygonCapColor(d => {
           const tier = getFeatureVisitTier(d);
           const isCn = !!(d.properties && d.properties.isChinaProvince);
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          if (isAct) {
+            if (isDark) {
+              if (tier === "published") return isCn ? "rgba(186, 108, 62, 0.99)" : "rgba(154, 114, 70, 0.99)";
+              if (tier === "footprint") return "rgba(44, 128, 142, 0.99)";
+              return "rgba(74, 92, 122, 0.98)";
+            }
+            if (tier === "published") return isCn ? "rgba(232, 168, 110, 0.99)" : "rgba(230, 194, 142, 0.99)";
+            if (tier === "footprint") return "rgba(136, 212, 206, 0.99)";
+            return "rgba(202, 214, 232, 0.98)";
+          }
           if (isDark) {
             if (tier === "published") return isCn ? "rgba(104, 70, 50, 0.98)" : "rgba(74, 64, 52, 0.96)";
             if (tier === "footprint") return "rgba(32, 76, 86, 0.96)";
@@ -477,6 +619,11 @@
         .polygonStrokeColor(d => {
           const tier = getFeatureVisitTier(d);
           const isCn = !!(d.properties && d.properties.isChinaProvince);
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          if (isAct) {
+            if (tier === "footprint") return isDark ? "#7ef4f0" : "#0e7490";
+            return isDark ? "#fbbf24" : "#b91c1c";
+          }
           if (isDark) {
             if (tier === "published") return isCn ? "#e2a273" : "#cbd5e1";
             if (tier === "footprint") return "#5fd0d5";
@@ -489,19 +636,34 @@
         .polygonAltitude(d => {
           const tier = getFeatureVisitTier(d);
           const isCn = !!(d.properties && d.properties.isChinaProvince);
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          if (isAct) return tier === "published" ? 0.022 : 0.017;
           if (tier === "published") return 0.014;
           if (tier === "footprint") return 0.0112;
           return isCn ? 0.0092 : 0.0075;
         })
         .polygonLabel(d => {
+          if (isTouchPrimaryLanding()) return "";
           const p = d && d.properties;
-          if (!p || !p.isChinaProvince) return "";
-          if (p.visitStatus === "published") {
-            return `<div class="globe-poly-tip is-pub"><strong>${esc(p.name)}</strong><span>已收录成册</span></div>`;
+          if (!p) return "";
+          if (p.isChinaProvince) {
+            if (p.visitStatus === "published") {
+              return `<div class="globe-poly-tip is-pub"><strong>${esc(p.name)}</strong><span>已收录成册 · 点击放大</span></div>`;
+            }
+            if (p.visitStatus === "footprint") {
+              const note = p.footprintNote ? ` · ${esc(p.footprintNote)}` : "";
+              return `<div class="globe-poly-tip is-foot"><strong>${esc(p.name)}${note}</strong><span>足迹已至 · 点击聚焦</span></div>`;
+            }
+            return `<div class="globe-poly-tip is-muted"><strong>${esc(p.name)}</strong><span>点击放大查看</span></div>`;
           }
-          if (p.visitStatus === "footprint") {
-            const note = p.footprintNote ? ` · ${esc(p.footprintNote)}` : "";
-            return `<div class="globe-poly-tip is-foot"><strong>${esc(p.name)}${note}</strong><span>足迹已至 · 影像待整理</span></div>`;
+          if (p.visitedEurope) {
+            const meta = EUROPE_COUNTRY_META[String(d.id || "")];
+            if (meta) {
+              return `<div class="globe-poly-tip is-pub"><strong>${esc(meta.cn)} · ${esc(meta.en)}</strong><span>已收录成册 · 点击放大</span></div>`;
+            }
+          }
+          if (p.name) {
+            return `<div class="globe-poly-tip is-muted"><strong>${esc(p.name)}</strong><span>点击放大查看</span></div>`;
           }
           return "";
         })
@@ -574,6 +736,17 @@
         .polygonsData(countryFeatures)
         .polygonCapColor(d => {
           const tier = getFeatureVisitTier(d);
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          if (isAct) {
+            if (isDark) {
+              if (tier === "published") return "rgba(166, 102, 62, 0.96)";
+              if (tier === "footprint") return "rgba(44, 128, 142, 0.95)";
+              return "rgba(74, 92, 122, 0.92)";
+            }
+            if (tier === "published") return "rgba(232, 174, 118, 0.98)";
+            if (tier === "footprint") return "rgba(138, 214, 206, 0.96)";
+            return "rgba(216, 224, 236, 0.94)";
+          }
           if (isDark) {
             if (tier === "published") return "rgba(74, 56, 44, 0.90)";
             if (tier === "footprint") return "rgba(28, 66, 74, 0.88)";
@@ -586,10 +759,35 @@
         .polygonSideColor(() => "rgba(255, 255, 255, 0)")
         .polygonStrokeColor(d => {
           const tier = getFeatureVisitTier(d);
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          if (isAct) return tier === "footprint" ? (isDark ? "#7ef4f0" : "#0e7490") : (isDark ? "#fbbf24" : "#b91c1c");
           if (tier === "footprint") return isDark ? "#5fd0d5" : "#167a87";
           return isDark ? "#5b677b" : "#4b5a6d";
         })
-        .polygonAltitude(0.004)
+        .polygonAltitude(d => {
+          const isAct = Boolean(activeGlobePolygonKey) && getPolygonKey(d) === activeGlobePolygonKey;
+          return isAct ? 0.012 : 0.004;
+        })
+        .polygonLabel(d => {
+          if (isTouchPrimaryLanding()) return "";
+          const p = d && d.properties;
+          if (!p) return "";
+          if (p.isChinaProvince) {
+            if (p.visitStatus === "published") {
+              return `<div class="globe-poly-tip is-pub"><strong>${esc(p.name)}</strong><span>已收录成册 · 点击放大</span></div>`;
+            }
+            if (p.visitStatus === "footprint") {
+              const note = p.footprintNote ? ` · ${esc(p.footprintNote)}` : "";
+              return `<div class="globe-poly-tip is-foot"><strong>${esc(p.name)}${note}</strong><span>足迹已至 · 点击聚焦</span></div>`;
+            }
+            return `<div class="globe-poly-tip is-muted"><strong>${esc(p.name)}</strong><span>点击放大查看</span></div>`;
+          }
+          if (p.visitedEurope) {
+            const meta = EUROPE_COUNTRY_META[String(d.id || "")];
+            if (meta) return `<div class="globe-poly-tip is-pub"><strong>${esc(meta.cn)} · ${esc(meta.en)}</strong><span>已收录成册 · 点击放大</span></div>`;
+          }
+          return p.name ? `<div class="globe-poly-tip is-muted"><strong>${esc(p.name)}</strong><span>点击放大查看</span></div>` : "";
+        })
         .pointColor(d => d.upcoming ? "rgba(239, 68, 68, 0.58)" : "rgba(185, 28, 28, 0.95)")
         .pointAltitude(0.006)
         .ringColor(() => t => "rgba(220, 38, 38, " + (0.72 * Math.sqrt(Math.max(0, 1 - t))).toFixed(3) + ")")
@@ -651,6 +849,137 @@
     );
   }
 
+  function setActiveGlobePolygon(key) {
+    const next = key || null;
+    if (activeGlobePolygonKey === next) return;
+    activeGlobePolygonKey = next;
+    if (!heroGlobe || !heroGlobeReady) return;
+    if (state.globeStyle === "atlas" || state.globeStyle === "minimal") {
+      // Re-evaluate cap color, stroke & altitude smoothly for the active polygon relief pop!
+      heroGlobe
+        .polygonCapColor(heroGlobe.polygonCapColor())
+        .polygonStrokeColor(heroGlobe.polygonStrokeColor())
+        .polygonAltitude(heroGlobe.polygonAltitude());
+    }
+  }
+
+  function showHoverRegionCard(title, badge, detail) {
+    const card = document.getElementById("globeHoverCard");
+    if (!card) return;
+    currentHoverAlbum = null;
+    card.innerHTML = `
+      <span class="hc-title">${esc(title)}</span>
+      <span class="hc-date">${esc(badge)}</span>
+      <div class="hc-meta">${esc(detail)}</div>
+    `;
+    card.onclick = null;
+    card.setAttribute("aria-hidden", "false");
+    card.classList.add("is-visible");
+  }
+
+  function showMobileRegionPreview(title, sub) {
+    state.mobileSelectedSlug = null;
+    document.querySelectorAll("#mobileGlobeGrid .mgd-chip").forEach(el => el.classList.remove("is-selected"));
+    const prev = document.getElementById("mobileGlobePreview");
+    if (!prev) return;
+    prev.classList.remove("is-idle");
+    prev.innerHTML = `
+      <div class="mgd-prev-text">
+        <span class="mgd-prev-title">${esc(title)}</span>
+        <span class="mgd-prev-sub">${esc(sub)}</span>
+      </div>
+    `;
+  }
+
+  function handleGlobePolygonClick(polygon, event, coords) {
+    if (!polygon || !heroGlobe || !heroGlobeReady) return;
+    if (hoverLeaveTimer) {
+      clearTimeout(hoverLeaveTimer);
+      hoverLeaveTimer = null;
+    }
+    const p = polygon.properties || {};
+    const polyKey = getPolygonKey(polygon);
+    const mobileMode = isTouchPrimaryLanding();
+
+    // 1. Published country or Chinese province -> true bidirectional activation with album!
+    const matchedAlb = pickAlbumForPolygon(polygon, coords);
+    if (matchedAlb) {
+      if (mobileMode) {
+        const targetReg = matchedAlb.region === "China" ? "China" : (matchedAlb.region === "Cosmos" ? "Cosmos" : "Europe");
+        if (state.mobileDockRegion !== targetReg) {
+          renderMobileGlobeDock(targetReg);
+        }
+        if (state.mobileSelectedSlug === matchedAlb.slug) {
+          location.hash = `#album/${matchedAlb.slug}`;
+          return;
+        }
+        setActiveGlobePolygon(polyKey);
+        selectMobileGlobeAlbum(matchedAlb, { scrollChip: true });
+      } else {
+        // Desktop: 1st click zooms & activates card + left nav; 2nd click on same focused region enters album!
+        if (currentHoverAlbum && currentHoverAlbum.slug === matchedAlb.slug && activeGlobePolygonKey === polyKey) {
+          location.hash = `#album/${matchedAlb.slug}`;
+          return;
+        }
+        setActiveGlobePolygon(polyKey);
+        showHoverCard(matchedAlb);
+        syncDesktopNavHighlight(matchedAlb.slug);
+        focusGlobeOnAlbum(matchedAlb, { mobile: false });
+        scheduleGlobeReset(9000);
+      }
+      return;
+    }
+
+    // 2. Footprint (visited, unarchived) Chinese province OR any exploratory province/country
+    const controls = heroGlobe.controls();
+    if (controls) controls.autoRotate = false;
+
+    const focusPt = getFeatureFocusLatLng(polygon, coords);
+    const latOffset = mobileMode ? -3.2 : 0;
+    const tier = getFeatureVisitTier(polygon);
+    const baseAlt = state.globeStyle === "atlas" ? 0.0142 : 0.005;
+    setActiveGlobePolygon(polyKey);
+    syncDesktopNavHighlight(null);
+
+    if (tier === "footprint") {
+      const note = p.footprintNote ? ` · ${p.footprintNote}` : "";
+      const title = `${p.name || "中国省份"}${note}`;
+      heroGlobe.pointOfView({ lat: focusPt.lat + latOffset, lng: focusPt.lng, altitude: mobileMode ? 1.44 : 1.08 }, 900);
+      heroGlobe.pointAltitude(baseAlt);
+      heroGlobe.ringsData([
+        { lat: focusPt.lat, lng: focusPt.lng, maxR: 7.2, propagationSpeed: 1.0, repeatPeriod: 1500 }
+      ]);
+      if (mobileMode) {
+        if (state.mobileDockRegion !== "China") renderMobileGlobeDock("China");
+        showMobileRegionPreview(title, "足迹已至 · 影像整理中");
+      } else {
+        showHoverRegionCard(title, "Footprint · 足迹已至", "曾到此地留足 · 影像资料待整理入册");
+        scheduleGlobeReset(8000);
+      }
+      if (typeof setXiaoliBubble === "function") {
+        setXiaoliBubble(`${title} · 足迹已至，影像待整理 ✦`, 5200);
+      }
+      return;
+    }
+
+    // 3. Any other province or country on Earth -> gentle zoom & exploration pulse
+    const regionName = p.name || "远方坐标";
+    heroGlobe.pointOfView({ lat: focusPt.lat + latOffset, lng: focusPt.lng, altitude: mobileMode ? 1.62 : 1.28 }, 900);
+    heroGlobe.pointAltitude(baseAlt);
+    heroGlobe.ringsData([
+      { lat: focusPt.lat, lng: focusPt.lng, maxR: 6.0, propagationSpeed: 0.9, repeatPeriod: 1650 }
+    ]);
+    if (mobileMode) {
+      showMobileRegionPreview(regionName, "尚未留影 · 也许是下一程");
+    } else {
+      showHoverRegionCard(regionName, "Uncharted · 探索模式", "此处尚未收录胶片 · 期待下一次快门");
+      scheduleGlobeReset(7000);
+    }
+    if (typeof setXiaoliBubble === "function") {
+      setXiaoliBubble(`${regionName} · 尚未留影 · 也许是下一程 ✦`, 4600);
+    }
+  }
+
   function handleGlobeDirectSelect(datum) {
     if (!datum || !datum.slug) return;
     const alb = ALBUM_BY_SLUG[datum.slug];
@@ -686,12 +1015,16 @@
       .height(window.innerHeight)
       .backgroundColor("rgba(0,0,0,0)")
       .showGlobe(true)
-      .polygonsTransitionDuration(0)
+      .polygonsTransitionDuration(220)
       .pointsData(pts)
       .pointRadius(d => d.radius)
       .pointsMerge(false)
       .onPointClick(handleGlobeDirectSelect)
       .onLabelClick(handleGlobeDirectSelect)
+      .onPolygonClick(handleGlobePolygonClick)
+      .onPolygonHover(d => {
+        if (mount) mount.style.cursor = d ? "pointer" : "grab";
+      })
       .ringsData([])
       .ringMaxRadius("maxR")
       .ringPropagationSpeed("propagationSpeed")
@@ -749,6 +1082,15 @@
     card.onclick = () => {
       location.hash = `#album/${album.slug}`;
     };
+    card.onmouseenter = () => {
+      if (hoverLeaveTimer) {
+        clearTimeout(hoverLeaveTimer);
+        hoverLeaveTimer = null;
+      }
+    };
+    card.onmouseleave = () => {
+      scheduleGlobeReset();
+    };
     card.setAttribute("aria-hidden", "false");
     card.classList.add("is-visible");
   }
@@ -757,6 +1099,7 @@
     const card = document.getElementById("globeHoverCard");
     if (!card) return;
     currentHoverAlbum = null;
+    syncDesktopNavHighlight(null);
     card.classList.remove("is-visible");
     card.setAttribute("aria-hidden", "true");
   }
@@ -764,6 +1107,8 @@
   function focusGlobeOnAlbum(album, opts) {
     const mobileMode = Boolean(opts && opts.mobile);
     reactXiaoliToAlbum(album);
+    setActiveGlobePolygon(ALBUM_TO_POLYGON_KEY[album.slug] || null);
+    if (!mobileMode) syncDesktopNavHighlight(album.slug);
     if (!heroGlobe || !heroGlobeReady) return;
     const controls = heroGlobe.controls();
     if (controls) controls.autoRotate = false;
@@ -809,12 +1154,14 @@
     focusGlobeOnAlbum(album, { mobile: false });
   }
 
-  function scheduleGlobeReset() {
+  function scheduleGlobeReset(delayMs) {
     if (hoverLeaveTimer) clearTimeout(hoverLeaveTimer);
-    // Hold zoomed destination steadily for 6 seconds after mouse leaves before smoothly returning!
+    const holdMs = typeof delayMs === "number" ? delayMs : 6000;
+    // Hold zoomed destination steadily before smoothly returning!
     hoverLeaveTimer = setTimeout(() => {
       hoverLeaveTimer = null;
       hideHoverCard();
+      setActiveGlobePolygon(null);
       if (!heroGlobe || !heroGlobeReady || state.route.view !== "globe") return;
       const baseAlt = state.globeStyle === "atlas" ? 0.0142 : 0.005;
       heroGlobe.pointAltitude(baseAlt);
@@ -827,7 +1174,7 @@
           resetXiaoliIdle();
         }
       }, 1250);
-    }, 6000);
+    }, holdMs);
   }
 
   /* ==================== GLOBAL LIVELY STITCH-BLUE XIAOLI COMPANION ==================== */
@@ -1408,7 +1755,7 @@
         + (alb.status === "upcoming" ? " is-upcoming" : "")
         + (alb.type === "COLLECTION" ? " is-collection" : "");
       li.innerHTML = `
-        <a href="#album/${esc(alb.slug)}" class="globe-album-link">
+        <a href="#album/${esc(alb.slug)}" data-slug="${esc(alb.slug)}" class="globe-album-link">
           <span>${esc(alb.title)}</span>
           <span class="globe-album-cn">${esc(alb.title_cn)}</span>
           ${alb.status === "upcoming" ? '<span class="soon-tag">Soon</span>' : ""}
@@ -1423,6 +1770,7 @@
 
   function resetMobileGlobePreview() {
     state.mobileSelectedSlug = null;
+    setActiveGlobePolygon(null);
     const prev = document.getElementById("mobileGlobePreview");
     if (prev) {
       prev.classList.add("is-idle");

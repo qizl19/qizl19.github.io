@@ -225,7 +225,9 @@ html[data-theme="darkroom"] .globe-view[data-globe-style="atlas"] {
   color: #f8f6f1;
 }
 .globe-view[data-globe-style="relief"] .globe-album-link:hover,
-.globe-view[data-globe-style="night"] .globe-album-link:hover {
+.globe-view[data-globe-style="night"] .globe-album-link:hover,
+.globe-view[data-globe-style="relief"] .globe-album-link.is-globe-synced,
+.globe-view[data-globe-style="night"] .globe-album-link.is-globe-synced {
   color: #fbbf24;
 }
 .globe-view[data-globe-style="relief"] .globe-album-cn,
@@ -233,7 +235,9 @@ html[data-theme="darkroom"] .globe-view[data-globe-style="atlas"] {
   color: rgba(198, 210, 232, 0.62);
 }
 .globe-view[data-globe-style="relief"] .globe-album-link:hover .globe-album-cn,
-.globe-view[data-globe-style="night"] .globe-album-link:hover .globe-album-cn {
+.globe-view[data-globe-style="night"] .globe-album-link:hover .globe-album-cn,
+.globe-view[data-globe-style="relief"] .globe-album-link.is-globe-synced .globe-album-cn,
+.globe-view[data-globe-style="night"] .globe-album-link.is-globe-synced .globe-album-cn {
   color: #fcd34d;
 }
 .globe-view[data-globe-style="relief"] .globe-album-item.is-upcoming .globe-album-link,
@@ -445,7 +449,8 @@ html[data-theme="darkroom"] .globe-view[data-globe-style="atlas"] {
 .globe-view[data-globe-style="night"] .globe-album-item.is-collection .globe-album-link {
   color: rgba(248, 246, 241, 0.78);
 }
-.globe-album-link:hover {
+.globe-album-link:hover,
+.globe-album-link.is-globe-synced {
   color: var(--accent);
   font-style: italic;
   transform: translateX(4px);
@@ -459,7 +464,8 @@ html[data-theme="darkroom"] .globe-view[data-globe-style="atlas"] {
   letter-spacing: 0.04em;
   transition: color 0.18s ease;
 }
-.globe-album-link:hover .globe-album-cn {
+.globe-album-link:hover .globe-album-cn,
+.globe-album-link.is-globe-synced .globe-album-cn {
   color: var(--accent);
 }
 
@@ -3725,6 +3731,7 @@ html[data-theme="darkroom"] .blog-back-pill:hover {
 }
 .globe-poly-tip.is-pub span { color: #f6c98e; font-size: 11px; }
 .globe-poly-tip.is-foot span { color: #67e8f9; font-size: 11px; }
+.globe-poly-tip.is-muted span { color: rgba(203, 213, 225, 0.8); font-size: 11px; }
 
 /* Soft Butterfly-consistent card elevation while keeping museum neutral canvas */
 .album-meta-card,
@@ -3868,7 +3875,8 @@ html[data-theme="darkroom"] .art-poem-box {
   }
   .globe-desktop-nav,
   .globe-hover-card,
-  .globe-hint {
+  .globe-hint,
+  .globe-canvas-wrap .scene-tooltip {
     display: none !important;
   }
   .globe-style-switcher {
