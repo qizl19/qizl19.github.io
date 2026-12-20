@@ -6808,4 +6808,29 @@ li.categoryBar-list-item {
     order: 21 !important;
   }
 }
+/* Dark-mode adaptation for 那年今日 (card-history) across all pages */
+[data-theme="dark"] .card-history #history-baidu,
+[data-theme="dark"] .card-history #history-container,
+[data-theme="dark"] .card-history #history_container_wrapper,
+[data-theme="dark"] .card-history .history_slide {
+  background: transparent !important;
+}
+[data-theme="dark"] .card-history .item-headline,
+[data-theme="dark"] .card-history .item-headline i,
+[data-theme="dark"] .card-history .item-headline span {
+  color: rgba(235, 241, 248, 0.92) !important;
+}
+[data-theme="dark"] .card-history .history_slide,
+[data-theme="dark"] .card-history .history_slide_link {
+  color: rgba(235, 241, 248, 0.90) !important;
+}
+[data-theme="dark"] .card-history .history_slide_time {
+  color: rgba(148, 163, 184, 0.94) !important;
+}
+[data-theme="dark"] .card-history .history_slide_link a {
+  color: #7cc4fa !important;
+}
+[data-theme="dark"] .card-history .history_slide_link a:hover {
+  color: #bae6fd !important;
+}
 /* PHOTO_ARCHIVE_CARD_END */
