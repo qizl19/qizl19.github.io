@@ -6837,13 +6837,13 @@ li.categoryBar-list-item {
 
 /* XIAOLI_HERO_START */
 #web_bg {
-  background-image: url('/img/hero_xiaoli_wide.webp?v=4k') !important;
+  background-image: url('/img/hero_xiaoli_wide.webp?v=4k_ultra') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
 }
 #page-header.full_page.xiaoli-hero {
-  background-image: url('/img/hero_xiaoli_wide.webp?v=4k');
+  background-image: url('/img/hero_xiaoli_wide.webp?v=4k_ultra');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -6904,12 +6904,12 @@ li.categoryBar-list-item {
 }
 @media screen and (max-width: 768px), screen and (orientation: portrait) and (max-width: 1024px) {
   #web_bg {
-    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k') !important;
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k_ultra') !important;
     background-position: center top !important;
     background-size: cover !important;
   }
   #page-header.full_page.xiaoli-hero {
-    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k');
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k_ultra');
     background-position: center top;
     background-size: cover;
     background-attachment: scroll;
