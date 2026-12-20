@@ -6836,8 +6836,14 @@ li.categoryBar-list-item {
 /* PHOTO_ARCHIVE_CARD_END */
 
 /* XIAOLI_HERO_START */
+#web_bg {
+  background-image: url('/img/hero_xiaoli_wide.webp?v=4k') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
 #page-header.full_page.xiaoli-hero {
-  background-image: url('/img/hero_xiaoli_wide.webp');
+  background-image: url('/img/hero_xiaoli_wide.webp?v=4k');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -6845,11 +6851,37 @@ li.categoryBar-list-item {
 #page-header.full_page.xiaoli-hero:before {
   background: linear-gradient(
     180deg,
-    rgba(6, 10, 20, 0.38) 0%,
-    rgba(6, 10, 20, 0.08) 24%,
-    rgba(6, 10, 20, 0.08) 68%,
-    rgba(6, 10, 20, 0.34) 100%
+    rgba(6, 10, 20, 0.36) 0%,
+    rgba(6, 10, 20, 0.06) 24%,
+    rgba(6, 10, 20, 0.06) 68%,
+    rgba(6, 10, 20, 0.30) 100%
   );
+}
+[data-theme="dark"] #page-header.full_page.xiaoli-hero:before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 20, 0.52) 0%,
+    rgba(6, 10, 20, 0.24) 30%,
+    rgba(6, 10, 20, 0.24) 70%,
+    rgba(6, 10, 20, 0.48) 100%
+  ) !important;
+}
+[data-theme="dark"] #web_bg:before {
+  background-color: rgba(6, 10, 20, 0.52) !important;
+}
+[data-theme="dark"] #aside-content .card-info {
+  background: rgba(14, 18, 28, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+[data-theme="dark"] #aside-content .card-info .author-info__name,
+[data-theme="dark"] #aside-content .card-info .length-num {
+  color: rgba(241, 245, 249, 0.96) !important;
+}
+[data-theme="dark"] #aside-content .card-info .author-info__description,
+[data-theme="dark"] #aside-content .card-info .headline,
+[data-theme="dark"] #aside-content .card-info .card-info-social-icons .social-icon {
+  color: rgba(203, 213, 225, 0.88) !important;
 }
 #page-header.full_page.xiaoli-hero #site-title,
 #page-header.full_page.xiaoli-hero #site-subtitle,
@@ -6871,8 +6903,13 @@ li.categoryBar-list-item {
   }
 }
 @media screen and (max-width: 768px), screen and (orientation: portrait) and (max-width: 1024px) {
+  #web_bg {
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k') !important;
+    background-position: center top !important;
+    background-size: cover !important;
+  }
   #page-header.full_page.xiaoli-hero {
-    background-image: url('/img/hero_xiaoli_mobile.webp');
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k');
     background-position: center top;
     background-size: cover;
     background-attachment: scroll;
