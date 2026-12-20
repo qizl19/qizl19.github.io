@@ -6834,3 +6834,74 @@ li.categoryBar-list-item {
   color: #bae6fd !important;
 }
 /* PHOTO_ARCHIVE_CARD_END */
+
+/* XIAOLI_HERO_START */
+#page-header.full_page.xiaoli-hero {
+  background-image: url('/img/hero_xiaoli_wide.webp');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+#page-header.full_page.xiaoli-hero:before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 20, 0.38) 0%,
+    rgba(6, 10, 20, 0.08) 24%,
+    rgba(6, 10, 20, 0.08) 68%,
+    rgba(6, 10, 20, 0.34) 100%
+  );
+}
+#page-header.full_page.xiaoli-hero #site-title,
+#page-header.full_page.xiaoli-hero #site-subtitle,
+#page-header.full_page.xiaoli-hero #site_social_icons .social-icon {
+  text-shadow: 0 4px 24px rgba(4, 8, 18, 0.78), 0 1px 4px rgba(0, 0, 0, 0.62);
+}
+@media screen and (min-width: 901px) {
+  #page-header.full_page.xiaoli-hero #site-info {
+    top: 37%;
+    left: 7.5%;
+    width: auto;
+    max-width: 39%;
+    padding: 0;
+    text-align: left;
+  }
+  #page-header.full_page.xiaoli-hero #site-title,
+  #page-header.full_page.xiaoli-hero #site-subtitle {
+    text-align: left;
+  }
+}
+@media screen and (max-width: 768px), screen and (orientation: portrait) and (max-width: 1024px) {
+  #page-header.full_page.xiaoli-hero {
+    background-image: url('/img/hero_xiaoli_mobile.webp');
+    background-position: center top;
+    background-size: cover;
+    background-attachment: scroll;
+  }
+  #page-header.full_page.xiaoli-hero:before {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 10, 20, 0.42) 0%,
+      rgba(6, 10, 20, 0.05) 18%,
+      rgba(6, 10, 20, 0.06) 44%,
+      rgba(6, 10, 20, 0.30) 58%,
+      rgba(6, 10, 20, 0.08) 76%,
+      rgba(6, 10, 20, 0.38) 100%
+    );
+  }
+  #page-header.full_page.xiaoli-hero #site-info {
+    top: 56%;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    text-align: center;
+  }
+  #page-header.full_page.xiaoli-hero #site-title,
+  #page-header.full_page.xiaoli-hero #site-subtitle {
+    text-align: center;
+  }
+  #page-header.full_page.xiaoli-hero #site_social_icons {
+    margin-top: 8px;
+  }
+}
+/* XIAOLI_HERO_END */
