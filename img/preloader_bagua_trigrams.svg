@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="yaoGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99f57"/>
+      <stop offset="50%" stop-color="#f9e6b4"/>
+      <stop offset="100%" stop-color="#c99f57"/>
+    </linearGradient>
+    <linearGradient id="yaoJade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58cfc5"/>
+      <stop offset="50%" stop-color="#c6fff8"/>
+      <stop offset="100%" stop-color="#58cfc5"/>
+    </linearGradient>
+    <linearGradient id="octStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e2ae"/>
+      <stop offset="50%" stop-color="#87ebe0"/>
+      <stop offset="100%" stop-color="#dfb874"/>
+    </linearGradient>
+  </defs>
+  <polygon points="411.36,31.15 568.85,188.64 568.85,411.36 411.36,568.85 188.64,568.85 31.15,411.36 31.15,188.64 188.64,31.15" fill="rgba(14, 30, 52, 0.34)" stroke="url(#octStroke)" stroke-width="1.8" opacity="0.86"/>
+  <polygon points="408.30,38.54 561.46,191.70 561.46,408.30 408.30,561.46 191.70,561.46 38.54,408.30 38.54,191.70 191.70,38.54" fill="none" stroke="#e5c88c" stroke-width="0.8" opacity="0.48"/>
+  <circle cx="300" cy="300" r="213" fill="none" stroke="#d8b778" stroke-width="1.1" opacity="0.58"/>
+  <circle cx="300" cy="300" r="181" fill="#091224" fill-opacity="0.42" stroke="url(#octStroke)" stroke-width="1.4" opacity="0.82"/>
+  <circle cx="300" cy="300" r="175" fill="none" stroke="#87ebe0" stroke-width="0.65" opacity="0.42"/>
+  <line x1="369.27" y1="132.78" x2="408.30" y2="38.54" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="409.83" cy="34.85" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="409.83" cy="34.85" r="1.4" fill="#9cf8ee"/>
+  <circle cx="381.51" cy="103.21" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="467.22" y1="230.73" x2="561.46" y2="191.70" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="565.15" cy="190.17" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="565.15" cy="190.17" r="1.4" fill="#9cf8ee"/>
+  <circle cx="496.79" cy="218.49" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="467.22" y1="369.27" x2="561.46" y2="408.30" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="565.15" cy="409.83" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="565.15" cy="409.83" r="1.4" fill="#9cf8ee"/>
+  <circle cx="496.79" cy="381.51" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="369.27" y1="467.22" x2="408.30" y2="561.46" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="409.83" cy="565.15" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="409.83" cy="565.15" r="1.4" fill="#9cf8ee"/>
+  <circle cx="381.51" cy="496.79" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="230.73" y1="467.22" x2="191.70" y2="561.46" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="190.17" cy="565.15" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="190.17" cy="565.15" r="1.4" fill="#9cf8ee"/>
+  <circle cx="218.49" cy="496.79" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="132.78" y1="369.27" x2="38.54" y2="408.30" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="34.85" cy="409.83" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="34.85" cy="409.83" r="1.4" fill="#9cf8ee"/>
+  <circle cx="103.21" cy="381.51" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="132.78" y1="230.73" x2="38.54" y2="191.70" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="34.85" cy="190.17" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="34.85" cy="190.17" r="1.4" fill="#9cf8ee"/>
+  <circle cx="103.21" cy="218.49" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <line x1="230.73" y1="132.78" x2="191.70" y2="38.54" stroke="#d9b879" stroke-width="0.85" opacity="0.42"/>
+  <circle cx="190.17" cy="34.85" r="3.4" fill="#0b162a" stroke="#f2d89b" stroke-width="1.1"/>
+  <circle cx="190.17" cy="34.85" r="1.4" fill="#9cf8ee"/>
+  <circle cx="218.49" cy="103.21" r="2.0" fill="#e8cd93" opacity="0.78"/>
+  <g transform="rotate(0.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#b6fcf4" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">乾</text>
+  </g>
+  <g transform="rotate(45.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#f3dca6" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">巽</text>
+  </g>
+  <g transform="rotate(90.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#b6fcf4" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">坎</text>
+  </g>
+  <g transform="rotate(135.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#f3dca6" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">艮</text>
+  </g>
+  <g transform="rotate(180.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="67.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#b6fcf4" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">坤</text>
+  </g>
+  <g transform="rotate(225.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#f3dca6" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">震</text>
+  </g>
+  <g transform="rotate(270.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="306.25" y="52.30" width="29.75" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoJade)" stroke="rgba(156, 248, 238, 0.45)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#b6fcf4" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">离</text>
+  </g>
+  <g transform="rotate(315.00, 300, 300)">
+    <path d="M 272 28 L 288 24 L 300 20 L 312 24 L 328 28" fill="none" stroke="#e4c688" stroke-width="0.75" opacity="0.46"/>
+    <rect x="264.00" y="67.80" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="52.30" width="72.00" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="264.00" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <rect x="306.25" y="36.80" width="29.75" height="7.40" rx="2.0" fill="url(#yaoGold)" stroke="rgba(248, 224, 168, 0.42)" stroke-width="0.6"/>
+    <text x="300" y="103.00" fill="#f3dca6" opacity="0.92" font-family="'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'FangSong', serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central">兑</text>
+  </g>
+</svg>
