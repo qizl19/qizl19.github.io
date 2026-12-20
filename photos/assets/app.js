@@ -33,6 +33,8 @@
     lbItems: [],
     lbIndex: 0,
     drawerPhotoId: null,
+    mobileSelectedSlug: null,
+    aboutOssCat: "all",
   };
 
   // Resilient auto-retry for image bursts (prevents transient dropped tiles/thumbnails!)
@@ -330,6 +332,7 @@
       if (alb.type === "COLLECTION" || alb.slug === "airshow" || alb.slug === "cosmos") return;
       const upcoming = alb.status === "upcoming";
       pts.push({
+        slug: alb.slug,
         lat: alb.lat,
         lng: alb.lng,
         radius: upcoming ? 0.20 : 0.24,
@@ -419,6 +422,7 @@
     return DATA.albums
       .filter(a => a.type !== "COLLECTION" && a.slug !== "airshow" && a.slug !== "cosmos")
       .map(a => ({
+        slug: a.slug,
         lat: a.lat,
         lng: a.lng,
         text: a.title,
@@ -636,6 +640,31 @@
     }
   }
 
+  function isTouchPrimaryLanding() {
+    return window.innerWidth <= 820 || Boolean(
+      window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches
+    );
+  }
+
+  function handleGlobeDirectSelect(datum) {
+    if (!datum || !datum.slug) return;
+    const alb = ALBUM_BY_SLUG[datum.slug];
+    if (!alb) return;
+    if (isTouchPrimaryLanding()) {
+      const targetReg = alb.region === "China" ? "China" : (alb.region === "Cosmos" ? "Cosmos" : "Europe");
+      if (state.mobileDockRegion !== targetReg) {
+        renderMobileGlobeDock(targetReg);
+      }
+      if (state.mobileSelectedSlug === alb.slug) {
+        location.hash = `#album/${alb.slug}`;
+        return;
+      }
+      selectMobileGlobeAlbum(alb, { scrollChip: true });
+    } else {
+      location.hash = `#album/${alb.slug}`;
+    }
+  }
+
   function initHeroGlobe() {
     if (heroGlobe) {
       resizeHeroGlobe();
@@ -655,7 +684,9 @@
       .polygonsTransitionDuration(0)
       .pointsData(pts)
       .pointRadius(d => d.radius)
-      .pointsMerge(true)
+      .pointsMerge(false)
+      .onPointClick(handleGlobeDirectSelect)
+      .onLabelClick(handleGlobeDirectSelect)
       .ringsData([])
       .ringMaxRadius("maxR")
       .ringPropagationSpeed("propagationSpeed")
@@ -725,24 +756,19 @@
     card.setAttribute("aria-hidden", "true");
   }
 
-  function onGlobeAlbumEnter(album) {
-    if (hoverLeaveTimer) {
-      clearTimeout(hoverLeaveTimer);
-      hoverLeaveTimer = null;
-    }
-    showHoverCard(album);
+  function focusGlobeOnAlbum(album, opts) {
+    const mobileMode = Boolean(opts && opts.mobile);
     reactXiaoliToAlbum(album);
     if (!heroGlobe || !heroGlobeReady) return;
     const controls = heroGlobe.controls();
-
-    // Stop auto-rotation while focused so the zoomed destination stays rock-steady!
     if (controls) controls.autoRotate = false;
 
     const baseAlt = state.globeStyle === "atlas" ? 0.0142 : 0.005;
+    // On mobile, shift focus latitude slightly south so the pin floats cleanly in the upper open sky above the bottom dock!
+    const latOffset = mobileMode ? -7.5 : 0;
 
     if (album.type === "CUSTOM") {
-      // Sleek flat surface ripple for Douro Air Race — NEVER tall protruding red sticks!
-      heroGlobe.pointOfView({ lat: album.lat, lng: album.lng, altitude: 1.12 }, 950);
+      heroGlobe.pointOfView({ lat: album.lat + latOffset, lng: album.lng, altitude: mobileMode ? 1.52 : 1.12 }, 900);
       heroGlobe.pointAltitude(baseAlt);
       heroGlobe.ringsData([
         { lat: album.lat, lng: album.lng, maxR: 9.5, propagationSpeed: 1.35, repeatPeriod: 1150 }
@@ -750,8 +776,10 @@
     } else if (album.type === "COLLECTION") {
       const isChina = album.slug === "china";
       heroGlobe.pointOfView(
-        isChina ? { lat: 37.5, lng: 112.5, altitude: 1.48 } : { lat: 45.2, lng: 7.5, altitude: 1.32 },
-        950
+        isChina
+          ? { lat: 37.5 + latOffset, lng: 112.5, altitude: mobileMode ? 2.10 : 1.48 }
+          : { lat: 45.2 + latOffset, lng: 7.5, altitude: mobileMode ? 1.92 : 1.32 },
+        900
       );
       heroGlobe.pointAltitude(baseAlt);
       const ringLocs = (album.locations || []).map(l => ({
@@ -759,12 +787,21 @@
       }));
       heroGlobe.ringsData(ringLocs);
     } else {
-      heroGlobe.pointOfView({ lat: album.lat, lng: album.lng, altitude: 1.08 }, 950);
+      heroGlobe.pointOfView({ lat: album.lat + latOffset, lng: album.lng, altitude: mobileMode ? 1.48 : 1.08 }, 900);
       heroGlobe.pointAltitude(baseAlt);
       heroGlobe.ringsData([
         { lat: album.lat, lng: album.lng, maxR: 7.5, propagationSpeed: 0.95, repeatPeriod: 1650 }
       ]);
     }
+  }
+
+  function onGlobeAlbumEnter(album) {
+    if (hoverLeaveTimer) {
+      clearTimeout(hoverLeaveTimer);
+      hoverLeaveTimer = null;
+    }
+    showHoverCard(album);
+    focusGlobeOnAlbum(album, { mobile: false });
   }
 
   function scheduleGlobeReset() {
@@ -1371,6 +1408,51 @@
     renderMobileGlobeDock(state.mobileDockRegion || "Europe");
   }
 
+  function resetMobileGlobePreview() {
+    state.mobileSelectedSlug = null;
+    const prev = document.getElementById("mobileGlobePreview");
+    if (prev) {
+      prev.classList.add("is-idle");
+      prev.innerHTML = `
+        <div class="mgd-prev-text">
+          <span class="mgd-prev-title">轻点下方城市定位 3D 地球</span>
+          <span class="mgd-prev-sub">首次轻点飞跃聚焦预览 &middot; 再点或按右侧按钮进入专辑</span>
+        </div>
+      `;
+    }
+    document.querySelectorAll("#mobileGlobeGrid .mgd-chip").forEach(el => el.classList.remove("is-selected"));
+  }
+
+  function selectMobileGlobeAlbum(alb, opts) {
+    if (!alb) return;
+    state.mobileSelectedSlug = alb.slug;
+    document.querySelectorAll("#mobileGlobeGrid .mgd-chip").forEach(el => {
+      const hit = el.getAttribute("data-mgd-slug") === alb.slug;
+      el.classList.toggle("is-selected", hit);
+      if (hit && opts && opts.scrollChip) {
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    const prev = document.getElementById("mobileGlobePreview");
+    if (prev) {
+      const artPart = alb.art_count ? ` &middot; ${alb.art_count} 纸上变奏` : "";
+      const metaText = alb.status === "upcoming"
+        ? "Archive Slot Ready"
+        : `${esc(alb.date || "")} &middot; ${alb.photo_count} 摄影${artPart}`;
+      prev.classList.remove("is-idle");
+      prev.innerHTML = `
+        <div class="mgd-prev-text">
+          <span class="mgd-prev-title">${esc(alb.title)} &middot; ${esc(alb.title_cn)}</span>
+          <span class="mgd-prev-sub">${metaText}</span>
+        </div>
+        <a href="#album/${esc(alb.slug)}" class="mgd-enter-btn">进入专辑 &rarr;</a>
+      `;
+    }
+
+    focusGlobeOnAlbum(alb, { mobile: true });
+  }
+
   function renderMobileGlobeDock(region) {
     state.mobileDockRegion = region === "China" ? "China" : (region === "Cosmos" ? "Cosmos" : "Europe");
     const grid = document.getElementById("mobileGlobeGrid");
@@ -1380,11 +1462,24 @@
     });
     const list = DATA.albums.filter(a => (a.region || "Europe") === state.mobileDockRegion);
     grid.innerHTML = list.map(alb => `
-      <a href="#album/${esc(alb.slug)}" class="mgd-chip ${alb.type === "COLLECTION" ? "is-collection" : ""}">
+      <a href="#album/${esc(alb.slug)}" data-mgd-slug="${esc(alb.slug)}" class="mgd-chip ${alb.type === "COLLECTION" ? "is-collection" : ""} ${state.mobileSelectedSlug === alb.slug ? "is-selected" : ""}">
         <span>${esc(alb.title)}</span>
         <span class="mgd-chip-cn">${esc(alb.title_cn)}</span>
       </a>
     `).join("");
+
+    // Two-step touch UX: 1st tap flies the 3D Earth & opens the preview CTA; 2nd tap on the same chip enters directly!
+    grid.querySelectorAll(".mgd-chip").forEach(chip => {
+      chip.addEventListener("click", e => {
+        const slug = chip.getAttribute("data-mgd-slug");
+        const alb = ALBUM_BY_SLUG[slug];
+        if (!alb) return;
+        if (state.mobileSelectedSlug !== slug) {
+          e.preventDefault();
+          selectMobileGlobeAlbum(alb, { scrollChip: false });
+        }
+      });
+    });
   }
 
   /* ==================== SIDEBAR NAVIGATION ==================== */
@@ -2731,6 +2826,286 @@
     }
   }
 
+  /* ==================== CURATED OPEN-SOURCE RESEARCH & ARCHITECTURE INDEX ==================== */
+  const OPEN_SOURCE_CATEGORIES = [
+    { id: "all", label: "全部方案 All" },
+    { id: "adopted", label: "本站已落地架构" },
+    { id: "culling", label: "AI 选片与清洗" },
+    { id: "film", label: "胶片模拟与 LUT" },
+    { id: "gallery", label: "开源网页画廊" },
+    { id: "print", label: "纸上画册与 Zine" },
+  ];
+
+  const OPEN_SOURCE_ITEMS = [
+    // ---- Adopted / Built Architecture ----
+    {
+      cat: "adopted", adopted: true, tag: "3D 地球仪 · 地理可视化",
+      name: "Globe.gl + D3-geo + TopoJSON",
+      url: "https://github.com/vasturiano/globe.gl",
+      stack: "Three.js / WebGL / 自建中国 34 省 GeoJSON",
+      desc: "本站开篇 3D 交互地球仪引擎：结合 D3-geo 与 TopoJSON，全本地离线加载世界国界与中国 34 省级统一边界（含台湾省），支持浅墨素图 / 极简线稿 / 地形浮雕 / 夜幕灯火四风格与双色足迹层级。"
+    },
+    {
+      cat: "adopted", adopted: true, tag: "双区直连实景地图",
+      name: "Leaflet 1.9.4 + 高德 / Esri 双引擎",
+      url: "https://leafletjs.com/",
+      stack: "Leaflet / WGS-84→GCJ-02 精确纠偏",
+      desc: "驱动全站 17 城手账漫画实景地图：国内城市直连高德 AutoNavi（毫秒级加载至 z=18，内置 WGS-84→GCJ-02 数学纠偏零偏移），欧洲城市直连 Esri World Street / Imagery，搭配 113 枚水彩邮票贴纸。"
+    },
+    {
+      cat: "adopted", adopted: true, tag: "自研色彩科学",
+      name: "OKLCh 传世中国色 + 电影胶片 LUT 双轨调色",
+      url: "https://github.com/imnz730/LUTs",
+      stack: "Python / NumPy / Pillow / OKLCh / 3D LUT",
+      desc: "欧洲篇采用开源电影印片 LUT（Fuji 3513DI、Kodak 2383 D65、Kodachrome 64、Classic Chrome、Acros+R）；华夏篇自研感知均匀 OKLCh 传世中国色配方（千里青绿、汝窑雪霁、宫墙朱赭、宣纸淡墨、长安灯华、乐凯烟火）。"
+    },
+    {
+      cat: "adopted", adopted: true, tag: "零 CDN 纯静态极速交付",
+      name: "GitHub Pages 零后端 + 本地化资源栈",
+      url: "https://pages.github.com/",
+      stack: "WebP 多档压缩 / FontAwesome / Fancybox 本地化",
+      desc: "全站零外部 CDN 依赖（字体 WOFF2 子集、图表与 3D 库全部本地化），通过 Python 自动化管线输出全分辨率与缩略图双档 WebP，并同步驱动主站博客（首页首屏图片体积压缩 96%）。"
+    },
+    {
+      cat: "adopted", adopted: true, tag: "策展百科与交互伴游",
+      name: "维基百科 CC BY-SA 交叉考据 + 22 座博物专栏",
+      url: "https://zh.wikipedia.org/",
+      stack: "结构化 JSON 档案 / 45 枚 Charley Harper 风格徽标",
+      desc: "为 18 章 520+ 成片配套维基百科深度风物档案、传世实考诗词题款、10 式欧洲教堂十字分类图谱等 22 座策展专栏，以及桌面/移动端全适配的小七（Xiaoli）11 态精灵帧伴游。"
+    },
+
+    // ---- AI Culling & Triage ----
+    {
+      cat: "culling", adopted: false, tag: "本地 AI 9 维评分",
+      name: "ncoevoet/facet",
+      url: "https://github.com/ncoevoet/facet",
+      stack: "Python / FastAPI / Web UI",
+      desc: "面向海量连拍的离线 AI 选片器，支持美学、构图、眼部与全局锐度、动态范围等 9 维打分，并自动完成连拍分组、闭眼标记、相似去重与全景识别，极适合航展高速连拍初筛。"
+    },
+    {
+      cat: "culling", adopted: false, tag: "跨平台开源 DAM",
+      name: "digiKam",
+      url: "https://www.digikam.org/",
+      stack: "C++ / Qt / 深度学习画质评估",
+      desc: "老牌专业开源照片资产管理系统，内置 Image Quality Scanner（传统锐度/噪点 + AI 美学自动标色）及感知哈希查重，适合长期维护数万张级个人摄影底片库。"
+    },
+    {
+      cat: "culling", adopted: false, tag: "脚本化批量清洗",
+      name: "rawatrob/Photo-Culling",
+      url: "https://github.com/rawatrob/Photo-Culling",
+      stack: "Python / imagehash / OpenCV",
+      desc: "轻量命令行预清洗脚本，组合感知哈希去重、OpenCV 拉普拉斯方差清晰度检测与亮度评分自动分拣；本站的自动化初筛与快门模糊审计脚本即借鉴该流水线思路。"
+    },
+    {
+      cat: "culling", adopted: false, tag: "人脸眨眼与锐度追踪",
+      name: "h4hardik/photo-culler",
+      url: "https://github.com/h4hardik/photo-culler",
+      stack: "Python / MediaPipe / OpenCV",
+      desc: "结合多算法锐度检测、MediaPipe 人脸/眨眼判定与感知哈希去重，自动按画质分级归档，适合人像与街头抓拍连拍筛片。"
+    },
+
+    // ---- Film Simulation & Color Grading ----
+    {
+      cat: "film", adopted: false, tag: "物理光谱级胶片模拟",
+      name: "andreavolpato/spektrafilm (agx-emulsion)",
+      url: "https://github.com/andreavolpato/spektrafilm",
+      stack: "Python / 真实胶片 Datasheet / Halation",
+      desc: "新一代开源 Dehancer 替代方案：直接读取 Kodak、Fujifilm 厂商光谱数据手册，物理级模拟负片曝光、染料耦合、光学光晕与银盐颗粒，可导出标准 LUT 并集成至 Darktable / ART。"
+    },
+    {
+      cat: "film", adopted: false, tag: "GPU 现代非破坏修图",
+      name: "CyberTimon/RapidRAW",
+      url: "https://github.com/CyberTimon/RapidRAW",
+      stack: "Rust / React / GPU 加速",
+      desc: "界面极为现代的开源非破坏性修图软件，原生内置 Film Emulations、Halation（电影红晕）、Grain（银盐颗粒）、Glow 柔光与暗角滑块，上手门槛远低于传统暗房软件。"
+    },
+    {
+      cat: "film", adopted: false, tag: "数百款开源 HaldCLUT",
+      name: "cedeber/hald-clut",
+      url: "https://github.com/cedeber/hald-clut",
+      stack: "HaldCLUT (.png) / RawTherapee / Fuji X-Trans",
+      desc: "GitHub 知名开源 HaldCLUT 汇总库，打包 RawTherapee 胶片模拟集、PictureFX 与富士模拟（涵盖 Portra、Kodachrome、Tri-X、Velvia、Classic Chrome、Ilford HP5 等数百款经典胶片）。"
+    },
+    {
+      cat: "film", adopted: false, tag: "1,100+ 色彩胶片预设",
+      name: "G'MIC + Popul-AR/gmic-luts",
+      url: "https://gmic.eu/",
+      stack: "C++ / CLI / HaldCLUT / .cube 导出",
+      desc: "法国 GREYC 科研机构维护的图像处理框架，内置 1,100+ 胶片与色彩预设（含 Pat David 经典胶片库），支持 CLI 批处理并可借助 gmic-luts 批量导出为通用 .cube 3D LUT。"
+    },
+    {
+      cat: "film", adopted: true, tag: "电影印片 3D LUT",
+      name: "imnz730/LUTs (Kodak 2383 & Fuji 3513DI)",
+      url: "https://github.com/imnz730/LUTs",
+      stack: "Rec.709 .cube 3D LUT",
+      desc: "社区经典影视胶片拷贝模拟 LUT 集合，涵盖 Kodak 2383 D55/D60/D65 与 Fuji 3513DI 电影冷调印片特性，是本站巴黎、塞维利亚与杜罗河航展调色的核心参考基准。"
+    },
+    {
+      cat: "film", adopted: false, tag: "开源 RAW 暗房生态",
+      name: "Darktable + t3mujinpack / Film Simulation Panel",
+      url: "https://www.darktable.org/",
+      stack: "Darktable / Lab 曲线 / Lua 插件",
+      desc: "开源界 Lightroom + 达芬奇；搭配 t3mujinpack 胶片预设包与 bastibe 的富士/理光一键模拟面板，结合 diffuse or sharpen 与 LUT 3D 模块可实现电影级可控精修。"
+    },
+    {
+      cat: "film", adopted: false, tag: "原生 HaldCLUT 工作站",
+      name: "RawTherapee & ART (Another RawTherapee)",
+      url: "https://rawtherapee.com/",
+      stack: "C++ / HaldCLUT / .cube / .mcurves",
+      desc: "开箱即用支持整夹加载 HaldCLUT 实时对比上百款胶片；其轻量分支 ART 界面更简洁现代，原生支持 .cube 3D LUT 与局部蒙版。"
+    },
+    {
+      cat: "film", adopted: false, tag: "配方化 CLI 批量调色",
+      name: "AgX / lutgen-rs / Raw-Alchemy",
+      url: "https://github.com/zhjngli/AgX",
+      stack: "Rust / Python / TOML 配方",
+      desc: "面向代码工作流的命令行批量调色生态：zhjngli/AgX 用可读 TOML 配方驱动 .cube 渲染，lutgen-rs 极速按色板统一画集影调，Raw-Alchemy 精准映射影视 LUT 至静态照片。"
+    },
+    {
+      cat: "film", adopted: false, tag: "EXIF 摄影白边框与水印",
+      name: "phew / camera-watermark / semi-utils",
+      url: "https://github.com/chaoyangnz/phew",
+      stack: "JSX→SVG + libvips / PWA / CLI",
+      desc: "自动解析 Sony/Leica/Fuji 相机参数生成画廊风白边与参数铭牌（phew 基于 libvips 无损出图，camera-watermark 提供离线 PWA，semi-utils 支持命令行批处理）。"
+    },
+
+    // ---- Open-Source Web Galleries & Inspiration ----
+    {
+      cat: "gallery", adopted: true, tag: "3D 地球仪画廊核心灵感",
+      name: "agarun/photos (photos.agarun.com)",
+      url: "https://github.com/agarun/photos",
+      stack: "Next.js / Three.js / Tailwind CSS",
+      desc: "将 3D 交互地球仪、极简左右分栏目录与多视图画廊优雅融合的标杆开源作品集，直接启发了本站的开篇 3D 地球仪漫游入口与整体视觉骨架。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "WebGPU / HDR 旗舰画廊",
+      name: "Afilmory/afilmory",
+      url: "https://github.com/Afilmory/afilmory",
+      stack: "Modern Web / WebGL & WebGPU / HDR Gain-Map",
+      desc: "高星开源摄影画廊，支持 WebGL/WebGPU 丝滑缩放、HDR Gain-Map 高动态范围显示、自动 EXIF 提取、交互式旅行地图与 GitHub/S3 图床同步。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "全栈地理探索相册",
+      name: "HoshinoSuzumi/chronoframe",
+      url: "https://github.com/HoshinoSuzumi/chronoframe",
+      stack: "全栈自托管 / EXIF / Live Photo",
+      desc: "支持相册管理、EXIF 解析、地理足迹探索地图以及实况照片（Live/Motion Photo）回放，适合长期持续更新的个人影像空间。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "极简 EXIF 参数画廊",
+      name: "sambecker/exif-photo-blog",
+      url: "https://github.com/sambecker/exif-photo-blog",
+      stack: "Next.js / EXIF & 胶片标签",
+      desc: "极简克制的开源摄影博客模板，重点突出每张作品的镜头焦段、曝光三角、胶片配方与多维标签筛选。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "直方图 + 地图画廊",
+      name: "PicImpact (besscroft/PicImpact)",
+      url: "https://github.com/besscroft/PicImpact",
+      stack: "Next.js / Hono.js / WebGL",
+      desc: "功能完备的开源摄影作品集方案，集成瀑布流画廊、实时 RGB 色彩直方图、EXIF 详情抽屉、地图视图与 WebGL 大图检视。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "Astro / Hugo 纯静态站",
+      name: "astro-photo-folio & hugo-theme-gallery",
+      url: "https://github.com/XD-QIN/astro-photo-folio",
+      stack: "Astro / Hugo / WebP & AVIF",
+      desc: "极速零后端静态方案代表：XD-QIN/astro-photo-folio 内置双模式与自动压缩，nicokaiser/hugo-theme-gallery 将本地文件夹直接编译为带 EXIF 的静态相册。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "离线 HTML 相册生成",
+      name: "thumbsup & sigal",
+      url: "https://github.com/thumbsup/thumbsup",
+      stack: "Node.js / Python 纯静态生成",
+      desc: "无需任何前端框架，指向本地图片目录即可一键生成可离线双击打开的纯静态 HTML 画廊，原生支持缩略图与水印插件。"
+    },
+    {
+      cat: "gallery", adopted: false, tag: "审美与策展标杆",
+      name: "Awwwards / Minimal Gallery / Magnum / AmbientLife",
+      url: "https://www.awwwards.com/websites/photography/",
+      stack: "画报叙事 / Diptych 并置 / 深空暗房",
+      desc: "调研拆解国际一线旅行画报（Ewen Bell、Jonas Roams）、纪实网格（Magnum Photos）与深黑背景航空专题（AmbientLife），奠定本站「画报流 + 双图并置 + 苍穹暗房」的策展节奏。"
+    },
+
+    // ---- Print Photo Books & Zines ----
+    {
+      cat: "print", adopted: false, tag: "Web-to-Print 印刷级 PDF",
+      name: "Paged.js",
+      url: "https://pagedjs.org/",
+      stack: "HTML / CSS @page / Bleed & Crop Marks",
+      desc: "用标准 CSS Grid/Flexbox 与 @page 规则将网页直接排成带印刷出血与裁切线的实体画册 PDF，兼顾中文诗句排版、EXIF 角标与跨页双图并置。"
+    },
+    {
+      cat: "print", adopted: false, tag: "现代代码排版 Zine",
+      name: "Typst (Fotobuch / pocket8zines / bookletic)",
+      url: "https://typst.app/",
+      stack: "Typst / YAML 驱动 / 手工 8 页折页拼版",
+      desc: "毫秒级编译的现代排版语言，社区生态支持 YAML 自动排写真书（Fotobuch）与单张纸折叠的 8 页手工微型摄影 Zine（pocket8zines）。"
+    },
+    {
+      cat: "print", adopted: false, tag: "CMYK 商业印前排版",
+      name: "Scribus + PhotoBookTools-for-Scribus",
+      url: "https://www.scribus.net/",
+      stack: "桌面 DTP / CMYK / PDF-X",
+      desc: "开源界 Adobe InDesign，完整支持 CMYK 色彩管理与商业印刷 PDF/X 交付，配合 Python 插件脚本可一键铺设相册网格与 DPI 裁切。"
+    },
+    {
+      cat: "print", adopted: true, tag: "纸上变奏艺术实验",
+      name: "极简 Zine 海报 · 蓝晒 · 铅笔明信片 · 几何徽标",
+      url: "#album/europe-2026",
+      stack: "普鲁士蓝晒 / 铂钯凹版 / Charley Harper 木刻风",
+      desc: "结合 gc-minimal-zine-poster 极简杂志构图思路与塞维利亚手绘明信片启发，在实拍序列间穿插蓝晒、铜版蚀刻、石墨明信片与 45 枚独立抽象博物徽标，形成跨媒介阅读节律。"
+    },
+  ];
+
+  function renderAboutOpenSource(activeCat) {
+    state.aboutOssCat = activeCat || state.aboutOssCat || "all";
+    const tabsEl = document.getElementById("aboutOssTabs");
+    const gridEl = document.getElementById("aboutOssGrid");
+    if (!tabsEl || !gridEl) return;
+
+    tabsEl.innerHTML = OPEN_SOURCE_CATEGORIES.map(c => {
+      const cnt = c.id === "all"
+        ? OPEN_SOURCE_ITEMS.length
+        : OPEN_SOURCE_ITEMS.filter(it => it.cat === c.id).length;
+      return `
+        <button type="button" class="about-oss-tab ${state.aboutOssCat === c.id ? "is-active" : ""}" data-oss-cat="${esc(c.id)}" role="tab" aria-selected="${state.aboutOssCat === c.id ? "true" : "false"}">
+          <span>${esc(c.label)}</span>
+          <span class="about-oss-cnt">${cnt}</span>
+        </button>
+      `;
+    }).join("");
+
+    tabsEl.querySelectorAll("[data-oss-cat]").forEach(btn => {
+      btn.addEventListener("click", () => renderAboutOpenSource(btn.getAttribute("data-oss-cat")));
+    });
+
+    const filtered = state.aboutOssCat === "all"
+      ? OPEN_SOURCE_ITEMS
+      : OPEN_SOURCE_ITEMS.filter(it => it.cat === state.aboutOssCat);
+
+    gridEl.innerHTML = filtered.map(it => {
+      const isExternal = /^https?:\/\//i.test(it.url || "");
+      const linkAttrs = isExternal ? `target="_blank" rel="noopener"` : "";
+      return `
+        <article class="oss-card ${it.adopted ? "is-adopted" : ""}">
+          <div class="oss-card-top">
+            <span class="oss-tag">${esc(it.tag)}</span>
+            ${it.adopted ? `<span class="oss-badge is-adopted">&#10022; 本站采用</span>` : `<span class="oss-badge">调研收录</span>`}
+          </div>
+          <h3 class="oss-name">
+            <a href="${esc(it.url)}" ${linkAttrs} class="oss-link">
+              <span>${esc(it.name)}</span>
+              <span class="oss-arrow" aria-hidden="true">${isExternal ? "&nearr;" : "&rarr;"}</span>
+            </a>
+          </h3>
+          <div class="oss-stack">${esc(it.stack)}</div>
+          <p class="oss-desc">${esc(it.desc)}</p>
+        </article>
+      `;
+    }).join("");
+  }
+
   function renderAboutView() {
     document.documentElement.setAttribute("data-culture", "europe");
     document.documentElement.removeAttribute("data-album-slug");
@@ -2743,7 +3118,7 @@
       stats.innerHTML = `
         <div class="stat-box"><div class="stat-num">${DATA.photos.length} + ${DATA.artworks.length}</div><div class="stat-lbl">精修成片 + 穿插纸上变奏</div></div>
         <div class="stat-box"><div class="stat-num">${Object.keys(DATA.photo_notes).length} / ${stickerTotal}</div><div class="stat-lbl">维基考据档案 / 手绘手账地标</div></div>
-        <div class="stat-box"><div class="stat-num">${pubCities} 座城市 · ${supTotal} 辅角</div><div class="stat-lbl">横跨欧亚已上线行纪专辑</div></div>
+        <div class="stat-box"><div class="stat-num">${pubCities} 座专辑 · ${supTotal} 辅角</div><div class="stat-lbl">横跨欧亚十七城 + 苍穹暗房</div></div>
       `;
     }
     const list = document.getElementById("aboutArchiveList");
@@ -2757,6 +3132,7 @@
         </li>
       `).join("");
     }
+    renderAboutOpenSource(state.aboutOssCat || "all");
     startAboutMiniGlobe();
   }
 
@@ -3138,19 +3514,21 @@
     if (mobCloseBtn) mobCloseBtn.addEventListener("click", closeMobileNav);
     if (mobBackdrop) mobBackdrop.addEventListener("click", closeMobileNav);
 
-    // Mobile Globe Destination Dock region switcher (smoothly steers the 3D Earth!)
+    // Mobile Globe Destination Dock region switcher (smoothly steers the 3D Earth & resets preview!)
     document.querySelectorAll("[data-mgd-region]").forEach(btn => {
       btn.addEventListener("click", () => {
         const reg = btn.getAttribute("data-mgd-region");
+        resetMobileGlobePreview();
         renderMobileGlobeDock(reg);
         if (heroGlobe && heroGlobeReady) {
           if (heroGlobe.controls) heroGlobe.controls().autoRotate = false;
+          heroGlobe.ringsData([]);
           heroGlobe.pointOfView(
             reg === "Cosmos"
-              ? { lat: 35.1, lng: 104.8, altitude: 1.85 }
+              ? { lat: 31.5, lng: 112.0, altitude: 2.05 }
               : (reg === "China"
-                ? { lat: 36, lng: 112, altitude: 2.35 }
-                : { lat: 46, lng: 12, altitude: 2.25 }),
+                ? { lat: 31.0, lng: 112.0, altitude: 2.38 }
+                : { lat: 40.5, lng: 8.0, altitude: 2.25 }),
             850
           );
         }

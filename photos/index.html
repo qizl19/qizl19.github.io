@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <title>摄影与视觉博物志 · Qzl's Blog</title>
-  <meta name="description" content="Qzl's Blog 摄影与视觉博物志 — 欧亚十二城实拍、3D 地球仪、手账漫画实景地图、维基百科深度档案与纸上变奏。" />
+  <meta name="description" content="Qzl's Blog 摄影与视觉博物志 — 欧亚十七城与苍穹观象实拍、3D 地球仪、手账漫画实景地图、维基百科深度档案、纸上变奏与开源摄影方案索引。" />
   <link rel="shortcut icon" href="../img/bitbug_favicon.ico" />
   <link rel="stylesheet" href="assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="assets/app.css?v=20261219mob" />
+  <link rel="stylesheet" href="assets/app.css?v=20261220oss" />
 </head>
 <body>
 
@@ -53,6 +53,12 @@
           <button type="button" class="mgd-tab active" data-mgd-region="Europe">欧洲行纪 &middot; 7</button>
           <button type="button" class="mgd-tab" data-mgd-region="China">华夏行纪 &middot; 12</button>
           <button type="button" class="mgd-tab" data-mgd-region="Cosmos">苍穹星轨 &middot; 1</button>
+        </div>
+        <div id="mobileGlobePreview" class="mgd-preview is-idle" aria-live="polite">
+          <div class="mgd-prev-text">
+            <span class="mgd-prev-title">轻点下方城市定位 3D 地球</span>
+            <span class="mgd-prev-sub">首次轻点飞跃聚焦预览 &middot; 再点或按右侧按钮进入专辑</span>
+          </div>
         </div>
         <div id="mobileGlobeGrid" class="mgd-grid"></div>
       </div>
@@ -210,7 +216,7 @@
               以 Sony &alpha;6700 与胶片视角记录跨越欧亚大陆的城市光影、气候断面与文明造物。欧洲篇章采用开源电影胶片 LUT（Fuji 3513DI、Kodak 2383 D65、Kodachrome 64、Fuji Classic Chrome、Fuji Acros+R）并穿插塞维利亚风手绘铅笔明信片、普鲁士蓝晒与空间抽象；华夏行纪则自研感知均匀 OKLCh 传世中国色配方（千里青绿、汝窑雪霁、宫墙朱赭、宣纸淡墨、长安灯华、乐凯烟火）一图一色调色，佐以传世名篇竖排题款、美术馆级空间抽象双联、铂钯凹版、铜版蚀刻与建筑铅笔明信片。
             </p>
             <p class="about-p">
-              整座画廊采用零后端纯静态架构托管于 GitHub Pages，与 <strong>Qzl's Blog</strong> 共享深浅色调偏好与双向导航，现已完整上线<strong>十二座欧亚目的地与两大总卷</strong>——欧洲涵盖<strong>巴黎、塞维利亚、波尔图、杜罗河航展、慕尼黑、克卢日-纳波卡</strong>；华夏纵贯<strong>东极抚远、北极漠河、长白延边、三晋山西、十三朝洛阳、两江武汉</strong>。每城皆配备支持滚轮缩放的手账漫画实景地图、延伸城市志地标与维基百科交叉考据档案，全面适配桌面端与移动端。
+              整座画廊采用零后端纯静态架构托管于 GitHub Pages，与 <strong>Qzl's Blog</strong> 共享深浅色调偏好与双向导航，现已完整上线<strong>欧亚十七城、苍穹观象暗房专章与两大总卷</strong>——欧洲涵盖<strong>巴黎、塞维利亚、波尔图、杜罗河航展、慕尼黑、克卢日-纳波卡</strong>；华夏纵贯<strong>东极抚远、北极漠河、长白延边、工业长春、京华北京、三晋山西、十三朝洛阳、古郡陇西、两江武汉、海派上海、港城宁波</strong>，并单辟<strong>苍穹星轨·血月银河</strong>暗房天文专章。每城配备国内/海外双区直连的手账漫画实景地图、博物馆策展专栏与维基百科交叉考据档案，全面适配桌面与触屏端。
             </p>
 
             <div class="about-stats-grid" id="aboutStatsGrid"></div>
@@ -236,6 +242,16 @@
             <div class="about-miniglobe-vignette"></div>
           </div>
         </div>
+
+        <section class="about-oss-panel" id="aboutOpenSource" aria-labelledby="ossTitle">
+          <div class="about-oss-head">
+            <span class="about-oss-kicker">OPEN-SOURCE RESEARCH &amp; ARCHITECTURE &middot; 开源调研方案与本站落地方案</span>
+            <h2 id="ossTitle" class="about-oss-title">摄影工作流开源生态索引与技术扩展笔记</h2>
+            <p class="about-oss-desc">系统收纳本站筹建期间调研的开源 AI 选片工具、物理胶片模拟与 3D LUT 滤镜库、高星开源摄影画廊、纸上 Zine 印刷排版工具以及本站零后端静态落地架构，便于后续持续扩展与检索。</p>
+          </div>
+          <div class="about-oss-tabs" id="aboutOssTabs" role="tablist" aria-label="开源方案分类筛选"></div>
+          <div class="about-oss-grid" id="aboutOssGrid"></div>
+        </section>
       </section>
     </main>
   </div>
@@ -300,6 +316,6 @@
   <script src="assets/vendor/globe.gl.min.js"></script>
   <script src="assets/vendor/leaflet.js"></script>
   <script src="data/portfolio_data.js?v=20261219moon"></script>
-  <script src="assets/app.js?v=20261219globe"></script>
+  <script src="assets/app.js?v=20261220oss"></script>
 </body>
 </html>
