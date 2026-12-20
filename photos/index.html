@@ -8,7 +8,7 @@
   <meta name="description" content="Qzl's Blog 摄影与视觉博物志 — 欧亚十七城与苍穹观象实拍、3D 地球仪、手账漫画实景地图、维基百科深度档案、纸上变奏与开源摄影方案索引。" />
   <link rel="shortcut icon" href="../img/bitbug_favicon.ico" />
   <link rel="stylesheet" href="assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="assets/app.css?v=20261220xl" />
+  <link rel="stylesheet" href="assets/app.css?v=20261220feat2" />
 </head>
 <body>
 
@@ -66,6 +66,8 @@
       <footer class="globe-footer">
         <div class="globe-footer-links">
           <a href="../" class="gfoot-link gfoot-blog">&larr; 博客首页</a>
+          <span class="gfoot-dot">&middot;</span>
+          <a href="#chromatic" class="gfoot-link">色彩漫游 Chromatic</a>
           <span class="gfoot-dot">&middot;</span>
           <a href="#about" class="gfoot-link">关于 About</a>
           <span class="gfoot-dot">&middot;</span>
@@ -129,6 +131,12 @@
             <a href="../" class="util-link util-blog-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
               <span>Qzl's Blog &middot; 返回博客</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chromatic" data-util="chromatic" class="util-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon-sm"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+              <span>Chromatic · 色彩光谱漫游</span>
             </a>
           </li>
           <li>
@@ -253,6 +261,35 @@
           <div class="about-oss-grid" id="aboutOssGrid"></div>
         </section>
       </section>
+
+      <!-- VIEW 5: CHROMATIC SPECTRUM EXPLORER (Cross-City OKLCh Color Gallery) -->
+      <section id="view-chromatic" class="inner-view chromatic-page" hidden>
+        <div class="album-meta-card chromatic-header-card">
+          <div class="meta-top-row">
+            <span class="meta-pin-wrap">
+              <span class="chroma-dots-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span>OKLCH PERCEPTUAL SPECTRUM &middot; 欧亚 18 城跨边界色彩策展</span>
+            </span>
+          </div>
+          <div class="meta-main-row">
+            <div class="meta-title-block">
+              <h1 class="meta-title">Chromatic Explorer<span class="meta-title-cn">色彩光谱跨城漫游</span></h1>
+              <div class="meta-subtitle">打破欧亚地理边界，以 OKLCh 传世色系与胶片色谱重组全站实拍光影</div>
+            </div>
+          </div>
+          <div id="chromaticPaletteBar" class="chromatic-palette-bar" role="tablist" aria-label="色彩系列筛选"></div>
+          <div class="chromatic-subbar">
+            <div id="chromaticRegionTabs" class="chromatic-region-tabs" role="tablist" aria-label="区域筛选">
+              <button type="button" class="chip-btn active" data-cr-region="all">全部欧亚</button>
+              <button type="button" class="chip-btn" data-cr-region="Europe">仅欧洲</button>
+              <button type="button" class="chip-btn" data-cr-region="China">仅华夏</button>
+              <button type="button" class="chip-btn" data-cr-region="Cosmos">仅苍穹</button>
+            </div>
+            <span id="chromaticCountNote" class="chromatic-count-note"></span>
+          </div>
+        </div>
+        <div id="chromaticGrid" class="chromatic-grid"></div>
+      </section>
     </main>
   </div>
 
@@ -290,6 +327,7 @@
     <div class="lb-topbar">
       <div class="lb-counter" id="lbCounter">1 / 1</div>
       <div class="lb-actions">
+        <button type="button" id="lbPostcardBtn" class="lb-btn lb-btn-postcard" title="制作纪念明信片或画廊 EXIF 展框">&#9993; 明信片工坊</button>
         <button type="button" id="lbArchiveBtn" class="lb-btn" hidden>&#10022; 深度档案 Archive</button>
         <a id="lbOpenOrig" href="#" target="_blank" rel="noopener" class="lb-btn">原图 &nearr;</a>
         <button type="button" id="lbCloseBtn" class="lb-btn lb-btn-close" aria-label="Close Lightbox">&times;</button>
@@ -303,6 +341,68 @@
     <div class="lb-caption-bar">
       <div class="lb-cap-title" id="lbTitle"></div>
       <div class="lb-cap-meta" id="lbMeta"></div>
+      <div class="lb-swatch-strip" id="lbSwatchStrip" hidden></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE TRAVEL POSTCARD & EXIF GALLERY FRAME STUDIO (Pure HTML5 Canvas) -->
+  <div id="postcardModal" class="pc-modal" role="dialog" aria-modal="true" aria-labelledby="pcModalTitle" hidden>
+    <div class="pc-backdrop" id="pcBackdrop"></div>
+    <div class="pc-shell">
+      <div class="pc-head">
+        <div class="pc-head-title">
+          <span class="pc-kicker">POSTCARD &amp; GALLERY FRAME STUDIO</span>
+          <h2 id="pcModalTitle">旅途明信片 &middot; EXIF 展框工坊</h2>
+        </div>
+        <button type="button" id="pcCloseBtn" class="drawer-close" aria-label="关闭明信片工坊">&times;</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-stage">
+          <canvas id="pcCanvas" class="pc-canvas" width="1200" height="1560"></canvas>
+          <div class="pc-stage-hint">纯浏览器本地 Canvas 高清渲染 &middot; 可点下方按钮导出 PNG 或长按/右键保存</div>
+        </div>
+        <div class="pc-controls">
+          <div class="pc-group">
+            <label class="pc-label">版式模板 Template</label>
+            <div class="pc-pills" id="pcTemplateBtns">
+              <button type="button" class="pc-pill active" data-pc-tpl="postcard">手账邮票明信片</button>
+              <button type="button" class="pc-pill" data-pc-tpl="gallery">画廊 EXIF 展框</button>
+              <button type="button" class="pc-pill" data-pc-tpl="polaroid">拍立得日记</button>
+            </div>
+          </div>
+          <div class="pc-group">
+            <label class="pc-label">纸面基底 Paper Tone</label>
+            <div class="pc-pills" id="pcPaperBtns">
+              <button type="button" class="pc-pill active" data-pc-paper="warm">暖棉宣纸</button>
+              <button type="button" class="pc-pill" data-pc-paper="white">纯净白卡</button>
+              <button type="button" class="pc-pill" data-pc-paper="dark">暗房炭黑</button>
+            </div>
+          </div>
+          <div class="pc-group" id="pcStickerGroup">
+            <label class="pc-label">城市手绘邮票 Stamp（自动匹配，可点选切换）</label>
+            <div class="pc-sticker-row" id="pcStickerRow"></div>
+          </div>
+          <div class="pc-group">
+            <div class="pc-label-row">
+              <label class="pc-label" for="pcMsgInput">题款诗词 / 自定义寄语 Note</label>
+              <div class="pc-mini-actions">
+                <button type="button" class="pc-mini-btn" id="pcResetPoemBtn">恢复本帧题款</button>
+                <button type="button" class="pc-mini-btn" id="pcClearMsgBtn">清空</button>
+              </div>
+            </div>
+            <textarea id="pcMsgInput" class="pc-textarea" rows="2" maxlength="96" placeholder="写一句旅途寄语或题一首诗…"></textarea>
+          </div>
+          <div class="pc-group pc-toggles">
+            <label class="pc-check"><input type="checkbox" id="pcShowPostmark" checked /> <span>加盖经纬度纪念邮戳</span></label>
+            <label class="pc-check"><input type="checkbox" id="pcShowPalette" checked /> <span>附本帧 5 色胶片色卡</span></label>
+            <label class="pc-check"><input type="checkbox" id="pcShowExif" checked /> <span>展示 Sony EXIF 铭牌</span></label>
+          </div>
+          <div class="pc-export-row">
+            <button type="button" id="pcDownloadBtn" class="pc-download-btn">&darr; 导出高清 PNG 明信片</button>
+            <span id="pcStatusMsg" class="pc-status-msg"></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -316,6 +416,7 @@
   <script src="assets/vendor/globe.gl.min.js"></script>
   <script src="assets/vendor/leaflet.js"></script>
   <script src="data/portfolio_data.js?v=20261219moon"></script>
-  <script src="assets/app.js?v=20261220oss"></script>
+  <script src="assets/chromatic_index.js?v=20261220feat2"></script>
+  <script src="assets/app.js?v=20261220feat2"></script>
 </body>
 </html>

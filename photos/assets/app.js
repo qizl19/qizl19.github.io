@@ -19,6 +19,8 @@
   const LANDMARK_BY_ID = Object.create(null);
   DATA.landmarks.forEach(l => { LANDMARK_BY_ID[l.id] = l; });
 
+  const CHROMA = window.CHROMATIC_INDEX || Object.create(null);
+
   const state = {
     route: { view: "globe", slug: null },
     globeStyle: "atlas",      // 'atlas' | 'minimal' | 'relief' | 'night'
@@ -35,6 +37,9 @@
     drawerPhotoId: null,
     mobileSelectedSlug: null,
     aboutOssCat: "all",
+    chromaticTag: "vermilion",
+    chromaticRegion: "all",
+    chromaticLimit: 72,
   };
 
   // Resilient auto-retry for image bursts (prevents transient dropped tiles/thumbnails!)
@@ -893,7 +898,8 @@
   function syncModalClass() {
     const dr = document.getElementById("fieldDrawer");
     const lb = document.getElementById("lightbox");
-    const open = (dr && !dr.hidden) || (lb && !lb.hidden);
+    const pc = document.getElementById("postcardModal");
+    const open = (dr && !dr.hidden) || (lb && !lb.hidden) || (pc && !pc.hidden);
     document.body.classList.toggle("modal-open", !!open);
   }
 
@@ -1017,7 +1023,7 @@
     const root = document.getElementById("xiaoliCompanion");
     const actor = document.getElementById("xiaoliActor");
     if (!root) return;
-    const ctx = view === "album" ? "album" : (view === "about" ? "about" : "globe");
+    const ctx = view === "album" ? "album" : ((view === "about" || view === "chromatic") ? "about" : "globe");
     root.setAttribute("data-ctx", ctx);
     xiaoliLastActivity = Date.now();
     xiaoliRecentSpotlights = [];
@@ -1040,6 +1046,13 @@
           ? `抵达${cityName}！点我随机偶遇一帧好片 ✦`
           : "点我带你偶遇本城隐藏好片 ✦";
         setXiaoliBubble(line, 5200);
+      }
+    } else if (view === "chromatic") {
+      if (actor) actor.title = "点一点小七打个招呼！";
+      setXiaoliPos(0, 0.35);
+      if (!xiaoliTucked) {
+        setXiaoliMode("admire", "idle");
+        setXiaoliBubble("OKLCh 色彩光谱暗房 · 跨欧亚 18 城按色漫游 ✦", 4800);
       }
     } else {
       if (actor) actor.title = "点一点小七打个招呼！";
@@ -1278,7 +1291,7 @@
     const syncXiaoliScrollTopState = () => {
       const canShow =
         !xiaoliTucked &&
-        (state.route.view === "album" || state.route.view === "about") &&
+        (state.route.view === "album" || state.route.view === "about" || state.route.view === "chromatic") &&
         (window.scrollY || document.documentElement.scrollTop || 0) > 280;
       root.classList.toggle("can-scroll-top", canShow);
     };
@@ -3136,6 +3149,161 @@
     startAboutMiniGlobe();
   }
 
+  /* ==================== CHROMATIC SPECTRUM EXPLORER (CROSS-CITY OKLCH GALLERY) ==================== */
+  const CHROMATIC_PALETTES = [
+    { id: "vermilion", cn: "宫墙朱红", en: "Vermilion", dot: "#b22c2a", sub: "朱檐绯霞 · 陶土红墙" },
+    { id: "amber",     cn: "安达卢西亚暖金", en: "Amber",     dot: "#c98838", sub: "古建木梁 · 南欧暖阳" },
+    { id: "celadon",   cn: "汝窑天青", en: "Celadon",   dot: "#5a8775", sub: "苍松碧瓦 · 苔色松绿" },
+    { id: "azure",     cn: "大西洋雾蓝", en: "Azure",     dot: "#4882a8", sub: "冰雪长空 · 航展湛蓝" },
+    { id: "indigo",    cn: "午夜靛蓝", en: "Indigo",    dot: "#2f3b68", sub: "夜幕苍穹 · 蓝调暗影" },
+    { id: "silver",    cn: "银盐黑白", en: "Silver",    dot: "#52525b", sub: "富士 Acros+R · 极简素描" },
+    { id: "spectrum",  cn: "全光谱彩虹", en: "Spectrum", dot: "conic-gradient(#b22c2a, #d98a36, #5a8775, #3d82b5, #313b73, #b22c2a)", sub: "按 OKLCh 连续色相排列全站实拍" },
+  ];
+
+  const CHROMATIC_LABEL_BY_ID = Object.create(null);
+  CHROMATIC_PALETTES.forEach(p => { CHROMATIC_LABEL_BY_ID[p.id] = p; });
+
+  function getChromaticFilteredPhotos(tag, region) {
+    const reg = region || "all";
+    const list = DATA.photos.filter(p => {
+      const ci = CHROMA[p.id];
+      if (!ci) return false;
+      if (reg !== "all") {
+        const alb = ALBUM_BY_SLUG[p.ch];
+        const pReg = (alb && alb.region) || "Europe";
+        if (pReg !== reg) return false;
+      }
+      if (tag === "spectrum") return true;
+      return Array.isArray(ci.t) && ci.t.includes(tag);
+    });
+
+    if (tag === "spectrum") {
+      // Continuous OKLCh hue rainbow (Red/Vermilion -> Amber -> Celadon -> Azure -> Indigo), then Silver by lightness
+      list.sort((a, b) => {
+        const ca = CHROMA[a.id];
+        const cb = CHROMA[b.id];
+        const aMono = ca.h < 0;
+        const bMono = cb.h < 0;
+        if (aMono !== bMono) return aMono ? 1 : -1;
+        if (aMono) return (cb.l || 0) - (ca.l || 0);
+        const ha = (ca.h + 335) % 360;
+        const hb = (cb.h + 335) % 360;
+        return ha - hb;
+      });
+    } else if (tag === "silver") {
+      list.sort((a, b) => {
+        const ca = CHROMA[a.id];
+        const cb = CHROMA[b.id];
+        const aPri = ca.t[0] === "silver" ? 0 : 1;
+        const bPri = cb.t[0] === "silver" ? 0 : 1;
+        if (aPri !== bPri) return aPri - bPri;
+        return (ca.c || 0) - (cb.c || 0);
+      });
+    } else {
+      list.sort((a, b) => {
+        const ca = CHROMA[a.id];
+        const cb = CHROMA[b.id];
+        const aPri = ca.t[0] === tag ? 0 : 1;
+        const bPri = cb.t[0] === tag ? 0 : 1;
+        if (aPri !== bPri) return aPri - bPri;
+        return (cb.c || 0) - (ca.c || 0);
+      });
+    }
+    return list;
+  }
+
+  function renderChromaticView() {
+    document.documentElement.setAttribute("data-culture", "europe");
+    document.documentElement.removeAttribute("data-album-slug");
+    renderSidebar(null, "chromatic");
+
+    const barEl = document.getElementById("chromaticPaletteBar");
+    const countEl = document.getElementById("chromaticCountNote");
+    const gridEl = document.getElementById("chromaticGrid");
+    if (!barEl || !gridEl) return;
+
+    const reg = state.chromaticRegion || "all";
+    const activeTag = state.chromaticTag || "vermilion";
+
+    barEl.innerHTML = CHROMATIC_PALETTES.map(pal => {
+      const cnt = getChromaticFilteredPhotos(pal.id, reg).length;
+      const isAct = pal.id === activeTag;
+      const isGrad = pal.dot.startsWith("conic-");
+      const dotStyle = isGrad ? `background:${pal.dot};` : `background-color:${pal.dot};`;
+      return `
+        <button type="button" class="chroma-pill ${isAct ? "is-active" : ""}" data-chroma-tag="${esc(pal.id)}" role="tab" aria-selected="${isAct ? "true" : "false"}">
+          <span class="chroma-pill-dot" style="${dotStyle}"></span>
+          <span class="chroma-pill-text">
+            <strong>${esc(pal.cn)}</strong>
+            <small>${esc(pal.en)}</small>
+          </span>
+          <span class="chroma-pill-cnt">${cnt}</span>
+        </button>
+      `;
+    }).join("");
+
+    document.querySelectorAll("#chromaticRegionTabs [data-cr-region]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-cr-region") === reg);
+    });
+
+    const matched = getChromaticFilteredPhotos(activeTag, reg);
+    const palMeta = CHROMATIC_LABEL_BY_ID[activeTag] || CHROMATIC_PALETTES[0];
+    const citySet = new Set(matched.map(p => p.ch));
+
+    if (countEl) {
+      countEl.textContent = `${palMeta.cn} · ${palMeta.sub} · 共 ${matched.length} 帧，跨越 ${citySet.size} 座城`;
+    }
+
+    // Build Lightbox sequence for current chromatic selection
+    state.lbItems = matched.map(p => ({
+      src: p.web_rel,
+      title: `${p.title} · ${p.cn}`,
+      meta: `${p.exif_str} · ${p.filter_label}`,
+      photoId: p.id
+    }));
+
+    const limit = Math.max(72, state.chromaticLimit || 72);
+    const shown = matched.slice(0, limit);
+    const remain = matched.length - shown.length;
+
+    const cardsHtml = shown.map((p, idx) => {
+      const alb = ALBUM_BY_SLUG[p.ch];
+      const cityLabel = alb ? (alb.title_cn || alb.title) : p.ch;
+      const ci = CHROMA[p.id];
+      const swHtml = (ci && ci.p ? ci.p : []).map(hex =>
+        `<span class="chroma-sw" style="background:${esc(hex)}" title="${esc(hex)}"></span>`
+      ).join("");
+      const loadAttr = idx >= 12 ? 'loading="lazy" decoding="async"' : 'decoding="async"';
+
+      return `
+        <article class="chroma-card">
+          <div class="chroma-media" data-lb-idx="${idx}">
+            <img src="${esc(p.thumb_rel || p.web_rel)}" alt="${esc(p.title)} — ${esc(p.cn)}" ${loadAttr} onerror="window.__retryImg(this, '${esc(p.web_rel)}')" />
+            <a href="#album/${esc(p.ch)}" class="chroma-city-tag" data-stop-prop="1">${esc(cityLabel)}</a>
+          </div>
+          <div class="chroma-swatch-bar" aria-label="本帧 5 色胶片色板">${swHtml}</div>
+          <div class="chroma-meta">
+            <div class="chroma-meta-txt">
+              <div class="chroma-cn" title="${esc(p.title)} · ${esc(p.cn)}">${esc(p.cn || p.title)}</div>
+              <div class="chroma-filter">${esc(p.filter_label || "")}</div>
+            </div>
+            <button type="button" class="chroma-pc-btn" data-open-postcard="${esc(p.id)}" title="用本帧制作明信片 / EXIF 展框">&#9993;</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    const moreHtml = remain > 0 ? `
+      <div class="chroma-more-wrap">
+        <button type="button" class="chroma-more-btn" data-chroma-more="1">展开剩余 ${remain} 帧同色系影像 &darr;</button>
+      </div>
+    ` : "";
+
+    gridEl.innerHTML = matched.length
+      ? `<div class="chromatic-masonry">${cardsHtml}</div>${moreHtml}`
+      : `<div class="chroma-empty">当前区域下暂无「${esc(palMeta.cn)}」主色调作品，试试切换到「全部欧亚」。</div>`;
+  }
+
   /* ==================== DEEP ENCYCLOPEDIC FIELD ARCHIVE DRAWER ==================== */
   function openDrawer(photoId) {
     const resolved = resolveNoteEntry(photoId);
@@ -3402,6 +3570,37 @@
       closeLightbox();
       if (item.photoId) openDrawer(item.photoId);
     };
+
+    const pcBtn = document.getElementById("lbPostcardBtn");
+    if (pcBtn) {
+      pcBtn.onclick = () => openPostcardStudio(item);
+    }
+
+    // 5-Color Film Palette Swatch Strip inside Lightbox
+    const swStrip = document.getElementById("lbSwatchStrip");
+    if (swStrip) {
+      const ci = item.photoId ? CHROMA[item.photoId] : null;
+      if (ci && ci.p && ci.p.length) {
+        const primaryTag = (ci.t && ci.t[0]) || "spectrum";
+        const palInfo = CHROMATIC_LABEL_BY_ID[primaryTag];
+        const chips = ci.p.map(hex => `
+          <button type="button" class="lb-sw-chip" data-copy-hex="${esc(hex)}" title="点击复制色值 ${esc(hex)}">
+            <i style="background:${esc(hex)}"></i>
+            <span>${esc(hex.toUpperCase())}</span>
+          </button>
+        `).join("");
+        const jumpHtml = palInfo ? `
+          <button type="button" class="lb-sw-jump" data-lb-jump-chroma="${esc(primaryTag)}" title="前往色彩光谱漫游查看全站同色系照片">
+            同色系 &middot; ${esc(palInfo.cn)} &rarr;
+          </button>
+        ` : "";
+        swStrip.innerHTML = `${chips}${jumpHtml}<span class="lb-sw-toast" id="lbSwToast"></span>`;
+        swStrip.hidden = false;
+      } else {
+        swStrip.innerHTML = "";
+        swStrip.hidden = true;
+      }
+    }
   }
 
   function closeLightbox() {
@@ -3415,6 +3614,737 @@
     updateLightboxUI();
   }
 
+  /* ==================== TRAVEL POSTCARD & EXIF GALLERY FRAME STUDIO (HTML5 CANVAS) ==================== */
+  const pcState = {
+    tpl: "postcard",       // 'postcard' | 'gallery' | 'polaroid'
+    paper: "warm",         // 'warm' | 'white' | 'dark'
+    msg: "",
+    defaultMsg: "",
+    stickerId: "",
+    postmark: true,
+    palette: true,
+    exif: true,
+    item: null,
+    photo: null,
+    album: null,
+    spot: null,
+    stickers: [],
+  };
+  const pcImgCache = new Map();
+  let pcRenderSeq = 0;
+
+  function loadCanvasImage(src) {
+    if (!src) return Promise.resolve(null);
+    if (pcImgCache.has(src)) {
+      const cached = pcImgCache.get(src);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        return Promise.resolve(cached);
+      }
+    }
+    return new Promise(resolve => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        pcImgCache.set(src, img);
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function findStickersForPhoto(photo) {
+    if (!photo || !DATA.sketch_maps) return { matched: null, list: [] };
+    const smap = DATA.sketch_maps[photo.ch];
+    if (!smap || !smap.spots || !smap.spots.length) return { matched: null, list: [] };
+    let matched = smap.spots.find(s => s.primary_photo === photo.id || (s.photo_ids || []).includes(photo.id)) || smap.spots[0];
+    const list = [matched, ...smap.spots.filter(s => s.id !== matched.id)].slice(0, 7);
+    return { matched, list };
+  }
+
+  function getDefaultPostcardNote(photo, item) {
+    if (photo && photo.cn_overlay && photo.cn_overlay.verse) {
+      const col = photo.cn_overlay.colophon ? ` —— ${photo.cn_overlay.colophon}` : "";
+      return `${photo.cn_overlay.verse}${col}`;
+    }
+    if (photo && photo.mag_overlay && photo.mag_overlay.verse) {
+      return photo.mag_overlay.verse;
+    }
+    if (photo) {
+      const res = resolveNoteEntry(photo.id);
+      const pq = res && res.note && res.note.poetry_quote;
+      if (pq) {
+        const q = String(pq.quote || pq.text || pq.lines || "").trim();
+        const s = String(pq.source || pq.citation || pq.author || "").trim();
+        if (q) return s ? `${q} —— ${s}` : q;
+      }
+      if (photo.note) {
+        const first = String(photo.note).split(/[。！？]/)[0].trim();
+        return first.length > 52 ? first.slice(0, 50) + "…" : first;
+      }
+    }
+    return item && item.meta ? "" : "";
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+    const raw = String(text || "").trim();
+    if (!raw) return [];
+    const lines = [];
+    const paragraphs = raw.split(/\r?\n/);
+    for (let p = 0; p < paragraphs.length; p++) {
+      const chars = Array.from(paragraphs[p].trim());
+      if (!chars.length) continue;
+      let cur = "";
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        const test = cur + ch;
+        if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+          lines.push(cur.trim());
+          cur = ch === " " ? "" : ch;
+          if (lines.length >= maxLines) break;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur.trim() && lines.length < maxLines) {
+        lines.push(cur.trim());
+      }
+      if (lines.length >= maxLines) break;
+    }
+    if (lines.length === maxLines) {
+      const joined = lines.join("");
+      const cleanRaw = raw.replace(/\s+/g, "");
+      if (joined.replace(/\s+/g, "").length < cleanRaw.length) {
+        const last = lines[maxLines - 1];
+        lines[maxLines - 1] = last.length > 1 ? last.slice(0, -1) + "…" : last + "…";
+      }
+    }
+    return lines;
+  }
+
+  function drawPaperBackdrop(ctx, W, H, paper) {
+    const palettes = {
+      warm:  { bg: "#f6f1e6", card: "#fbf8f1", ink: "#1b1815", ink2: "#50483e", muted: "#857a6b", rule: "#dcd2bf", accent: "#b22c2a", grain: "rgba(92,72,48,0.032)" },
+      white: { bg: "#ffffff", card: "#fafafa", ink: "#111827", ink2: "#374151", muted: "#6b7280", rule: "#e5e7eb", accent: "#b91c1c", grain: "rgba(15,23,42,0.014)" },
+      dark:  { bg: "#11131a", card: "#181c26", ink: "#f3f1eb", ink2: "#cbd5e1", muted: "#8a94a8", rule: "rgba(255,255,255,0.14)", accent: "#e07a5f", grain: "rgba(255,255,255,0.02)" },
+    };
+    const pal = palettes[paper] || palettes.warm;
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle organic cotton-paper micro-fiber grain (deterministic, fast)
+    ctx.fillStyle = pal.grain;
+    let seed = 4219;
+    const count = paper === "warm" ? 1600 : 650;
+    for (let i = 0; i < count; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const gx = (seed % W);
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const gy = (seed % H);
+      ctx.fillRect(gx, gy, 2, 2);
+    }
+    return pal;
+  }
+
+  function drawPostageStamp(ctx, stickerImg, x, y, w, h, pal) {
+    ctx.save();
+    // Perforated scalloped postage stamp silhouette
+    ctx.fillStyle = pal.bg === "#11131a" ? "#f5f0e4" : "#ffffff";
+    ctx.shadowColor = "rgba(15, 23, 42, 0.14)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+    ctx.fillRect(x, y, w, h);
+    ctx.shadowColor = "transparent";
+
+    // Perforation edge punches matching outer paper color
+    ctx.fillStyle = pal.bg;
+    const step = 14;
+    const rad = 4.2;
+    for (let px = x + step / 2; px < x + w; px += step) {
+      ctx.beginPath(); ctx.arc(px, y, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, y + h, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let py = y + step / 2; py < y + h; py += step) {
+      ctx.beginPath(); ctx.arc(x, py, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + w, py, rad, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Inner hairline frame
+    ctx.strokeStyle = "rgba(130, 118, 102, 0.35)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(x + 9, y + 9, w - 18, h - 18);
+
+    // Watercolor landmark sticker centered inside stamp
+    if (stickerImg && stickerImg.naturalWidth > 0) {
+      const pad = 16;
+      const boxW = w - pad * 2;
+      const boxH = h - pad * 2 - 14;
+      const sc = Math.min(boxW / stickerImg.naturalWidth, boxH / stickerImg.naturalHeight);
+      const dw = stickerImg.naturalWidth * sc;
+      const dh = stickerImg.naturalHeight * sc;
+      ctx.drawImage(stickerImg, x + (w - dw) / 2, y + 12 + (boxH - dh) / 2, dw, dh);
+    }
+
+    ctx.fillStyle = "#6e6255";
+    ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textAlign = "center";
+    ctx.fillText("QZL AIR MAIL · POST", x + w / 2, y + h - 12);
+    ctx.restore();
+  }
+
+  function drawVectorPostmark(ctx, cx, cy, radius, cityEn, coordsText, dateText, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.19);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.78;
+
+    // Wavy cancellation lines to the left of the circular stamp
+    ctx.lineWidth = 1.6;
+    for (let row = -1; row <= 1; row++) {
+      ctx.beginPath();
+      const yy = row * 12;
+      ctx.moveTo(-radius - 58, yy);
+      for (let seg = 0; seg < 4; seg++) {
+        const sx = -radius - 58 + seg * 14;
+        ctx.quadraticCurveTo(sx + 7, yy + (seg % 2 === 0 ? -4 : 4), sx + 14, yy);
+      }
+      ctx.stroke();
+    }
+
+    // Outer & inner concentric postmark rings
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.arc(0, 0, radius - 7, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Horizontal date band inside postmark
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-radius + 11, -14); ctx.lineTo(radius - 11, -14);
+    ctx.moveTo(-radius + 11, 15); ctx.lineTo(radius - 11, 15);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = '700 13px "TASA Orbiter", sans-serif';
+    ctx.fillText(String(cityEn || "ARCHIVE").toUpperCase().slice(0, 14), 0, -25);
+
+    ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillText(String(dateText || "2026").slice(0, 14), 0, 1);
+
+    ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillText(String(coordsText || "QZL ARCHIVE").slice(0, 19), 0, 27);
+
+    ctx.restore();
+  }
+
+  function drawSwatchesRow(ctx, swatches, x, y, dotR, gap, showHex, pal) {
+    if (!swatches || !swatches.length) return;
+    ctx.save();
+    let curX = x;
+    swatches.slice(0, 5).forEach(hex => {
+      ctx.fillStyle = hex;
+      ctx.beginPath();
+      ctx.arc(curX + dotR, y, dotR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      if (showHex) {
+        ctx.fillStyle = pal.muted;
+        ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(hex.toUpperCase(), curX + dotR * 2 + 6, y + 1);
+        curX += dotR * 2 + 68;
+      } else {
+        curX += dotR * 2 + gap;
+      }
+    });
+    ctx.restore();
+  }
+
+  function getPostcardMetaInfo() {
+    const ph = pcState.photo;
+    const alb = pcState.album;
+    const sp = pcState.spot;
+    const titleEn = ph ? ph.title : String((pcState.item && pcState.item.title) || "Visual Archive").split("·")[0].trim();
+    const titleCn = ph ? ph.cn : String((pcState.item && pcState.item.title) || "").split("·").slice(1).join("·").trim();
+    const cityEn = alb ? alb.title : "QZL ARCHIVE";
+    const cityCn = alb ? alb.title_cn : "";
+    const lat = sp && typeof sp.lat === "number" ? sp.lat : (alb && typeof alb.lat === "number" ? alb.lat : null);
+    const lon = sp && typeof sp.lon === "number" ? sp.lon : (alb && typeof alb.lng === "number" ? alb.lng : null);
+    const coordsShort = (lat != null && lon != null)
+      ? `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`
+      : "EURASIA ARCHIVE";
+    const dateStr = (ph && ph.exif_str && (ph.exif_str.match(/\d{4}-\d{2}-\d{2}/) || [])[0]) || (alb && alb.date) || "2026";
+    const exifLine = ph ? `${ph.exif_str}  ·  ${ph.filter_label}` : ((pcState.item && pcState.item.meta) || "");
+    const ci = ph ? CHROMA[ph.id] : null;
+    const swatches = (ci && ci.p) ? ci.p : [];
+    return { titleEn, titleCn, cityEn, cityCn, coordsShort, dateStr, exifLine, swatches };
+  }
+
+  async function renderPostcardCanvas() {
+    const canvas = document.getElementById("pcCanvas");
+    if (!canvas || !pcState.item) return;
+    const seqId = ++pcRenderSeq;
+
+    const mainSrc = pcState.item.src;
+    const stickerSrc = pcState.stickerId ? `assets/stickers/${pcState.stickerId}.webp` : "";
+
+    const [mainImg, stickerImg] = await Promise.all([
+      loadCanvasImage(mainSrc),
+      stickerSrc ? loadCanvasImage(stickerSrc) : Promise.resolve(null),
+    ]);
+    if (seqId !== pcRenderSeq) return; // superseded by newer render
+
+    const info = getPostcardMetaInfo();
+    const ctx = canvas.getContext("2d");
+    const aspect = (mainImg && mainImg.naturalWidth && mainImg.naturalHeight)
+      ? (mainImg.naturalHeight / mainImg.naturalWidth)
+      : 0.67;
+
+    if (pcState.tpl === "gallery") {
+      // ---- TEMPLATE 2: GALLERY EXIF FRAME (Leica / FocaFrame Museum Style) ----
+      const W = 1200;
+      const pad = 74;
+      const photoW = W - pad * 2;
+      const photoH = Math.round(Math.max(540, Math.min(960, photoW * aspect)));
+      const hasMsg = Boolean(pcState.msg.trim());
+      const footerH = hasMsg ? 350 : 292;
+      const H = pad + photoH + footerH;
+      canvas.width = W;
+      canvas.height = H;
+
+      const pal = drawPaperBackdrop(ctx, W, H, pcState.paper);
+
+      // Subtle museum mat border
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(26, 26, W - 52, H - 52);
+
+      // Draw photo centered with true natural aspect (zero distortion!)
+      if (mainImg) {
+        ctx.save();
+        ctx.shadowColor = pcState.paper === "dark" ? "rgba(0,0,0,0.5)" : "rgba(15,23,42,0.14)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(pad, pad, photoW, photoH);
+        ctx.restore();
+
+        const sc = Math.max(photoW / mainImg.naturalWidth, photoH / mainImg.naturalHeight);
+        const sw = photoW / sc;
+        const sh = photoH / sc;
+        const sx = (mainImg.naturalWidth - sw) / 2;
+        const sy = (mainImg.naturalHeight - sh) / 2;
+        ctx.drawImage(mainImg, sx, sy, sw, sh, pad, pad, photoW, photoH);
+
+        ctx.strokeStyle = pal.rule;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad, pad, photoW, photoH);
+      }
+
+      const fy = pad + photoH + 46;
+      // Left: English serif title + Chinese title + note
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = pal.ink;
+      ctx.font = 'italic 700 34px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(info.titleEn.slice(0, 38), pad, fy);
+
+      ctx.fillStyle = pal.ink2;
+      ctx.font = '400 24px "QzlCalligraphy", "STXingkai", "STKaiti", serif';
+      ctx.fillText(info.titleCn || info.cityCn, pad, fy + 38);
+
+      if (hasMsg) {
+        ctx.fillStyle = pal.muted;
+        ctx.font = '400 18px Georgia, "Noto Serif SC", "Songti SC", serif';
+        const lines = wrapCanvasLines(ctx, pcState.msg, 640, 2);
+        lines.forEach((ln, idx) => ctx.fillText(ln, pad, fy + 76 + idx * 27));
+      }
+
+      // Right: Camera badge + EXIF + Coords
+      ctx.textAlign = "right";
+      if (pcState.exif) {
+        ctx.fillStyle = pal.ink;
+        ctx.font = '700 18px "TASA Orbiter", sans-serif';
+        ctx.fillText("SONY α6700", W - pad, fy - 4);
+
+        const parts = String(info.exifLine || "").replace(/Sony\s*[αa]6700\s*·?\s*/i, "").split("·").map(s => s.trim()).filter(Boolean);
+        ctx.fillStyle = pal.ink2;
+        ctx.font = '500 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        ctx.fillText(parts.slice(0, 4).join(" · "), W - pad, fy + 26);
+        if (parts.length > 4) {
+          ctx.fillStyle = pal.accent;
+          ctx.font = '600 14px "TASA Orbiter", sans-serif';
+          ctx.fillText(parts.slice(4).join(" · "), W - pad, fy + 52);
+        }
+      }
+
+      // Bottom divider + Swatches + Postmark / Archive mark
+      const by = H - 56;
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, by - 28);
+      ctx.lineTo(W - pad, by - 28);
+      ctx.stroke();
+
+      if (pcState.palette && info.swatches.length) {
+        drawSwatchesRow(ctx, info.swatches, pad, by, 10, 12, true, pal);
+      } else {
+        ctx.textAlign = "left";
+        ctx.fillStyle = pal.muted;
+        ctx.font = '500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        ctx.fillText(`${info.cityEn.toUpperCase()} · ${info.coordsShort}`, pad, by + 4);
+      }
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.fillText(`${info.cityEn.toUpperCase()} · ${info.coordsShort} · QZL ARCHIVE`, W - pad, by + 4);
+
+      if (pcState.postmark) {
+        drawVectorPostmark(ctx, W - pad - 68, fy + 118, 44, info.cityEn, info.coordsShort, info.dateStr, pal.accent);
+      }
+      return;
+    }
+
+    if (pcState.tpl === "polaroid") {
+      // ---- TEMPLATE 3: POLAROID DIARY (Instax Classic Instant Film) ----
+      const W = 1120;
+      const pad = 62;
+      const photoW = W - pad * 2;
+      const photoH = Math.round(Math.max(580, Math.min(920, photoW * aspect)));
+      const chinH = 350;
+      const H = pad + photoH + chinH;
+      canvas.width = W;
+      canvas.height = H;
+
+      const pal = drawPaperBackdrop(ctx, W, H, pcState.paper);
+
+      // Outer instant-film edge shadow frame
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      if (mainImg) {
+        const sc = Math.max(photoW / mainImg.naturalWidth, photoH / mainImg.naturalHeight);
+        const sw = photoW / sc;
+        const sh = photoH / sc;
+        const sx = (mainImg.naturalWidth - sw) / 2;
+        const sy = (mainImg.naturalHeight - sh) / 2;
+        ctx.drawImage(mainImg, sx, sy, sw, sh, pad, pad, photoW, photoH);
+
+        // Classic recessed instant-film inner shadow frame
+        ctx.strokeStyle = "rgba(0,0,0,0.22)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(pad + 1.5, pad + 1.5, photoW - 3, photoH - 3);
+      }
+
+      const cy = pad + photoH + 62;
+      ctx.textAlign = "left";
+      ctx.fillStyle = pal.ink;
+      ctx.font = '400 40px "QzlCalligraphy", "STXingkai", "STKaiti", serif';
+      ctx.fillText(info.titleCn || info.titleEn, pad + 6, cy);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`${info.titleEn}  ·  ${info.cityCn || info.cityEn}`, pad + 8, cy + 36);
+
+      if (pcState.msg.trim()) {
+        ctx.fillStyle = pal.ink2;
+        ctx.font = '400 22px "QzlCalligraphy", "STKaiti", Georgia, serif';
+        const lines = wrapCanvasLines(ctx, pcState.msg, stickerImg ? 640 : 940, 2);
+        lines.forEach((ln, idx) => ctx.fillText(ln, pad + 8, cy + 84 + idx * 34));
+      }
+
+      if (pcState.palette && info.swatches.length) {
+        drawSwatchesRow(ctx, info.swatches, pad + 8, H - 72, 9, 10, false, pal);
+      }
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      const footText = pcState.exif
+        ? `${info.dateStr}  ·  ${info.coordsShort}  ·  ${String(info.exifLine).split("·").slice(0, 3).join(" · ")}`
+        : `${info.dateStr}  ·  ${info.coordsShort}  ·  QZL'S BLOG`;
+      ctx.fillText(footText.slice(0, 74), pad + 8, H - 36);
+
+      // Right corner tilted watercolor sticker + postmark
+      if (stickerImg) {
+        ctx.save();
+        ctx.translate(W - pad - 92, pad + photoH + 178);
+        ctx.rotate(0.06);
+        drawPostageStamp(ctx, stickerImg, -78, -66, 156, 132, pal);
+        ctx.restore();
+      }
+      if (pcState.postmark) {
+        drawVectorPostmark(ctx, W - pad - (stickerImg ? 186 : 82), pad + photoH + 195, 50, info.cityEn, info.coordsShort, info.dateStr, pal.accent);
+      }
+      return;
+    }
+
+    // ---- TEMPLATE 1 (DEFAULT): TRAVEL POSTCARD WITH HAND-DRAWN WATERCOLOR STAMP & GPS POSTMARK ----
+    const W = 1200;
+    const pad = 54;
+    const photoW = W - pad * 2;
+    const photoH = Math.round(Math.max(580, Math.min(920, photoW * aspect)));
+    const stationH = 446;
+    const H = pad + photoH + stationH;
+    canvas.width = W;
+    canvas.height = H;
+
+    const pal = drawPaperBackdrop(ctx, W, H, pcState.paper);
+
+    // Outer archival stationery border & subtle corner ticks
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(22, 22, W - 44, H - 44);
+
+    // Top-right micro "POST CARD · 行胜于言" header strip inside margin
+    ctx.fillStyle = pal.muted;
+    ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textAlign = "left";
+    ctx.fillText(`POST CARD  ·  ${info.cityEn.toUpperCase()}  ·  ${info.coordsShort}`, pad, 42);
+    ctx.textAlign = "right";
+    ctx.fillText("QZL'S BLOG  ·  VISUAL FIELD ARCHIVE", W - pad, 42);
+
+    // Main photograph frame
+    if (mainImg) {
+      const sc = Math.max(photoW / mainImg.naturalWidth, photoH / mainImg.naturalHeight);
+      const sw = photoW / sc;
+      const sh = photoH / sc;
+      const sx = (mainImg.naturalWidth - sw) / 2;
+      const sy = (mainImg.naturalHeight - sh) / 2;
+      ctx.drawImage(mainImg, sx, sy, sw, sh, pad, pad, photoW, photoH);
+
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, photoW, photoH);
+    }
+
+    const sy0 = pad + photoH + 46;
+    // Vertical postcard divider line between Left message zone & Right stamp/postmark zone
+    const divX = 772;
+    ctx.save();
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(divX, sy0 - 14);
+    ctx.lineTo(divX, H - 68);
+    ctx.stroke();
+    ctx.restore();
+
+    // Left Zone: Title, Calligraphy, Poem / Note, 5-Color Swatches
+    ctx.textAlign = "left";
+    ctx.fillStyle = pal.ink;
+    ctx.font = 'italic 700 36px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(info.titleEn.slice(0, 34), pad, sy0 + 8);
+
+    ctx.fillStyle = pal.ink2;
+    ctx.font = '400 30px "QzlCalligraphy", "STXingkai", "STKaiti", serif';
+    ctx.fillText(info.titleCn || info.cityCn, pad, sy0 + 52);
+
+    // Cinnabar accent bar
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(pad, sy0 + 70, 56, 3);
+
+    // Custom message / verified classical poem (ruled postcard lines!)
+    const msgLines = wrapCanvasLines(ctx, pcState.msg || `${info.cityCn || info.cityEn}光影手记`, divX - pad - 34, 3);
+    ctx.fillStyle = pal.ink2;
+    ctx.font = '400 21px Georgia, "Noto Serif SC", "Songti SC", serif';
+    for (let li = 0; li < 3; li++) {
+      const ly = sy0 + 114 + li * 42;
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, ly + 11);
+      ctx.lineTo(divX - 30, ly + 11);
+      ctx.stroke();
+      if (msgLines[li]) {
+        ctx.fillText(msgLines[li], pad, ly);
+      }
+    }
+
+    if (pcState.palette && info.swatches.length) {
+      drawSwatchesRow(ctx, info.swatches, pad, sy0 + 276, 10, 12, true, pal);
+    }
+
+    // Right Zone: Perforated Watercolor City Stamp + Overlapping Vector GPS Postmark
+    const stampW = 196;
+    const stampH = 166;
+    const stampX = W - pad - stampW;
+    const stampY = sy0 - 6;
+    if (stickerImg) {
+      drawPostageStamp(ctx, stickerImg, stampX, stampY, stampW, stampH, pal);
+    } else {
+      // Minimalist empty postage box when user chooses "无邮票"
+      ctx.save();
+      ctx.strokeStyle = pal.rule;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(stampX, stampY, stampW, stampH);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.textAlign = "center";
+      ctx.fillText("POSTAGE STAMP", stampX + stampW / 2, stampY + stampH / 2 + 4);
+      ctx.restore();
+    }
+
+    if (pcState.postmark) {
+      drawVectorPostmark(ctx, stampX - 18, stampY + stampH - 12, 56, info.cityEn, info.coordsShort, info.dateStr, pal.accent);
+    }
+
+    // Right-bottom city colophon address lines
+    ctx.textAlign = "right";
+    ctx.fillStyle = pal.ink;
+    ctx.font = '600 17px "TASA Orbiter", sans-serif';
+    ctx.fillText(`${info.cityEn} · ${info.cityCn}`, W - pad, sy0 + 258);
+    ctx.fillStyle = pal.muted;
+    ctx.font = '500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillText(`${info.coordsShort}  ·  ${info.dateStr}`, W - pad, sy0 + 284);
+
+    // Bottom EXIF & Archive strip
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, H - 56);
+    ctx.lineTo(W - pad, H - 56);
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = pal.muted;
+    ctx.font = '500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillText(pcState.exif ? info.exifLine.slice(0, 82) : "PHOTOGRAPHY & VISUAL FIELD ARCHIVE", pad, H - 32);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = pal.accent;
+    ctx.font = '600 13px "TASA Orbiter", sans-serif';
+    ctx.fillText("qizl19.github.io/photos", W - pad, H - 32);
+  }
+
+  function renderPostcardStickerRow() {
+    const row = document.getElementById("pcStickerRow");
+    const grp = document.getElementById("pcStickerGroup");
+    if (!row || !grp) return;
+    const showGroup = pcState.tpl !== "gallery";
+    grp.hidden = !showGroup;
+    if (!showGroup) return;
+
+    const btns = pcState.stickers.map(sp => `
+      <button type="button" class="pc-sticker-btn ${pcState.stickerId === sp.id ? "is-active" : ""}" data-pc-sticker="${esc(sp.id)}" title="${esc(sp.name)}">
+        <img src="assets/stickers/${esc(sp.id)}.webp" alt="${esc(sp.name)}" />
+        <span>${esc(String(sp.name || "").split(/[·（(]/)[0].trim().slice(0, 6))}</span>
+      </button>
+    `).join("");
+
+    row.innerHTML = `${btns}
+      <button type="button" class="pc-sticker-btn pc-sticker-none ${!pcState.stickerId ? "is-active" : ""}" data-pc-sticker="">
+        <span>无邮票</span>
+      </button>
+    `;
+  }
+
+  function openPostcardStudio(item) {
+    if (!item || !item.src) return;
+    const photo = item.photoId ? PHOTO_BY_ID[item.photoId] : null;
+    const album = photo ? ALBUM_BY_SLUG[photo.ch] : null;
+    const stInfo = findStickersForPhoto(photo);
+
+    pcState.item = item;
+    pcState.photo = photo;
+    pcState.album = album;
+    pcState.spot = stInfo.matched;
+    pcState.stickers = stInfo.list;
+    pcState.stickerId = stInfo.matched ? stInfo.matched.id : "";
+    pcState.defaultMsg = getDefaultPostcardNote(photo, item);
+    pcState.msg = pcState.defaultMsg;
+
+    const msgInput = document.getElementById("pcMsgInput");
+    if (msgInput) msgInput.value = pcState.msg;
+    const statusEl = document.getElementById("pcStatusMsg");
+    if (statusEl) statusEl.textContent = "";
+
+    document.querySelectorAll("#pcTemplateBtns [data-pc-tpl]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-pc-tpl") === pcState.tpl);
+    });
+    document.querySelectorAll("#pcPaperBtns [data-pc-paper]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-pc-paper") === pcState.paper);
+    });
+    const cbPost = document.getElementById("pcShowPostmark");
+    const cbPal = document.getElementById("pcShowPalette");
+    const cbExif = document.getElementById("pcShowExif");
+    if (cbPost) cbPost.checked = pcState.postmark;
+    if (cbPal) cbPal.checked = pcState.palette;
+    if (cbExif) cbExif.checked = pcState.exif;
+
+    renderPostcardStickerRow();
+    const modal = document.getElementById("postcardModal");
+    if (modal) modal.hidden = false;
+    syncModalClass();
+    renderPostcardCanvas();
+  }
+
+  function openPostcardByPhotoId(photoId) {
+    const p = PHOTO_BY_ID[photoId];
+    if (!p) return;
+    openPostcardStudio({
+      src: p.web_rel,
+      title: `${p.title} · ${p.cn}`,
+      meta: `${p.exif_str} · ${p.filter_label}`,
+      photoId: p.id
+    });
+  }
+
+  function closePostcardStudio() {
+    const modal = document.getElementById("postcardModal");
+    if (modal) modal.hidden = true;
+    syncModalClass();
+  }
+
+  function exportPostcardPng() {
+    const canvas = document.getElementById("pcCanvas");
+    const statusEl = document.getElementById("pcStatusMsg");
+    if (!canvas) return;
+    const ch = (pcState.photo && pcState.photo.ch) || "archive";
+    const pid = (pcState.photo && pcState.photo.id) || "plate";
+    const filename = `Qzl_${pcState.tpl}_${ch}_${pid}.png`;
+
+    const finishMsg = () => {
+      if (statusEl) statusEl.textContent = `已导出高清 PNG (${canvas.width}×${canvas.height})`;
+    };
+
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          finishMsg();
+        }, "image/png");
+      } else {
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = filename;
+        a.click();
+        finishMsg();
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "导出受限，可右键画布另存为图片";
+    }
+  }
+
   /* ==================== HASH ROUTER ==================== */
   function parseHash() {
     const raw = (location.hash || "#/").replace(/^#\/?/, "");
@@ -3422,6 +4352,9 @@
     const parts = raw.split("/");
     if (parts[0] === "album" && parts[1]) {
       return { view: "album", slug: parts[1] };
+    }
+    if (parts[0] === "chromatic") {
+      return { view: "chromatic", slug: parts[1] || null };
     }
     if (parts[0] === "map") {
       return { view: "globe", slug: null };
@@ -3440,6 +4373,7 @@
     const vAlbum = document.getElementById("view-album");
     const vMap = document.getElementById("view-map");
     const vAbout = document.getElementById("view-about");
+    const vChromatic = document.getElementById("view-chromatic");
 
     stopAboutMiniGlobe();
     closeMobileNav();
@@ -3462,6 +4396,7 @@
     vAlbum.hidden = r.view !== "album";
     vMap.hidden = r.view !== "map";
     vAbout.hidden = r.view !== "about";
+    if (vChromatic) vChromatic.hidden = r.view !== "chromatic";
 
     if (r.view === "album") {
       const alb = ALBUM_BY_SLUG[r.slug] || DATA.albums[0];
@@ -3469,6 +4404,15 @@
       setMobileBarTitle(alb.title_cn || alb.title);
       renderAlbumView(alb.slug);
       onXiaoliRouteChange("album", alb.slug);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (r.view === "chromatic") {
+      if (r.slug && CHROMATIC_LABEL_BY_ID[r.slug]) {
+        state.chromaticTag = r.slug;
+      }
+      document.title = "色彩光谱漫游 · Chromatic Explorer — Qzl's Blog";
+      setMobileBarTitle("色彩光谱漫游");
+      renderChromaticView();
+      onXiaoliRouteChange("chromatic", null);
       window.scrollTo({ top: 0, behavior: "instant" });
     } else if (r.view === "map") {
       document.title = "World Map · 实景地图 — Qzl's Blog";
@@ -3574,8 +4518,74 @@
       }
     });
 
-    // Delegated clicks for Lightbox, Drawer, Basemap, Map Popups
+    // Delegated clicks for Lightbox, Drawer, Chromatic Explorer, Postcard Studio
     document.body.addEventListener("click", e => {
+      if (e.target.closest("[data-stop-prop]")) {
+        return;
+      }
+
+      const pcOpenBtn = e.target.closest("[data-open-postcard]");
+      if (pcOpenBtn) {
+        e.stopPropagation();
+        openPostcardByPhotoId(pcOpenBtn.getAttribute("data-open-postcard"));
+        return;
+      }
+
+      const chTagBtn = e.target.closest("[data-chroma-tag]");
+      if (chTagBtn) {
+        state.chromaticTag = chTagBtn.getAttribute("data-chroma-tag");
+        state.chromaticLimit = 72;
+        renderChromaticView();
+        return;
+      }
+
+      const crRegBtn = e.target.closest("[data-cr-region]");
+      if (crRegBtn) {
+        state.chromaticRegion = crRegBtn.getAttribute("data-cr-region");
+        state.chromaticLimit = 72;
+        renderChromaticView();
+        return;
+      }
+
+      if (e.target.closest("[data-chroma-more]")) {
+        state.chromaticLimit = (state.chromaticLimit || 72) + 120;
+        renderChromaticView();
+        return;
+      }
+
+      const hexBtn = e.target.closest("[data-copy-hex]");
+      if (hexBtn) {
+        e.stopPropagation();
+        const hex = hexBtn.getAttribute("data-copy-hex").toUpperCase();
+        const showCopied = () => {
+          const toast = document.getElementById("lbSwToast");
+          if (toast) {
+            toast.textContent = `已复制 ${hex}`;
+            toast.classList.add("is-show");
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.remove("is-show"), 1600);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(showCopied).catch(showCopied);
+        } else {
+          showCopied();
+        }
+        return;
+      }
+
+      const lbJumpChroma = e.target.closest("[data-lb-jump-chroma]");
+      if (lbJumpChroma) {
+        e.stopPropagation();
+        const tag = lbJumpChroma.getAttribute("data-lb-jump-chroma");
+        closeLightbox();
+        state.chromaticTag = tag;
+        state.chromaticRegion = "all";
+        state.chromaticLimit = 72;
+        location.hash = `#chromatic/${tag}`;
+        return;
+      }
+
       const drBtn = e.target.closest("[data-open-drawer]");
       if (drBtn) {
         e.stopPropagation();
@@ -3707,8 +4717,98 @@
       }
     }, { passive: true });
 
-    // Keyboard shortcuts (Lightbox closes first before Drawer & Mobile Nav!)
+    // Postcard & EXIF Gallery Frame Studio controls
+    const pcCloseBtn = document.getElementById("pcCloseBtn");
+    const pcBackdrop = document.getElementById("pcBackdrop");
+    if (pcCloseBtn) pcCloseBtn.addEventListener("click", closePostcardStudio);
+    if (pcBackdrop) pcBackdrop.addEventListener("click", closePostcardStudio);
+
+    const pcTplBtns = document.getElementById("pcTemplateBtns");
+    if (pcTplBtns) {
+      pcTplBtns.addEventListener("click", e => {
+        const btn = e.target.closest("[data-pc-tpl]");
+        if (!btn) return;
+        pcState.tpl = btn.getAttribute("data-pc-tpl");
+        pcTplBtns.querySelectorAll("[data-pc-tpl]").forEach(b => b.classList.toggle("active", b === btn));
+        renderPostcardStickerRow();
+        renderPostcardCanvas();
+      });
+    }
+
+    const pcPaperBtns = document.getElementById("pcPaperBtns");
+    if (pcPaperBtns) {
+      pcPaperBtns.addEventListener("click", e => {
+        const btn = e.target.closest("[data-pc-paper]");
+        if (!btn) return;
+        pcState.paper = btn.getAttribute("data-pc-paper");
+        pcPaperBtns.querySelectorAll("[data-pc-paper]").forEach(b => b.classList.toggle("active", b === btn));
+        renderPostcardCanvas();
+      });
+    }
+
+    const pcStickerRow = document.getElementById("pcStickerRow");
+    if (pcStickerRow) {
+      pcStickerRow.addEventListener("click", e => {
+        const btn = e.target.closest("[data-pc-sticker]");
+        if (!btn) return;
+        pcState.stickerId = btn.getAttribute("data-pc-sticker");
+        if (pcState.stickerId) {
+          const hit = pcState.stickers.find(s => s.id === pcState.stickerId);
+          if (hit) pcState.spot = hit;
+        }
+        pcStickerRow.querySelectorAll("[data-pc-sticker]").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderPostcardCanvas();
+      });
+    }
+
+    const pcMsgInput = document.getElementById("pcMsgInput");
+    if (pcMsgInput) {
+      pcMsgInput.addEventListener("input", () => {
+        pcState.msg = pcMsgInput.value;
+        renderPostcardCanvas();
+      });
+    }
+
+    const pcResetPoemBtn = document.getElementById("pcResetPoemBtn");
+    if (pcResetPoemBtn) {
+      pcResetPoemBtn.addEventListener("click", () => {
+        pcState.msg = pcState.defaultMsg;
+        if (pcMsgInput) pcMsgInput.value = pcState.msg;
+        renderPostcardCanvas();
+      });
+    }
+
+    const pcClearMsgBtn = document.getElementById("pcClearMsgBtn");
+    if (pcClearMsgBtn) {
+      pcClearMsgBtn.addEventListener("click", () => {
+        pcState.msg = "";
+        if (pcMsgInput) pcMsgInput.value = "";
+        renderPostcardCanvas();
+      });
+    }
+
+    const bindPcCheck = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        pcState[key] = !!el.checked;
+        renderPostcardCanvas();
+      });
+    };
+    bindPcCheck("pcShowPostmark", "postmark");
+    bindPcCheck("pcShowPalette", "palette");
+    bindPcCheck("pcShowExif", "exif");
+
+    const pcDownloadBtn = document.getElementById("pcDownloadBtn");
+    if (pcDownloadBtn) pcDownloadBtn.addEventListener("click", exportPostcardPng);
+
+    // Keyboard shortcuts (Postcard Studio -> Lightbox -> Drawer -> Mobile Nav)
     window.addEventListener("keydown", e => {
+      const pcModal = document.getElementById("postcardModal");
+      if (pcModal && !pcModal.hidden) {
+        if (e.key === "Escape") closePostcardStudio();
+        return;
+      }
       const lbOpen = !document.getElementById("lightbox").hidden;
       if (lbOpen) {
         if (e.key === "Escape") closeLightbox();
