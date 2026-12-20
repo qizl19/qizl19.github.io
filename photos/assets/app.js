@@ -769,8 +769,8 @@
     if (controls) controls.autoRotate = false;
 
     const baseAlt = state.globeStyle === "atlas" ? 0.0142 : 0.005;
-    // On mobile, shift focus latitude slightly south so the pin floats cleanly in the upper open sky above the bottom dock!
-    const latOffset = mobileMode ? -7.5 : 0;
+    // On mobile, shift focus latitude slightly south so the pin floats cleanly in the open sky above the compact bottom dock!
+    const latOffset = mobileMode ? -3.2 : 0;
 
     if (album.type === "CUSTOM") {
       heroGlobe.pointOfView({ lat: album.lat + latOffset, lng: album.lng, altitude: mobileMode ? 1.52 : 1.12 }, 900);
@@ -1474,6 +1474,7 @@
       btn.classList.toggle("active", btn.getAttribute("data-mgd-region") === state.mobileDockRegion);
     });
     const list = DATA.albums.filter(a => (a.region || "Europe") === state.mobileDockRegion);
+    grid.scrollLeft = 0;
     grid.innerHTML = list.map(alb => `
       <a href="#album/${esc(alb.slug)}" data-mgd-slug="${esc(alb.slug)}" class="mgd-chip ${alb.type === "COLLECTION" ? "is-collection" : ""} ${state.mobileSelectedSlug === alb.slug ? "is-selected" : ""}">
         <span>${esc(alb.title)}</span>
