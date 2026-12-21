@@ -7,8 +7,8 @@
   <title>摄影与视觉博物志 · Qzl's Blog</title>
   <meta name="description" content="Qzl's Blog 摄影与视觉博物志 — 欧亚十七城与苍穹观象实拍、3D 地球仪、手账漫画实景地图、维基百科深度档案、纸上变奏与开源摄影方案索引。" />
   <link rel="shortcut icon" href="../img/bitbug_favicon.ico" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="assets/app.css?v=20261220feat5" />
+  <link rel="preload" as="fetch" href="data/manifest.json?v=20261221p2" crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/app.css?v=20261221p2" />
 </head>
 <body>
 
@@ -406,17 +406,7 @@
     </div>
   </div>
 
-  <!-- LOCAL VENDOR SCRIPTS -->
-  <script src="assets/vendor/d3-array.min.js"></script>
-  <script src="assets/vendor/d3-geo.min.js"></script>
-  <script src="assets/vendor/topojson-client.min.js"></script>
-  <script src="assets/vendor/land-110m.js"></script>
-  <script src="assets/vendor/countries-110m.js"></script>
-  <script src="assets/vendor/china-provinces.js"></script>
-  <script src="assets/vendor/globe.gl.min.js"></script>
-  <script src="assets/vendor/leaflet.js"></script>
-  <script src="data/portfolio_data.js?v=20261219moon"></script>
-  <script src="assets/chromatic_index.js?v=20261220feat2"></script>
-  <script src="assets/app.js?v=20261220feat5"></script>
+  <!-- NON-BLOCKING APP ENTRY (3D Globe, Leaflet, Chromatic & Per-Album Data load on demand with 3x auto-retry) -->
+  <script defer src="assets/app.js?v=20261221p2"></script>
 </body>
 </html>

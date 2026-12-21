@@ -102,45 +102,8 @@ def main() -> None:
             if make_variant(src, web_dst, 1800, 85, method=5):
                 webs_made += 1
 
-    # 4. /img/topimg.jpg -> /img/topimg.webp
-    top_src = ROOT / "img" / "topimg.jpg"
-    top_dst = ROOT / "img" / "topimg.webp"
-    if top_src.is_file():
-        make_variant(top_src, top_dst, 2000, 84, method=5)
-        print(f"topimg: {top_src.stat().st_size/1024:.1f} KB -> {top_dst.stat().st_size/1024:.1f} KB")
-
-    # 5. Localize #web_bg (images.alphacoders.com/986/986566.jpg -> /img/web_bg.webp)
-    bg_dst = ROOT / "img" / "web_bg.webp"
-    if not bg_dst.is_file() or bg_dst.stat().st_size < 5000:
-        tmp_bg = ROOT / "img" / "_tmp_web_bg.jpg"
-        downloaded = False
-        try:
-            req = urllib.request.Request(
-                "https://images.alphacoders.com/986/986566.jpg",
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
-            )
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = resp.read()
-                if len(data) > 20000:
-                    tmp_bg.write_bytes(data)
-                    make_variant(tmp_bg, bg_dst, 1920, 84, method=5)
-                    downloaded = True
-                    print(f"web_bg downloaded & converted: {len(data)/1024:.1f} KB -> {bg_dst.stat().st_size/1024:.1f} KB")
-        except Exception as exc:
-            print(f"web_bg download failed ({exc}), generating soft sky-paper fallback from topimg...")
-        finally:
-            if tmp_bg.exists():
-                tmp_bg.unlink()
-        if not downloaded and top_src.is_file():
-            # Soft pale frosted version of topimg so background stays tasteful & 100% local
-            with Image.open(top_src) as im:
-                im = im.convert("RGB")
-                im.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
-                from PIL import ImageFilter, ImageEnhance
-                im = im.filter(ImageFilter.GaussianBlur(radius=18))
-                im = Image.blend(im, Image.new("RGB", im.size, (242, 246, 250)), 0.72)
-                im.save(bg_dst, "WEBP", quality=82, method=5)
-            print(f"web_bg soft fallback generated: {bg_dst.stat().st_size/1024:.1f} KB")
+    # Legacy topimg.jpg & web_bg.webp have been superseded by 4K/2K AVIF+WebP Xiaoli heroes
+    # (/img/hero_xiaoli_wide.{avif,webp} & /img/hero_xiaoli_mobile.{avif,webp}).
 
     print(
         f"Derived blog WebP tiers: +{cards_made} cards, +{thumbs_made} thumbs, +{webs_made} web-body | "

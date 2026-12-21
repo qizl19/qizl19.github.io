@@ -237,7 +237,7 @@ const btf = {
         }
       })
 
-      if (!window.fancyboxRun) {
+      if (!window.fancyboxRun && typeof Fancybox !== 'undefined') {
         Fancybox.bind('[data-fancybox]', {
           Hash: false,
           Thumbs: {
@@ -275,3 +275,90 @@ const btf = {
     }
   }
 }
+
+/* Global image exponential-backoff auto-retry fallback (mirrors inline <head> helper) */
+if (typeof window.__blogRetryImg !== 'function') {
+  window.__blogRetryImg = function (img, fallback) {
+    if (!img || img.getAttribute('data-retrying') === '1') return
+    var n = parseInt(img.getAttribute('data-retry') || '0', 10)
+    var base = img.getAttribute('data-orig-src') || img.getAttribute('src') || ''
+    if (!base || base.indexOf('data:') === 0 || (fallback && base === fallback)) {
+      img.onerror = null
+      if (fallback && img.getAttribute('src') !== fallback) img.src = fallback
+      return
+    }
+    if (!img.getAttribute('data-orig-src')) img.setAttribute('data-orig-src', base)
+    if (n >= 3) {
+      img.onerror = null
+      if (fallback) img.src = fallback
+      return
+    }
+    img.setAttribute('data-retry', String(n + 1))
+    img.setAttribute('data-retrying', '1')
+    var delays = [400, 1000, 2200]
+    setTimeout(function () {
+      img.setAttribute('data-retrying', '0')
+      var sep = base.indexOf('?') > -1 ? '&' : '?'
+      img.src = base + sep + 'r=' + (n + 1)
+    }, delays[n] || 2200)
+  }
+}
+
+/* Catch failed <img> loads even when an element has no inline onerror attribute */
+if (!window.__blogGlobalImgRetryBound) {
+  window.__blogGlobalImgRetryBound = true
+  window.addEventListener('error', function (ev) {
+    var t = ev && ev.target
+    if (t && t.tagName === 'IMG' && !t.hasAttribute('onerror')) {
+      window.__blogRetryImg(t, '')
+    }
+  }, true)
+}
+
+/* On-demand loader for Simplified/Traditional Chinese switcher (/js/tw_cn.js) */
+;(function () {
+  var loaded = false
+  function loadTwCn (triggerClick) {
+    if (loaded) return
+    loaded = true
+    var s = document.createElement('script')
+    s.src = '/js/tw_cn.js'
+    s.onload = function () {
+      if (typeof window.__twCnInit === 'function') window.__twCnInit()
+      if (triggerClick) {
+        var btn = document.getElementById('translateLink')
+        if (btn) btn.click()
+      }
+    }
+    document.head.appendChild(s)
+  }
+  function bindTwCn () {
+    var saved = typeof saveToLocal !== 'undefined' ? saveToLocal.get('translate-chn-cht') : undefined
+    if (saved !== undefined && Number(saved) === 1) {
+      loadTwCn(false)
+      return
+    }
+    var btn = document.getElementById('translateLink')
+    if (!btn || btn.dataset.twLazyBound === '1') return
+    btn.dataset.twLazyBound = '1'
+    btn.addEventListener('click', function onFirstClick (e) {
+      if (loaded) return
+      e.preventDefault()
+      loadTwCn(true)
+    }, { once: true })
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTwCn, { once: true })
+  else bindTwCn()
+  document.addEventListener('pjax:complete', bindTwCn)
+})()
+
+/* Register root Service Worker for cross-border resilience & 0ms repeat loads */
+;(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    var reg = function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {})
+    }
+    if (document.readyState === 'complete') reg()
+    else window.addEventListener('load', reg, { once: true })
+  }
+})()

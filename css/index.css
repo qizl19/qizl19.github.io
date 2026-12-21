@@ -1474,7 +1474,7 @@ input::placeholder {
   z-index: -999;
   width: 100%;
   height: 100%;
-  background: url('/img/web_bg.webp');
+  background-color: #09101e;
   background-attachment: local;
   background-position: center;
   -webkit-background-size: cover;
@@ -6837,13 +6837,29 @@ li.categoryBar-list-item {
 
 /* XIAOLI_HERO_START */
 #web_bg {
-  background-image: url('/img/hero_xiaoli_wide.webp?v=4k_ultra') !important;
+  background-image: url('/img/hero_xiaoli_wide.webp?v=20261221p2') !important;
+  background-image: -webkit-image-set(
+    url('/img/hero_xiaoli_wide.avif?v=20261221p2') type('image/avif'),
+    url('/img/hero_xiaoli_wide.webp?v=20261221p2') type('image/webp')
+  ) !important;
+  background-image: image-set(
+    url('/img/hero_xiaoli_wide.avif?v=20261221p2') type('image/avif'),
+    url('/img/hero_xiaoli_wide.webp?v=20261221p2') type('image/webp')
+  ) !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
 }
 #page-header.full_page.xiaoli-hero {
-  background-image: url('/img/hero_xiaoli_wide.webp?v=4k_ultra');
+  background-image: url('/img/hero_xiaoli_wide.webp?v=20261221p2');
+  background-image: -webkit-image-set(
+    url('/img/hero_xiaoli_wide.avif?v=20261221p2') type('image/avif'),
+    url('/img/hero_xiaoli_wide.webp?v=20261221p2') type('image/webp')
+  );
+  background-image: image-set(
+    url('/img/hero_xiaoli_wide.avif?v=20261221p2') type('image/avif'),
+    url('/img/hero_xiaoli_wide.webp?v=20261221p2') type('image/webp')
+  );
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -6904,12 +6920,28 @@ li.categoryBar-list-item {
 }
 @media screen and (max-width: 768px), screen and (orientation: portrait) and (max-width: 1024px) {
   #web_bg {
-    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k_ultra') !important;
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=20261221p2') !important;
+    background-image: -webkit-image-set(
+      url('/img/hero_xiaoli_mobile.avif?v=20261221p2') type('image/avif'),
+      url('/img/hero_xiaoli_mobile.webp?v=20261221p2') type('image/webp')
+    ) !important;
+    background-image: image-set(
+      url('/img/hero_xiaoli_mobile.avif?v=20261221p2') type('image/avif'),
+      url('/img/hero_xiaoli_mobile.webp?v=20261221p2') type('image/webp')
+    ) !important;
     background-position: center top !important;
     background-size: cover !important;
   }
   #page-header.full_page.xiaoli-hero {
-    background-image: url('/img/hero_xiaoli_mobile.webp?v=4k_ultra');
+    background-image: url('/img/hero_xiaoli_mobile.webp?v=20261221p2');
+    background-image: -webkit-image-set(
+      url('/img/hero_xiaoli_mobile.avif?v=20261221p2') type('image/avif'),
+      url('/img/hero_xiaoli_mobile.webp?v=20261221p2') type('image/webp')
+    );
+    background-image: image-set(
+      url('/img/hero_xiaoli_mobile.avif?v=20261221p2') type('image/avif'),
+      url('/img/hero_xiaoli_mobile.webp?v=20261221p2') type('image/webp')
+    );
     background-position: center top;
     background-size: cover;
     background-attachment: scroll;

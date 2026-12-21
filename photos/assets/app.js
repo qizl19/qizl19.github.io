@@ -1,25 +1,348 @@
 (function () {
   "use strict";
 
-  const DATA = window.PORTFOLIO_DATA;
-  if (!DATA) {
-    console.error("PORTFOLIO_DATA missing");
-    return;
-  }
+  const ASSET_VER = "20261221p2";
+
+  const DATA = {
+    owner: { name: "Qzl" },
+    stats: null,
+    albums: [],
+    photos: [],
+    artworks: [],
+    art_insert_after: Object.create(null),
+    photo_notes: Object.create(null),
+    photo_note_ref: Object.create(null),
+    landmarks: [],
+    supplemental: Object.create(null),
+    sketch_maps: Object.create(null),
+    specimens: Object.create(null),
+    specimen_insert_after: Object.create(null),
+  };
 
   const PHOTO_BY_ID = Object.create(null);
-  DATA.photos.forEach(p => { PHOTO_BY_ID[p.id] = p; });
-
   const ART_BY_ID = Object.create(null);
-  DATA.artworks.forEach(a => { ART_BY_ID[a.id] = a; });
-
   const ALBUM_BY_SLUG = Object.create(null);
-  DATA.albums.forEach(a => { ALBUM_BY_SLUG[a.slug] = a; });
-
   const LANDMARK_BY_ID = Object.create(null);
-  DATA.landmarks.forEach(l => { LANDMARK_BY_ID[l.id] = l; });
+  let CHROMA = window.CHROMATIC_INDEX || Object.create(null);
 
-  const CHROMA = window.CHROMATIC_INDEX || Object.create(null);
+  const RETRY_DELAYS = [400, 1000, 2200];
+  const JSON_CACHE = new Map();
+  const SCRIPT_PROMISES = new Map();
+  const LOADED_CSS = new Set();
+  const LOADED_ALBUMS = new Set();
+  const ALBUM_PROMISES = new Map();
+  let manifestPromise = null;
+  let globeBundlePromise = null;
+  let miniGlobeDepsPromise = null;
+  let leafletPromise = null;
+  let landmarksPromise = null;
+  let chromaIndexPromise = null;
+  let chromaDataPromise = null;
+  let chromaticPhotosLoaded = false;
+
+  function withRetryQuery(url, attempt) {
+    if (!attempt) return url;
+    const sep = url.indexOf("?") > -1 ? "&" : "?";
+    return `${url}${sep}r=${attempt}`;
+  }
+
+  function fetchJsonWithRetry(url, retries = 3) {
+    if (JSON_CACHE.has(url)) return JSON_CACHE.get(url);
+    const run = (attempt) =>
+      fetch(withRetryQuery(url, attempt), { credentials: "same-origin" })
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch(err => {
+          if (attempt >= retries) {
+            JSON_CACHE.delete(url);
+            throw err;
+          }
+          const wait = RETRY_DELAYS[attempt] || 2200;
+          return new Promise(r => setTimeout(r, wait)).then(() => run(attempt + 1));
+        });
+    const p = run(0);
+    JSON_CACHE.set(url, p);
+    return p;
+  }
+
+  function loadScriptWithRetry(src, checkFn, retries = 3) {
+    if (checkFn && checkFn()) return Promise.resolve();
+    if (SCRIPT_PROMISES.has(src)) return SCRIPT_PROMISES.get(src);
+
+    const run = (attempt) =>
+      new Promise((resolve, reject) => {
+        if (checkFn && checkFn()) {
+          resolve();
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = withRetryQuery(src, attempt);
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          s.remove();
+          reject(new Error(`Script load failed: ${src}`));
+        };
+        document.head.appendChild(s);
+      }).catch(err => {
+        if (attempt >= retries) {
+          SCRIPT_PROMISES.delete(src);
+          throw err;
+        }
+        const wait = RETRY_DELAYS[attempt] || 2200;
+        return new Promise(r => setTimeout(r, wait)).then(() => run(attempt + 1));
+      });
+
+    const p = run(0);
+    SCRIPT_PROMISES.set(src, p);
+    return p;
+  }
+
+  function loadCssOnce(href) {
+    if (LOADED_CSS.has(href)) return;
+    LOADED_CSS.add(href);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function upsertPhoto(p, fullRecord) {
+    if (!p || !p.id) return;
+    const prev = PHOTO_BY_ID[p.id];
+    if (prev) {
+      if (fullRecord) {
+        Object.assign(prev, p);
+        prev._full = true;
+      }
+      return;
+    }
+    if (fullRecord) p._full = true;
+    PHOTO_BY_ID[p.id] = p;
+    DATA.photos.push(p);
+  }
+
+  function mergeAlbumPayload(slug, payload) {
+    if (!payload) return;
+    const alb = ALBUM_BY_SLUG[slug];
+    if (alb && payload.dossier) {
+      alb.dossier = payload.dossier;
+    }
+    if (Array.isArray(payload.photos)) {
+      payload.photos.forEach(p => upsertPhoto(p, true));
+    }
+    if (Array.isArray(payload.artworks)) {
+      payload.artworks.forEach(a => {
+        if (!a || !a.id || ART_BY_ID[a.id]) return;
+        ART_BY_ID[a.id] = a;
+        DATA.artworks.push(a);
+      });
+    }
+    if (payload.photo_notes) {
+      Object.assign(DATA.photo_notes, payload.photo_notes);
+    }
+    if (payload.photo_note_ref) {
+      Object.assign(DATA.photo_note_ref, payload.photo_note_ref);
+    }
+    if (payload.supplemental) {
+      Object.assign(DATA.supplemental, payload.supplemental);
+    }
+    if (payload.sketch_map) {
+      DATA.sketch_maps[slug] = payload.sketch_map;
+    }
+    if (payload.specimens) {
+      Object.assign(DATA.specimens, payload.specimens);
+    }
+    LOADED_ALBUMS.add(slug);
+  }
+
+  function isAlbumLoaded(slug) {
+    const alb = ALBUM_BY_SLUG[slug];
+    if (!alb) return false;
+    if (alb.status === "upcoming") return true;
+    if (LOADED_ALBUMS.has(slug)) return true;
+    return false;
+  }
+
+  function ensureManifestLoaded() {
+    if (manifestPromise) return manifestPromise;
+    if (window.PORTFOLIO_DATA && Array.isArray(window.PORTFOLIO_DATA.albums)) {
+      // Legacy fallback if monochrome bundle ever present
+      const legacy = window.PORTFOLIO_DATA;
+      DATA.owner = legacy.owner || DATA.owner;
+      DATA.albums = legacy.albums || [];
+      DATA.albums.forEach(a => { ALBUM_BY_SLUG[a.slug] = a; LOADED_ALBUMS.add(a.slug); });
+      (legacy.photos || []).forEach(p => upsertPhoto(p, true));
+      (legacy.artworks || []).forEach(a => { ART_BY_ID[a.id] = a; DATA.artworks.push(a); });
+      Object.assign(DATA.art_insert_after, legacy.art_insert_after || {});
+      Object.assign(DATA.photo_notes, legacy.photo_notes || {});
+      Object.assign(DATA.photo_note_ref, legacy.photo_note_ref || {});
+      Object.assign(DATA.supplemental, legacy.supplemental || {});
+      Object.assign(DATA.sketch_maps, legacy.sketch_maps || {});
+      Object.assign(DATA.specimens, legacy.specimens || {});
+      Object.assign(DATA.specimen_insert_after, legacy.specimen_insert_after || {});
+      (legacy.landmarks || []).forEach(l => { LANDMARK_BY_ID[l.id] = l; DATA.landmarks.push(l); });
+      manifestPromise = Promise.resolve(DATA);
+      return manifestPromise;
+    }
+    manifestPromise = fetchJsonWithRetry(`data/manifest.json?v=${ASSET_VER}`, 3).then(m => {
+      DATA.owner = m.owner || DATA.owner;
+      DATA.stats = m.stats || null;
+      DATA.albums = m.albums || [];
+      DATA.albums.forEach(a => { ALBUM_BY_SLUG[a.slug] = a; });
+      Object.assign(DATA.art_insert_after, m.art_insert_after || {});
+      Object.assign(DATA.specimen_insert_after, m.specimen_insert_after || {});
+      return DATA;
+    }).catch(err => {
+      manifestPromise = null;
+      throw err;
+    });
+    return manifestPromise;
+  }
+
+  function ensureAlbumLoaded(slug) {
+    if (!slug) return Promise.resolve();
+    if (LOADED_ALBUMS.has(slug)) return Promise.resolve();
+    const alb = ALBUM_BY_SLUG[slug];
+    if (alb && alb.status === "upcoming") {
+      LOADED_ALBUMS.add(slug);
+      return Promise.resolve();
+    }
+    if (ALBUM_PROMISES.has(slug)) return ALBUM_PROMISES.get(slug);
+
+    const p = fetchJsonWithRetry(`data/albums/${encodeURIComponent(slug)}.json?v=${ASSET_VER}`, 3)
+      .then(payload => {
+        if (payload && payload.is_collection && Array.isArray(payload.member_slugs)) {
+          if (alb && payload.dossier) alb.dossier = payload.dossier;
+          return Promise.all(payload.member_slugs.map(ms => ensureAlbumLoaded(ms))).then(() => {
+            LOADED_ALBUMS.add(slug);
+          });
+        }
+        mergeAlbumPayload(slug, payload);
+      })
+      .catch(err => {
+        ALBUM_PROMISES.delete(slug);
+        throw err;
+      });
+    ALBUM_PROMISES.set(slug, p);
+    return p;
+  }
+
+  function ensureMiniGlobeDeps() {
+    if (window.d3 && window.topojson && window.WORLD_LAND_TOPO) return Promise.resolve();
+    if (miniGlobeDepsPromise) return miniGlobeDepsPromise;
+    miniGlobeDepsPromise = Promise.all([
+      loadScriptWithRetry("assets/vendor/d3-array.min.js", () => !!(window.d3 && window.d3.extent)),
+      loadScriptWithRetry("assets/vendor/d3-geo.min.js", () => !!(window.d3 && window.d3.geoContains)),
+      loadScriptWithRetry("assets/vendor/topojson-client.min.js", () => !!window.topojson),
+      loadScriptWithRetry("assets/vendor/land-110m.js", () => !!window.WORLD_LAND_TOPO),
+    ]).catch(err => {
+      miniGlobeDepsPromise = null;
+      throw err;
+    });
+    return miniGlobeDepsPromise;
+  }
+
+  function ensureGlobeBundleLoaded() {
+    if (
+      typeof window.Globe === "function" &&
+      window.topojson &&
+      window.WORLD_LAND_TOPO &&
+      window.WORLD_COUNTRIES_TOPO &&
+      window.CHINA_PROVINCES_GEO
+    ) {
+      return Promise.resolve();
+    }
+    if (globeBundlePromise) return globeBundlePromise;
+    globeBundlePromise = Promise.all([
+      ensureMiniGlobeDeps(),
+      loadScriptWithRetry("assets/vendor/countries-110m.js", () => !!window.WORLD_COUNTRIES_TOPO),
+      loadScriptWithRetry("assets/vendor/china-provinces.js", () => !!window.CHINA_PROVINCES_GEO),
+      loadScriptWithRetry("assets/vendor/globe.gl.min.js", () => typeof window.Globe === "function"),
+    ]).catch(err => {
+      globeBundlePromise = null;
+      throw err;
+    });
+    return globeBundlePromise;
+  }
+
+  function ensureLeafletLoaded() {
+    loadCssOnce("assets/vendor/leaflet.css");
+    if (window.L) return Promise.resolve();
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = loadScriptWithRetry("assets/vendor/leaflet.js", () => !!window.L).catch(err => {
+      leafletPromise = null;
+      throw err;
+    });
+    return leafletPromise;
+  }
+
+  function ensureLandmarksLoaded() {
+    if (DATA.landmarks.length > 0) return Promise.resolve();
+    if (landmarksPromise) return landmarksPromise;
+    landmarksPromise = fetchJsonWithRetry(`data/landmarks.json?v=${ASSET_VER}`, 3)
+      .then(arr => {
+        if (Array.isArray(arr) && !DATA.landmarks.length) {
+          arr.forEach(l => {
+            LANDMARK_BY_ID[l.id] = l;
+            DATA.landmarks.push(l);
+          });
+        }
+      })
+      .catch(err => {
+        landmarksPromise = null;
+        throw err;
+      });
+    return landmarksPromise;
+  }
+
+  function ensureChromaticIndexLoaded() {
+    if (window.CHROMATIC_INDEX) {
+      CHROMA = window.CHROMATIC_INDEX;
+      return Promise.resolve();
+    }
+    if (chromaIndexPromise) return chromaIndexPromise;
+    chromaIndexPromise = loadScriptWithRetry(
+      `assets/chromatic_index.js?v=${ASSET_VER}`,
+      () => !!window.CHROMATIC_INDEX
+    ).then(() => {
+      CHROMA = window.CHROMATIC_INDEX || Object.create(null);
+    }).catch(err => {
+      chromaIndexPromise = null;
+      throw err;
+    });
+    return chromaIndexPromise;
+  }
+
+  function ensureChromaticDataLoaded() {
+    if (chromaticPhotosLoaded && window.CHROMATIC_INDEX) {
+      CHROMA = window.CHROMATIC_INDEX;
+      return Promise.resolve();
+    }
+    if (chromaDataPromise) return chromaDataPromise;
+    chromaDataPromise = Promise.all([
+      ensureChromaticIndexLoaded(),
+      fetchJsonWithRetry(`data/chromatic_photos.json?v=${ASSET_VER}`, 3).then(list => {
+        if (Array.isArray(list)) {
+          list.forEach(p => upsertPhoto(p, false));
+          chromaticPhotosLoaded = true;
+        }
+      }),
+    ]).catch(err => {
+      chromaDataPromise = null;
+      throw err;
+    });
+    return chromaDataPromise;
+  }
+
+  // Register root Service Worker even when landing directly on /photos/
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    }, { once: true });
+  }
 
   const state = {
     route: { view: "globe", slug: null },
@@ -42,15 +365,20 @@
     chromaticLimit: 72,
   };
 
-  // Resilient auto-retry for image bursts (prevents transient dropped tiles/thumbnails!)
+  // Resilient auto-retry for image bursts (400 / 1000 / 2200ms exponential backoff)
   window.__retryImg = function (img, fallbackSrc) {
+    if (!img || img.dataset.retrying === "1") return;
     const tries = Number(img.dataset.retries || "0");
     if (tries >= 3) return;
     img.dataset.retries = String(tries + 1);
-    const nextSrc = (tries === 1 && fallbackSrc) ? fallbackSrc : img.getAttribute("src").split("?")[0];
+    img.dataset.retrying = "1";
+    const baseSrc = img.dataset.origSrc || (img.getAttribute("src") || "").split("?")[0];
+    if (!img.dataset.origSrc && baseSrc) img.dataset.origSrc = baseSrc;
+    const nextSrc = (tries === 1 && fallbackSrc) ? fallbackSrc : baseSrc;
     setTimeout(() => {
-      img.src = nextSrc + "?r=" + (tries + 1);
-    }, 320 * (tries + 1));
+      img.dataset.retrying = "0";
+      img.src = withRetryQuery(nextSrc, tries + 1);
+    }, RETRY_DELAYS[tries] || 2200);
   };
 
   let heroGlobe = null;
@@ -999,6 +1327,31 @@
     }
   }
 
+  function showGlobeMountStatus(text, showRetry) {
+    const mount = document.getElementById("globeMount");
+    if (!mount) return;
+    let pill = mount.querySelector(".async-status-pill");
+    if (!text) {
+      if (pill) pill.remove();
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.className = "async-status-pill";
+      mount.appendChild(pill);
+    }
+    pill.innerHTML = showRetry
+      ? `<span>${esc(text)}</span><button type="button" class="async-retry-btn" data-retry-globe="1">点击重试</button>`
+      : `<span>${esc(text)}</span>`;
+    const btn = pill.querySelector("[data-retry-globe]");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        globeBundlePromise = null;
+        initHeroGlobe();
+      });
+    }
+  }
+
   function initHeroGlobe() {
     if (heroGlobe) {
       resizeHeroGlobe();
@@ -1006,7 +1359,20 @@
       return;
     }
     const mount = document.getElementById("globeMount");
-    if (!mount || typeof window.Globe !== "function") return;
+    if (!mount) return;
+    if (typeof window.Globe !== "function" || !window.topojson || !window.WORLD_COUNTRIES_TOPO || !window.CHINA_PROVINCES_GEO) {
+      showGlobeMountStatus("正在载入 3D 地球星图…", false);
+      ensureGlobeBundleLoaded()
+        .then(() => {
+          showGlobeMountStatus("", false);
+          if (state.route.view === "globe") initHeroGlobe();
+        })
+        .catch(() => {
+          showGlobeMountStatus("3D 星图加载受阻（下方城市入口仍可直达）", true);
+        });
+      return;
+    }
+    showGlobeMountStatus("", false);
 
     const pts = buildGlobePoints();
 
@@ -1152,6 +1518,9 @@
     }
     showHoverCard(album);
     focusGlobeOnAlbum(album, { mobile: false });
+    if (album && album.slug && album.status !== "upcoming" && album.type !== "COLLECTION") {
+      ensureAlbumLoaded(album.slug).catch(() => {});
+    }
   }
 
   function scheduleGlobeReset(delayMs) {
@@ -1812,6 +2181,9 @@
     }
 
     focusGlobeOnAlbum(alb, { mobile: true });
+    if (alb.slug && alb.status !== "upcoming" && alb.type !== "COLLECTION") {
+      ensureAlbumLoaded(alb.slug).catch(() => {});
+    }
   }
 
   function renderMobileGlobeDock(region) {
@@ -2013,7 +2385,7 @@
       html: `
         <div class="comic-pin-wrap ${extCls} ${isActive ? "is-active" : ""}" data-spot-pin="${esc(spot.id)}">
           <div class="comic-pin-card">
-            <img src="assets/stickers/${esc(spot.id)}.webp" alt="${esc(spot.name)}" />
+            <img src="assets/stickers/${esc(spot.id)}.webp" alt="${esc(spot.name)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
           </div>
           <span class="comic-pin-label">${esc(spot.num)} ${esc(shortName)}</span>
           <span class="comic-pin-tip"></span>
@@ -2033,7 +2405,7 @@
 
     const stripHtml = matchedPhotos.slice(0, 12).map(p => `
       <div class="ja-mini-ph" data-jump-photo="${esc(p.id)}" title="${esc(p.title)} · ${esc(p.cn)}">
-        <img src="${esc(p.thumb_rel || p.web_rel)}" alt="${esc(p.title)}" onerror="window.__retryImg(this, '${esc(p.web_rel)}')" />
+        <img src="${esc(p.thumb_rel || p.web_rel)}" alt="${esc(p.title)}" loading="lazy" decoding="async" onerror="window.__retryImg(this, '${esc(p.web_rel)}')" />
       </div>
     `).join("");
 
@@ -2053,7 +2425,7 @@
     `;
 
     detail.innerHTML = `
-      <img class="ja-spot-stamp" src="assets/stickers/${esc(spot.id)}.webp" alt="${esc(spot.name)}" />
+      <img class="ja-spot-stamp" src="assets/stickers/${esc(spot.id)}.webp" alt="${esc(spot.name)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
       <div>
         <div class="ja-spot-top">
           <div>
@@ -2151,7 +2523,7 @@
     box.classList.toggle("is-no-map", noMap);
     const needRebuildDom =
       journalLastSlug !== album.slug ||
-      (!noMap && !document.getElementById("albumJournalLeaflet")) ||
+      (!noMap && (!document.getElementById("albumJournalLeaflet") || (!journalMap && !!window.L))) ||
       (noMap && !document.getElementById("jaSpotDetail"));
     if (needRebuildDom) {
       if (journalMap) {
@@ -2170,7 +2542,7 @@
         const cnt = (s.photo_ids || []).filter(id => PHOTO_BY_ID[id]).length;
         return `
           <button type="button" class="spot-capsule ${isExt ? "is-extended" : ""} ${idx === 0 ? "is-active" : ""}" data-select-spot="${esc(s.id)}">
-            <img class="spot-cap-thumb" src="assets/stickers/${esc(s.id)}.webp" alt="${esc(s.name)}" />
+            <img class="spot-cap-thumb" src="assets/stickers/${esc(s.id)}.webp" alt="${esc(s.name)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
             <span>${esc(s.name)}</span>
             ${isExt ? `<span class="spot-cap-ext">城市志</span>` : `<span class="spot-cap-cnt">${cnt}</span>`}
           </button>
@@ -2207,6 +2579,21 @@
 
       // Initialize real zoomable Leaflet map with mouse-wheel zoom & comic watercolor stamp icons!
       const mapEl = !noMap ? document.getElementById("albumJournalLeaflet") : null;
+      if (mapEl && !window.L) {
+        mapEl.innerHTML = '<div class="async-view-loading"><span>正在按需载入手账交互地图…</span></div>';
+        const targetSlug = album.slug;
+        ensureLeafletLoaded()
+          .then(() => {
+            if (state.route.view === "album" && (state.route.slug === targetSlug || (!state.route.slug && targetSlug === DATA.albums[0].slug))) {
+              renderAlbumJournalAtlas(album);
+            }
+          })
+          .catch(() => {
+            if (mapEl) mapEl.innerHTML = '<div class="async-view-loading"><span>地图脚本加载受阻</span><button type="button" class="async-retry-btn" id="jaRetryLeaflet">重试加载地图</button></div>';
+            const rb = document.getElementById("jaRetryLeaflet");
+            if (rb) rb.addEventListener("click", () => { leafletPromise = null; renderAlbumJournalAtlas(album); });
+          });
+      }
       if (mapEl && window.L) {
         const isCoarseTouchOnly = Boolean(
           window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches
@@ -2651,6 +3038,7 @@
 
   function renderAlbumView(slug) {
     const album = ALBUM_BY_SLUG[slug] || DATA.albums[0];
+    if (!album) return;
     document.documentElement.setAttribute("data-culture", album.culture || "europe");
     document.documentElement.setAttribute("data-album-slug", album.slug || "");
     renderSidebar(album.slug, null);
@@ -2661,6 +3049,28 @@
     const inlineMapWrap = document.getElementById("albumInlineMapWrap");
     const mediumGroup = document.getElementById("mediumFilterGroup");
     const journalBox = document.getElementById("albumJournalBox");
+
+    if (!isAlbumLoaded(album.slug)) {
+      if (journalBox) journalBox.hidden = true;
+      toolbar.hidden = false;
+      inlineMapWrap.hidden = true;
+      content.hidden = false;
+      content.innerHTML = `<div class="async-view-loading"><span>正在载入「${esc(album.title_cn || album.title)}」影像与风物考据档案…</span></div>`;
+      const reqSlug = album.slug;
+      ensureAlbumLoaded(reqSlug)
+        .then(() => {
+          if (state.route.view === "album" && (state.route.slug === reqSlug || (!state.route.slug && reqSlug === DATA.albums[0].slug))) {
+            renderAlbumView(reqSlug);
+          }
+        })
+        .catch(() => {
+          if (state.route.view !== "album") return;
+          content.innerHTML = `<div class="async-view-loading"><span>专辑数据拉取受阻，请重试</span><button type="button" class="async-retry-btn" id="retryAlbumLoadBtn">重新加载</button></div>`;
+          const rb = document.getElementById("retryAlbumLoadBtn");
+          if (rb) rb.addEventListener("click", () => renderAlbumView(reqSlug));
+        });
+      return;
+    }
 
     if (album.status === "upcoming") {
       if (journalBox) journalBox.hidden = true;
@@ -2871,7 +3281,7 @@
     const hasNote = !!DATA.photo_notes[lm.id];
     return `
       <div class="map-pop">
-        <img src="${esc(lm.thumb)}" alt="${esc(lm.name)}" />
+        <img src="${esc(lm.thumb)}" alt="${esc(lm.name)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
         <div class="map-pop-body">
           <div class="map-pop-k">${esc(lm.date)} &middot; ${lm.lat.toFixed(4)}°N, ${lm.lon.toFixed(4)}°E</div>
           <div class="map-pop-t">${esc(lm.name)}</div>
@@ -2963,7 +3373,23 @@
     }
 
     const container = document.getElementById("albumInlineMap");
-    if (!container || !window.L) return;
+    if (!container) return;
+    if (!window.L || !DATA.landmarks.length) {
+      container.innerHTML = '<div class="async-view-loading"><span>正在按需载入实景地图引擎…</span></div>';
+      Promise.all([ensureLeafletLoaded(), ensureLandmarksLoaded()])
+        .then(() => {
+          container.innerHTML = "";
+          if (state.route.view === "album" && (state.albumMode === "map" || album.status === "upcoming")) {
+            renderInlineMapForAlbum(album);
+          }
+        })
+        .catch(() => {
+          container.innerHTML = '<div class="async-view-loading"><span>地图组件加载受阻</span><button type="button" class="async-retry-btn" id="retryInlineMapBtn">点击重试</button></div>';
+          const rb = document.getElementById("retryInlineMapBtn");
+          if (rb) rb.addEventListener("click", () => { leafletPromise = null; renderInlineMapForAlbum(album); });
+        });
+      return;
+    }
 
     if (!inlineMap) {
       inlineMap = window.L.map(container, { scrollWheelZoom: true });
@@ -3025,7 +3451,21 @@
     }
 
     const container = document.getElementById("worldLeafletMap");
-    if (!container || !window.L) return;
+    if (!container) return;
+    if (!window.L || !DATA.landmarks.length) {
+      container.innerHTML = '<div class="async-view-loading"><span>正在按需载入世界实景地图…</span></div>';
+      Promise.all([ensureLeafletLoaded(), ensureLandmarksLoaded()])
+        .then(() => {
+          container.innerHTML = "";
+          if (state.route.view === "map") renderWorldMapView(focusLandmarkId);
+        })
+        .catch(() => {
+          container.innerHTML = '<div class="async-view-loading"><span>地图引擎加载受阻</span><button type="button" class="async-retry-btn" id="retryWorldMapBtn">点击重试</button></div>';
+          const rb = document.getElementById("retryWorldMapBtn");
+          if (rb) rb.addEventListener("click", () => { leafletPromise = null; renderWorldMapView(focusLandmarkId); });
+        });
+      return;
+    }
 
     if (!worldMap) {
       worldMap = window.L.map(container, { scrollWheelZoom: true });
@@ -3085,6 +3525,14 @@
     stopAboutMiniGlobe();
     const canvas = document.getElementById("aboutMiniGlobe");
     if (!canvas) return;
+    if (!window.d3 || !window.topojson || !window.WORLD_LAND_TOPO) {
+      ensureMiniGlobeDeps()
+        .then(() => {
+          if (state.route.view === "about") startAboutMiniGlobe();
+        })
+        .catch(() => {});
+      return;
+    }
     const ctx = canvas.getContext("2d");
     const dots = computeLandDots();
 
@@ -3474,12 +3922,16 @@
     renderSidebar(null, "about");
     const stats = document.getElementById("aboutStatsGrid");
     if (stats) {
-      const supTotal = Object.values(DATA.supplemental).reduce((s, arr) => s + arr.length, 0);
+      const st = DATA.stats || {};
+      const photoTotal = st.total_photos || DATA.photos.length;
+      const artTotal = st.total_artworks || DATA.artworks.length;
+      const noteTotal = st.total_notes || Object.keys(DATA.photo_notes).length;
+      const supTotal = st.total_supplemental || Object.values(DATA.supplemental).reduce((s, arr) => s + arr.length, 0);
       const pubCities = DATA.albums.filter(a => a.status === "published" && a.type !== "COLLECTION").length;
-      const stickerTotal = Object.values(DATA.sketch_maps || {}).reduce((s, m) => s + (m.spots || []).length, 0);
+      const stickerTotal = st.total_spots || Object.values(DATA.sketch_maps || {}).reduce((s, m) => s + (m.spots || []).length, 0);
       stats.innerHTML = `
-        <div class="stat-box"><div class="stat-num">${DATA.photos.length} + ${DATA.artworks.length}</div><div class="stat-lbl">精修成片 + 穿插纸上变奏</div></div>
-        <div class="stat-box"><div class="stat-num">${Object.keys(DATA.photo_notes).length} / ${stickerTotal}</div><div class="stat-lbl">维基考据档案 / 手绘手账地标</div></div>
+        <div class="stat-box"><div class="stat-num">${photoTotal} + ${artTotal}</div><div class="stat-lbl">精修成片 + 穿插纸上变奏</div></div>
+        <div class="stat-box"><div class="stat-num">${noteTotal} / ${stickerTotal}</div><div class="stat-lbl">维基考据档案 / 手绘手账地标</div></div>
         <div class="stat-box"><div class="stat-num">${pubCities} 座专辑 · ${supTotal} 辅角</div><div class="stat-lbl">横跨欧亚十七城 + 苍穹暗房</div></div>
       `;
     }
@@ -3571,6 +4023,20 @@
     const gridEl = document.getElementById("chromaticGrid");
     if (!barEl || !gridEl) return;
 
+    if (!chromaticPhotosLoaded || !window.CHROMATIC_INDEX) {
+      gridEl.innerHTML = '<div class="async-view-loading"><span>正在按需载入全站 552 帧 OKLCh 色彩光谱索引…</span></div>';
+      ensureChromaticDataLoaded()
+        .then(() => {
+          if (state.route.view === "chromatic") renderChromaticView();
+        })
+        .catch(() => {
+          gridEl.innerHTML = '<div class="async-view-loading"><span>色彩索引加载受阻</span><button type="button" class="async-retry-btn" id="retryChromaBtn">点击重试</button></div>';
+          const rb = document.getElementById("retryChromaBtn");
+          if (rb) rb.addEventListener("click", () => { chromaDataPromise = null; renderChromaticView(); });
+        });
+      return;
+    }
+
     const reg = state.chromaticRegion || "all";
     const activeTag = state.chromaticTag || "vermilion";
 
@@ -3656,7 +4122,13 @@
   /* ==================== DEEP ENCYCLOPEDIC FIELD ARCHIVE DRAWER ==================== */
   function openDrawer(photoId) {
     const resolved = resolveNoteEntry(photoId);
-    if (!resolved) return;
+    if (!resolved) {
+      const p = PHOTO_BY_ID[photoId];
+      if (p && p.ch && !LOADED_ALBUMS.has(p.ch)) {
+        ensureAlbumLoaded(p.ch).then(() => openDrawer(photoId)).catch(() => {});
+      }
+      return;
+    }
     const { note, noteKey, isAssoc } = resolved;
     const photo = PHOTO_BY_ID[photoId] || PHOTO_BY_ID[noteKey];
 
@@ -3730,11 +4202,11 @@
 
     const heroVisualHtml = photo ? `
       <div class="dr-hero-thumb" id="drawerMainPhoto">
-        <img src="${esc(photo.web_rel)}" alt="${esc(photo.title)}" />
+        <img src="${esc(photo.web_rel)}" alt="${esc(photo.title)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
       </div>
     ` : (note.wiki_photo ? `
       <figure class="dr-wiki-photo-hero" id="drawerWikiPhoto">
-        <img src="${esc(note.wiki_photo.rel)}" alt="${esc(note.title)}" />
+        <img src="${esc(note.wiki_photo.rel)}" alt="${esc(note.title)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
         <figcaption class="dr-wiki-photo-credit">
           <span>百科实景参考 &middot; 摄影：</span>
           <a href="${esc(note.wiki_photo.desc_url)}" target="_blank" rel="noopener noreferrer">${esc(note.wiki_photo.artist)}（Wikimedia Commons）</a>
@@ -3744,7 +4216,7 @@
       </figure>
     ` : (note.sticker_rel ? `
       <div class="dr-sticker-hero">
-        <img src="${esc(note.sticker_rel)}" alt="${esc(note.title)}" />
+        <img src="${esc(note.sticker_rel)}" alt="${esc(note.title)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
         <span class="dr-sticker-cap">CITY ATLAS EXTENDED LANDMARK &middot; 城市延伸手账地标</span>
       </div>
     ` : ""));
@@ -3915,6 +4387,18 @@
     const archBtn = document.getElementById("lbArchiveBtn");
     const hasNote = item.photoId && !!resolveNoteEntry(item.photoId);
     archBtn.hidden = !hasNote;
+    if (!hasNote && item.photoId) {
+      const pRef = PHOTO_BY_ID[item.photoId];
+      if (pRef && pRef.ch && !LOADED_ALBUMS.has(pRef.ch)) {
+        const curId = item.photoId;
+        ensureAlbumLoaded(pRef.ch).then(() => {
+          const curItem = state.lbItems[state.lbIndex];
+          if (!document.getElementById("lightbox").hidden && curItem && curItem.photoId === curId && resolveNoteEntry(curId)) {
+            archBtn.hidden = false;
+          }
+        }).catch(() => {});
+      }
+    }
     archBtn.onclick = () => {
       closeLightbox();
       if (item.photoId) openDrawer(item.photoId);
@@ -3925,9 +4409,18 @@
       pcBtn.onclick = () => openPostcardStudio(item);
     }
 
-    // 5-Color Film Palette Swatch Strip inside Lightbox
+    // 5-Color Film Palette Swatch Strip inside Lightbox (loads chromatic_index.js on demand if needed)
     const swStrip = document.getElementById("lbSwatchStrip");
     if (swStrip) {
+      if (item.photoId && !window.CHROMATIC_INDEX) {
+        const curId = item.photoId;
+        ensureChromaticIndexLoaded().then(() => {
+          const curItem = state.lbItems[state.lbIndex];
+          if (!document.getElementById("lightbox").hidden && curItem && curItem.photoId === curId) {
+            renderLightboxItem();
+          }
+        }).catch(() => {});
+      }
       const ci = item.photoId ? CHROMA[item.photoId] : null;
       if (ci && ci.p && ci.p.length) {
         const primaryTag = (ci.t && ci.t[0]) || "spectrum";
@@ -4587,7 +5080,7 @@
 
     const btns = pcState.stickers.map(sp => `
       <button type="button" class="pc-sticker-btn ${pcState.stickerId === sp.id ? "is-active" : ""}" data-pc-sticker="${esc(sp.id)}" title="${esc(sp.name)}">
-        <img src="assets/stickers/${esc(sp.id)}.webp" alt="${esc(sp.name)}" />
+        <img src="assets/stickers/${esc(sp.id)}.webp" alt="${esc(sp.name)}" loading="lazy" decoding="async" onerror="window.__retryImg(this)" />
         <span>${esc(String(sp.name || "").split(/[·（(]/)[0].trim().slice(0, 6))}</span>
       </button>
     `).join("");
@@ -4637,6 +5130,23 @@
     if (modal) modal.hidden = false;
     syncModalClass();
     renderPostcardCanvas();
+    if (item.photoId && !window.CHROMATIC_INDEX) {
+      ensureChromaticIndexLoaded().then(() => {
+        if (modal && !modal.hidden && pcState.item === item) renderPostcardCanvas();
+      }).catch(() => {});
+    }
+    if (photo && photo.ch && !LOADED_ALBUMS.has(photo.ch)) {
+      ensureAlbumLoaded(photo.ch).then(() => {
+        if (modal && !modal.hidden && pcState.item === item) {
+          const stRefresh = findStickersForPhoto(PHOTO_BY_ID[photo.id] || photo);
+          pcState.spot = stRefresh.matched;
+          pcState.stickers = stRefresh.list;
+          pcState.stickerId = stRefresh.matched ? stRefresh.matched.id : "";
+          renderPostcardStickerRow();
+          renderPostcardCanvas();
+        }
+      }).catch(() => {});
+    }
   }
 
   function openPostcardByPhotoId(photoId) {
@@ -5174,8 +5684,27 @@
 
   /* ==================== BOOT ==================== */
   setTheme(readBlogSavedTheme(), false);
-  renderLandingList();
   initXiaoliCompanion();
   bindEvents();
-  applyRoute();
+
+  function bootApp() {
+    ensureManifestLoaded()
+      .then(() => {
+        renderLandingList();
+        applyRoute();
+      })
+      .catch(() => {
+        showGlobeMountStatus("目录清单加载失败，请检查网络后重试", false);
+        const mount = document.getElementById("globeMount");
+        if (mount) {
+          const pill = mount.querySelector(".async-status-pill");
+          if (pill) {
+            pill.innerHTML = '<span>目录清单加载失败</span><button type="button" class="async-retry-btn" id="retryBootBtn">重新加载</button>';
+            const rb = document.getElementById("retryBootBtn");
+            if (rb) rb.addEventListener("click", () => { manifestPromise = null; bootApp(); });
+          }
+        }
+      });
+  }
+  bootApp();
 })();

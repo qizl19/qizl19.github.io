@@ -3733,6 +3733,47 @@ html[data-theme="darkroom"] .blog-back-pill:hover {
 .globe-poly-tip.is-foot span { color: #67e8f9; font-size: 11px; }
 .globe-poly-tip.is-muted span { color: rgba(203, 213, 225, 0.8); font-size: 11px; }
 
+/* Async progressive loader badges (3D Globe / Album / Map / Chromatic) */
+.async-status-pill {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  pointer-events: auto;
+}
+.async-retry-btn {
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.async-view-loading {
+  padding: 3rem 1.2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
 /* Soft Butterfly-consistent card elevation while keeping museum neutral canvas */
 .album-meta-card,
 .journal-atlas-box,

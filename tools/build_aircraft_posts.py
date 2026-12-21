@@ -480,7 +480,7 @@ def pagination_side(post: dict, side: str) -> str:
     info_css = "prev_info" if side == "prev" else "next_info"
     label = "上一篇" if side == "prev" else "下一篇"
     cover_src = thumb_image_url(post["heroImage"])
-    return f'<div class="{css}"><a href="{post_url(post)}"><img class="{image_css}" src="{esc(cover_src)}" loading="lazy" decoding="async" onerror="onerror=null;src=\'/img/404.jpg\'" alt="cover"><div class="pagination-info"><div class="label">{label}</div><div class="{info_css}">{esc(post_title(post))}</div></div></a></div>'
+    return f'<div class="{css}"><a href="{post_url(post)}"><img class="{image_css}" src="{esc(cover_src)}" loading="lazy" decoding="async" onerror="window.__blogRetryImg(this,\'/img/404.jpg\')" alt="cover"><div class="pagination-info"><div class="label">{label}</div><div class="{info_css}">{esc(post_title(post))}</div></div></a></div>'
 
 
 def render_pagination(profile: dict, ordered: list[dict]) -> str:
@@ -571,19 +571,19 @@ def render_home_card(post: dict, index: int) -> str:
     tag_html = ""
     if post_tag(post):
         tag_html = f'<span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="{post_tag_url(post)}">{esc(post_tag(post))}</a></span>'
-    return f'<div class="recent-post-item"><div class="post_cover {side}"><a href="{post_url(post)}" title="{esc(title)}"><img class="post_bg" src="{esc(cover_src)}" {img_attrs} onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a></div><div class="recent-post-info"><a class="article-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="{post_category_url(post)}">{esc(post_category(post))}</a></span>{tag_html}</div><div class="content">{excerpt}</div></div></div>'
+    return f'<div class="recent-post-item"><div class="post_cover {side}"><a href="{post_url(post)}" title="{esc(title)}"><img class="post_bg" src="{esc(cover_src)}" {img_attrs} onerror="window.__blogRetryImg(this,\'/img/404.jpg\')" alt="{esc(title)}"></a></div><div class="recent-post-info"><a class="article-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="{post_category_url(post)}">{esc(post_category(post))}</a></span>{tag_html}</div><div class="content">{excerpt}</div></div></div>'
 
 
 def render_sort_item(post: dict) -> str:
     title = post_title(post)
     thumb_src = thumb_image_url(post["heroImage"])
-    return f'<div class="article-sort-item"><a class="article-sort-item-img" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" alt="{esc(title)}" onerror="this.onerror=null;this.src=\'/img/404.jpg\'"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div><a class="article-sort-item-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a></div></div>'
+    return f'<div class="article-sort-item"><a class="article-sort-item-img" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" alt="{esc(title)}" onerror="window.__blogRetryImg(this,\'/img/404.jpg\')"></a><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div><a class="article-sort-item-title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a></div></div>'
 
 
 def render_aside_item(post: dict) -> str:
     title = post_title(post)
     thumb_src = thumb_image_url(post["heroImage"])
-    return f'<div class="aside-list-item"><a class="thumbnail" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/img/404.jpg\'" alt="{esc(title)}"></a><div class="content"><a class="title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div></div>'
+    return f'<div class="aside-list-item"><a class="thumbnail" href="{post_url(post)}" title="{esc(title)}"><img src="{esc(thumb_src)}" loading="lazy" decoding="async" onerror="window.__blogRetryImg(this,\'/img/404.jpg\')" alt="{esc(title)}"></a><div class="content"><a class="title" href="{post_url(post)}" title="{esc(title)}">{esc(title)}</a><time datetime="{esc(post["date"])}T01:00:00.000Z" title="发表于 {esc(post["date"])} 09:00:00">{esc(post["date"])}</time></div></div>'
 
 
 def replace_block(text: str, marker: str, content: str, anchor: str) -> str:
@@ -969,8 +969,59 @@ LOCAL_FOOTER_BADGES_HTML = (
 )
 
 
-def sanitize_and_localize_html(text: str) -> str:
-    """Eliminate all runtime external CDN dependencies, duplicate Swipers, and blocking third-party scripts."""
+BLOG_ASSET_VER = "20261221p2"
+
+INLINE_IMG_RETRY_SCRIPT = (
+    '<script id="blog-img-retry">'
+    'window.__blogRetryImg=function(img,fb){'
+    'if(!img||img.getAttribute("data-retrying")==="1")return;'
+    'var n=parseInt(img.getAttribute("data-retry")||"0",10);'
+    'var base=img.getAttribute("data-orig-src")||img.getAttribute("src")||"";'
+    'if(!base||base.indexOf("data:")===0||(fb&&base===fb)){img.onerror=null;if(fb&&img.getAttribute("src")!==fb)img.src=fb;return;}'
+    'if(!img.getAttribute("data-orig-src"))img.setAttribute("data-orig-src",base);'
+    'if(n>=3){img.onerror=null;if(fb)img.src=fb;return;}'
+    'img.setAttribute("data-retry",String(n+1));img.setAttribute("data-retrying","1");'
+    'var d=[400,1000,2200];'
+    'setTimeout(function(){img.setAttribute("data-retrying","0");var sep=base.indexOf("?")>-1?"&":"?";img.src=base+sep+"r="+(n+1);},d[n]||2200);'
+    '};'
+    'if(!window.__blogGlobalImgRetryBound){window.__blogGlobalImgRetryBound=true;'
+    'window.addEventListener("error",function(e){var t=e&&e.target;if(t&&t.tagName==="IMG"&&!t.hasAttribute("onerror"))window.__blogRetryImg(t,"");},true);}'
+    '</script>'
+)
+
+
+def build_preloader_script(is_home: bool) -> str:
+    dwell_ms = 360 if is_home else 160
+    cap_ms = 1000 if is_home else 900
+    return (
+        "<script>var preloader = {\n"
+        "  _done: false,\n"
+        "  endLoading: () => {\n"
+        "    if (preloader._done) return;\n"
+        "    preloader._done = true;\n"
+        "    document.body.style.overflow = 'auto';\n"
+        "    var box = document.getElementById('loading-box');\n"
+        "    if (box) box.classList.add(\"loaded\");\n"
+        "  },\n"
+        "  initLoading: () => {\n"
+        "    preloader._done = false;\n"
+        "    document.body.style.overflow = '';\n"
+        "    var box = document.getElementById('loading-box');\n"
+        "    if (box) box.classList.remove(\"loaded\");\n"
+        "  }\n"
+        "};\n"
+        "(function () {\n"
+        "  if (location.search.indexOf('preview_loader=1') !== -1) return;\n"
+        f"  var finish = function () {{ setTimeout(preloader.endLoading, {dwell_ms}); }};\n"
+        "  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finish, { once: true });\n"
+        "  else finish();\n"
+        f"  setTimeout(preloader.endLoading, {cap_ms});\n"
+        "})();</script>"
+    )
+
+
+def sanitize_and_localize_html(text: str, is_home: bool = False, is_post: bool = False) -> str:
+    """Eliminate all runtime external CDN dependencies, add resilient image retry, fast DOMContentLoaded preloader, and defer non-critical scripts."""
     # 1. Remove obsolete preconnect hints
     text = re.sub(r'<link[^>]+rel="preconnect"[^>]+(?:cdn\.jsdelivr\.net|busuanzi\.ibruce\.info)[^>]*/?>', "", text, flags=re.I)
 
@@ -1048,6 +1099,75 @@ def sanitize_and_localize_html(text: str) -> str:
         "https://cdn.jsdelivr.net/gh/qizl19/Typora_PicGo/dbb44aed2e738bd4c1841401ad8b87d6277ff95d-16473576156451.webp",
         OLD_HERO,
     )
+
+    # 8. Inject early inline image auto-retry helper in <head> (runs before any <img> fails)
+    text = re.sub(r'<script id="blog-img-retry">.*?</script>', "", text, flags=re.S)
+    if "</head>" in text:
+        text = text.replace("</head>", INLINE_IMG_RETRY_SCRIPT + "</head>", 1)
+
+    # 9. Replace one-shot onerror 404 fallbacks with 3x exponential-backoff retry helper
+    text = re.sub(
+        r'''onerror="(?:this\.)?onerror=null;(?:this\.)?src=['"](/img/(?:404\.jpg|friend_404\.gif))['"]"''',
+        r'''onerror="window.__blogRetryImg(this,'\1')"''',
+        text,
+    )
+
+    # 10. Ensure sidebar 6 photo thumbnails use loading="lazy" decoding="async" + auto-retry
+    text = re.sub(
+        r'(<figure class="photo-slide"[^>]*><img\s+src="/photos/assets/thumb/[^"]+"[^>]*?)(?:\s+loading="lazy")?(?:\s+decoding="async")?(?:\s+onerror="[^"]*")?(\s*/?>)',
+        r'\1 loading="lazy" decoding="async" onerror="window.__blogRetryImg&&window.__blogRetryImg(this)"\2',
+        text,
+    )
+
+    # 11. Upgrade Bagua preloader trigger to DOMContentLoaded-based fast reveal (no 3.2s window.load lock!)
+    text = re.sub(
+        r"<script>var preloader = \{.*?</script>",
+        lambda _: build_preloader_script(is_home=is_home),
+        text,
+        count=1,
+        flags=re.S,
+    )
+
+    # 12. Cache-bust /css/index.css, /js/utils.js, /lib/history/main.js & switch hero preload to AVIF-only
+    text = re.sub(r'href="/css/index\.css(?:\?v=[^"]*)?"', f'href="/css/index.css?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(r'src="/js/utils\.js(?:\?v=[^"]*)?"', f'src="/js/utils.js?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(r'src="/lib/history/main\.js(?:\?v=[^"]*)?"', f'src="/lib/history/main.js?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(
+        r'<link rel="preload" as="image"(?:\s+type="image/avif")? href="/img/hero_xiaoli_(wide|mobile)\.(?:webp|avif)(?:\?v=[^"]*)?"([^>]*)>',
+        rf'<link rel="preload" as="image" type="image/avif" href="/img/hero_xiaoli_\1.avif?v={BLOG_ASSET_VER}"\2>',
+        text,
+    )
+
+    # 13. Remove synchronous /js/tw_cn.js (loaded lazily on click via /js/utils.js)
+    text = re.sub(r'<script[^>]+src="/js/tw_cn\.js(?:\?[^"]*)?"[^>]*></script>', "", text)
+
+    # 14. Fancybox: remove completely on non-post pages (homepage/categories/archives/tags); keep deferred on post pages
+    if not is_post:
+        text = re.sub(r'<link[^>]+href="/lib/fancybox/fancybox\.css[^"]*"[^>]*>', "", text)
+        text = re.sub(r'<script[^>]+src="/lib/fancybox/fancybox\.umd\.js[^"]*"[^>]*></script>', "", text)
+    else:
+        text = re.sub(
+            r'<script(?![^>]*\bdefer\b)([^>]+src="/lib/fancybox/fancybox\.umd\.js[^"]*"[^>]*)></script>',
+            r"<script defer\1></script>",
+            text,
+        )
+
+    # 15. Add defer to non-blocking core scripts (maintaining strict document execution order before DOMContentLoaded)
+    for defer_src in (
+        "/js/utils.js",
+        "/js/main.js",
+        "/lib/snackbar/snackbar.min.js",
+        "/js/search/local-search.js",
+        "/js/timing.js",
+        "/js/grayscale.js",
+    ):
+        esc_src = re.escape(defer_src)
+        text = re.sub(
+            rf'<script(?![^>]*\bdefer\b)([^>]+src="{esc_src}(?:\?[^"]*)?"[^>]*)></script>',
+            r"<script defer\1></script>",
+            text,
+        )
+
     return text
 
 
@@ -1081,11 +1201,15 @@ def update_global_shell(
     category_item = '<li class="categoryBar-list-item"><a class="categoryBar-list-link" href="/aircraft/">飞机资料库</a><span class="categoryBar-list-count">4</span></li>'
     recent_prefix = '<div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list">'
     for path in root.rglob("*.html"):
-        if ".git" in path.parts or "tmp" in path.parts or "aircraft" in path.parts or "data" in path.parts or "photos" in path.parts or "lib" in path.parts:
+        if any(skip in path.parts for skip in (".git", "tmp", "aircraft", "data", "photos", "lib", "reports", "node_modules", "gallery")):
             continue
         text = path.read_text(encoding="utf-8")
         text = remove_legacy_gitcalendar(text)
-        text = sanitize_and_localize_html(text)
+        text = sanitize_and_localize_html(
+            text,
+            is_home=(path == root / "index.html"),
+            is_post=(path.parent == root / "p"),
+        )
         text = text.replace(menu_item, "").replace(category_item, "")
         text = re.sub(
             r'<div class="headline">文章</div><div class="length-num">\d+</div>',
