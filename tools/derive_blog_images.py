@@ -1,17 +1,15 @@
 """
-Stage 1 (P0) Non-Destructive Responsive WebP Image Tier Generator for D:\qizl19.github.io.
+Non-Destructive Responsive WebP Image Tier Generator for D:\\qizl19.github.io.
 NEVER modifies or deletes any original image file!
 Creates:
-  1. *-card.webp  (<=1200px, q=85) for every post heroImage (homepage cards)
+  1. *-card.webp  (<=1200px, q=85) for every post heroImage (homepage cards & post headers)
   2. *-thumb.webp (<=420px,  q=82) for every post heroImage (archives/categories/tags/aside)
-  3. *-web.webp   (<=1800px, q=85) for article body photos & model posters > 450 KB
-  4. /img/topimg.webp (<=2000px, q=84) replacing 3.86 MB /img/topimg.jpg
-  5. /img/web_bg.webp (<=1920px, q=84) localizing images.alphacoders.com/986/986566.jpg
+  3. *-web.webp   (100% ORIGINAL pixel resolution, q=82, method=6) for ALL article body
+     JPG/PNG photos & model posters whenever WebP is smaller than the original!
 """
 from __future__ import annotations
 
 import json
-import urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -19,20 +17,32 @@ ROOT = Path(r"D:\qizl19.github.io")
 OLD_HERO_LOCAL = "/p/ed3590dd/dbb44aed2e738bd4c1841401ad8b87d6277ff95d.webp"
 
 
-def make_variant(src: Path, dst: Path, max_dim: int, quality: int, method: int = 5) -> bool:
+def make_variant(src: Path, dst: Path, max_dim: int | None, quality: int, method: int = 5, force: bool = False) -> bool:
     if not src.is_file():
         return False
-    if dst.is_file() and dst.stat().st_mtime >= src.stat().st_mtime and dst.stat().st_size > 1000:
+    if not force and dst.is_file() and dst.stat().st_mtime >= src.stat().st_mtime and dst.stat().st_size > 1000:
         return False
     with Image.open(src) as im:
         im = ImageOps.exif_transpose(im)
-        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+        if has_alpha:
             im = im.convert("RGBA")
         else:
             im = im.convert("RGB")
-        im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        if max_dim is not None:
+            im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
         dst.parent.mkdir(parents=True, exist_ok=True)
-        im.save(dst, "WEBP", quality=quality, method=method)
+        # For same-resolution PNG schematics/diagrams, try lossless too and pick smaller
+        if max_dim is None and src.suffix.lower() == ".png":
+            tmp_lossless = dst.with_suffix(".lossless.tmp.webp")
+            im.save(dst, "WEBP", quality=quality, method=method)
+            im.save(tmp_lossless, "WEBP", lossless=True, method=6)
+            if tmp_lossless.stat().st_size < dst.stat().st_size:
+                tmp_lossless.replace(dst)
+            else:
+                tmp_lossless.unlink()
+        else:
+            im.save(dst, "WEBP", quality=quality, method=method)
     return True
 
 
@@ -66,7 +76,7 @@ def main() -> None:
             if fig.get("src"):
                 body_urls.add(fig["src"])
 
-    # Also include /p/ed3590dd/ & /images/欧洲直升机/ large images
+    # Also include /p/ed3590dd/ & /images/欧洲直升机/ body images
     for d in (ROOT / "p" / "ed3590dd", ROOT / "images" / "欧洲直升机"):
         if d.is_dir():
             for f in d.iterdir():
@@ -74,10 +84,9 @@ def main() -> None:
                     if not f.stem.endswith(("-card", "-thumb", "-web")):
                         body_urls.add("/" + f.relative_to(ROOT).as_posix())
 
-    cards_made = thumbs_made = webs_made = 0
-    saved_card_bytes = 0
-    orig_hero_bytes = 0
-    card_bytes = 0
+    cards_made = thumbs_made = webs_made = webs_skipped_larger = 0
+    orig_hero_bytes = card_bytes = 0
+    orig_body_bytes = web_body_bytes = 0
 
     for u in sorted(hero_urls):
         src, card_dst = variant_path(u, "card")
@@ -92,22 +101,47 @@ def main() -> None:
         orig_hero_bytes += src.stat().st_size
         card_bytes += card_dst.stat().st_size
 
+    # Phase 3 (P1-5): Convert ALL body JPG/PNG images at 100% ORIGINAL pixel resolution (max_dim=None).
+    # Force-refresh previously downscaled LEAP engine images (p/13fe59c2) to full original resolution.
     for u in sorted(body_urls):
         src, web_dst = variant_path(u, "web")
         if not src.is_file():
             continue
-        if src.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+        if src.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
             continue
-        if src.stat().st_size > 450 * 1024:
-            if make_variant(src, web_dst, 1800, 85, method=5):
-                webs_made += 1
+        force_full_res = False
+        if web_dst.is_file():
+            try:
+                with Image.open(src) as s_im, Image.open(web_dst) as w_im:
+                    s_sz = ImageOps.exif_transpose(s_im).size
+                    if s_sz != w_im.size and u.startswith("/p/13fe59c2/"):
+                        force_full_res = True
+            except Exception:
+                pass
+        if not web_dst.is_file() or force_full_res:
+            if make_variant(src, web_dst, max_dim=None, quality=82, method=6, force=force_full_res):
+                # Only keep -web.webp if strictly smaller than original (at least 5% savings)
+                if web_dst.stat().st_size >= int(src.stat().st_size * 0.95):
+                    web_dst.unlink()
+                    webs_skipped_larger += 1
+                else:
+                    webs_made += 1
+        if web_dst.is_file():
+            orig_body_bytes += src.stat().st_size
+            web_body_bytes += web_dst.stat().st_size
 
-    # Legacy topimg.jpg & web_bg.webp have been superseded by 4K/2K AVIF+WebP Xiaoli heroes
-    # (/img/hero_xiaoli_wide.{avif,webp} & /img/hero_xiaoli_mobile.{avif,webp}).
+    # Also ensure same-resolution /p/eacebbb9/y20-000.webp exists for CSS category/random card backgrounds
+    y20_src = ROOT / "p" / "eacebbb9" / "y20-000.jpg"
+    y20_webp = ROOT / "p" / "eacebbb9" / "y20-000.webp"
+    if y20_src.is_file() and not y20_webp.is_file():
+        make_variant(y20_src, y20_webp, max_dim=None, quality=82, method=6)
 
     print(
-        f"Derived blog WebP tiers: +{cards_made} cards, +{thumbs_made} thumbs, +{webs_made} web-body | "
-        f"67 hero originals = {orig_hero_bytes/1048576:.2f} MB -> card WebPs = {card_bytes/1048576:.2f} MB"
+        f"Derived blog WebP tiers: +{cards_made} cards, +{thumbs_made} thumbs, "
+        f"+{webs_made} full-res web-body (skipped {webs_skipped_larger} where original smaller)\n"
+        f"  Hero originals = {orig_hero_bytes/1048576:.2f} MB -> card WebPs = {card_bytes/1048576:.2f} MB\n"
+        f"  Body originals (covered by -web.webp) = {orig_body_bytes/1048576:.2f} MB -> -web.webp = {web_body_bytes/1048576:.2f} MB "
+        f"(saved {(orig_body_bytes - web_body_bytes)/1048576:.2f} MB)"
     )
 
 

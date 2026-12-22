@@ -40,9 +40,10 @@
     observer.observe(widget);
   }
 
-  function loadClassicScript(url, globalName) {
+  function loadClassicScript(url, globalName, retryKey) {
     if (globalThis[globalName]) return Promise.resolve(globalThis[globalName]);
-    const existing = document.querySelector(`script[data-aircraft-library="${globalName}"]`);
+    const key = retryKey || globalName;
+    const existing = document.querySelector(`script[data-aircraft-library="${key}"]`);
     if (existing) {
       return new Promise((resolve, reject) => {
         existing.addEventListener("load", () => resolve(globalThis[globalName]), { once: true });
@@ -53,11 +54,27 @@
       const script = document.createElement("script");
       script.src = url;
       script.async = true;
-      script.dataset.aircraftLibrary = globalName;
-      script.addEventListener("load", () => resolve(globalThis[globalName]), { once: true });
-      script.addEventListener("error", () => reject(new Error(`${globalName} load failed`)), { once: true });
+      script.dataset.aircraftLibrary = key;
+      script.addEventListener("load", () => {
+        if (globalThis[globalName]) resolve(globalThis[globalName]);
+        else {
+          script.remove();
+          reject(new Error(`${globalName} global missing after load`));
+        }
+      }, { once: true });
+      script.addEventListener("error", () => {
+        script.remove();
+        reject(new Error(`${globalName} load failed`));
+      }, { once: true });
       document.head.append(script);
     });
+  }
+
+  function loadLocalThenCdnClassic(localUrl, cdnUrl, globalName) {
+    const sep = localUrl.includes("?") ? "&" : "?";
+    return loadClassicScript(localUrl, globalName, `${globalName}-local`)
+      .catch(() => loadClassicScript(`${localUrl}${sep}r=1`, globalName, `${globalName}-local-r1`))
+      .catch(() => loadClassicScript(cdnUrl, globalName, `${globalName}-cdn`));
   }
 
   function loadModuleScript(url, key) {
@@ -67,7 +84,10 @@
       script.src = url;
       script.dataset.aircraftLibrary = key;
       script.addEventListener("load", () => resolve(), { once: true });
-      script.addEventListener("error", () => reject(new Error(`${key} load failed`)), { once: true });
+      script.addEventListener("error", () => {
+        script.remove();
+        reject(new Error(`${key} load failed`));
+      }, { once: true });
       document.head.append(script);
     });
   }
@@ -76,6 +96,7 @@
     if (customElements.get("model-viewer")) return Promise.resolve();
     if (!modelViewerPromise) {
       modelViewerPromise = loadModuleScript(MODEL_VIEWER_LOCAL_URL, "model-viewer")
+        .catch(() => loadModuleScript(`${MODEL_VIEWER_LOCAL_URL}?r=1`, "model-viewer-r1"))
         .catch(() => loadModuleScript(MODEL_VIEWER_URL, "model-viewer-fallback"))
         .then(() => customElements.whenDefined("model-viewer"));
     }
@@ -197,7 +218,7 @@
     widget.dataset.widgetInitialized = "true";
     observeOnce(widget, async () => {
       try {
-        chartPromise ||= loadClassicScript(CHART_LOCAL_URL, "Chart").catch(() => loadClassicScript(CHART_URL, "Chart"));
+        chartPromise ||= loadLocalThenCdnClassic(CHART_LOCAL_URL, CHART_URL, "Chart");
         const Chart = await chartPromise;
         const payload = JSON.parse(widget.dataset.chart);
         const canvas = widget.querySelector("canvas");
@@ -233,9 +254,17 @@
   function initMermaid(widget) {
     if (widget.dataset.widgetInitialized === "true") return;
     widget.dataset.widgetInitialized = "true";
+    const preOutput = widget.querySelector(".aircraft-mermaid-output");
+    if (preOutput && preOutput.querySelector("svg")) {
+      widget.classList.add("is-rendered");
+      setStatus(widget, "工程关系图已在构建期预渲染为静态 SVG（零脚本开销）；下方文字链路作为无障碍后备内容保留。");
+      return;
+    }
     observeOnce(widget, async () => {
       try {
-        mermaidPromise ||= loadClassicScript(MERMAID_LOCAL_URL, "mermaid").catch(() => import(MERMAID_URL).then((module) => module.default));
+        mermaidPromise ||= loadClassicScript(MERMAID_LOCAL_URL, "mermaid", "mermaid-local")
+          .catch(() => loadClassicScript(`${MERMAID_LOCAL_URL}?r=1`, "mermaid", "mermaid-local-r1"))
+          .catch(() => import(MERMAID_URL).then((module) => module.default));
         const mermaid = await mermaidPromise;
         mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
         const source = widget.querySelector(".aircraft-mermaid-source")?.textContent || "";

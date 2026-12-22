@@ -9,42 +9,14 @@
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("vendor/CormorantGaramond-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("vendor/CormorantGaramond-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("vendor/CormorantGaramond-700-normal.woff2") format("woff2");
-  font-weight: 700;
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("vendor/CormorantGaramond-500-italic.woff2") format("woff2");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("vendor/CormorantGaramond-600-italic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("vendor/CormorantGaramond-700-italic.woff2") format("woff2");
-  font-weight: 700;
+  font-weight: 500 700;
   font-style: italic;
   font-display: swap;
 }
@@ -3406,12 +3378,17 @@ html[data-theme="darkroom"] .xiaoli-bubble {
   display: block;
   width: 108px;
   height: 117px;
-  background-image: url("vendor/xiaoli_spritesheet_celadon.webp?v=20261219d");
+  background-image: url("vendor/xiaoli_globe_cutout.webp");
   background-repeat: no-repeat;
-  background-size: 864px 1287px; /* 8 cols x 11 rows of 108x117 (exact 192:208 ratio) */
-  background-position: 0px 0px;
+  background-size: contain;
+  background-position: center center;
   filter: drop-shadow(0 7px 14px rgba(15, 23, 42, 0.18));
   transition: transform 0.2s ease, filter 0.2s ease;
+}
+.xiaoli-sprite.is-sprite-ready {
+  background-image: url("vendor/xiaoli_spritesheet_celadon.webp?v=20261219d");
+  background-size: 864px 1287px; /* 8 cols x 11 rows of 108x117 (exact 192:208 ratio) */
+  background-position: 0px 0px;
 }
 .xiaoli-companion.is-dragging .xiaoli-sprite {
   transform: translateY(-6px) rotate(-2deg);
@@ -3891,6 +3868,10 @@ html[data-theme="darkroom"] .art-poem-box {
   .xiaoli-sprite {
     width: 68px;
     height: 74px;
+    background-size: contain;
+    background-position: center center;
+  }
+  .xiaoli-sprite.is-sprite-ready {
     background-size: 544px 814px; /* 8x11 of 68x74 */
   }
   .xiaoli-bubble {
@@ -5382,4 +5363,67 @@ html[data-album-slug="cosmos"] .mtb-menu-btn {
   }
   .pc-sticker-row::-webkit-scrollbar { display: none; }
   .pc-sticker-btn { flex: 0 0 auto; }
+}
+
+/* ==================== PHASE 3: 2D GLOBE PLACEHOLDER & TOUCH GPU RELIEF ==================== */
+.globe-2d-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.32s ease;
+}
+.globe-2d-placeholder.is-fading {
+  opacity: 0;
+}
+#lbImg.is-hd-loading {
+  filter: saturate(0.98);
+  transition: filter 0.2s ease;
+}
+@media (hover: none) {
+  .mobile-globe-dock,
+  .xiaoli-bubble,
+  .globe-style-switcher,
+  .mobile-topbar,
+  .xiaoli-top-btn,
+  .xiaoli-wake-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .mobile-globe-dock {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .globe-view[data-globe-style="relief"] .mobile-globe-dock,
+  .globe-view[data-globe-style="night"] .mobile-globe-dock,
+  html[data-theme="darkroom"] .mobile-globe-dock {
+    background: rgba(13, 18, 32, 0.94);
+  }
+  .globe-style-switcher {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .globe-view[data-globe-style="relief"] .globe-style-switcher,
+  .globe-view[data-globe-style="night"] .globe-style-switcher,
+  html[data-theme="darkroom"] .globe-style-switcher {
+    background: rgba(13, 18, 32, 0.94);
+  }
+  .xiaoli-bubble {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .xiaoli-companion[data-globe-style="relief"] .xiaoli-bubble,
+  .xiaoli-companion[data-globe-style="night"] .xiaoli-bubble,
+  html[data-theme="darkroom"] .xiaoli-bubble,
+  html[data-album-slug="cosmos"] .xiaoli-bubble {
+    background: rgba(13, 18, 32, 0.95);
+  }
+  .mobile-topbar {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  html[data-culture="china"] .mobile-topbar {
+    background: rgba(250, 247, 240, 0.96);
+  }
+  html[data-theme="darkroom"] .mobile-topbar {
+    background: rgba(12, 13, 17, 0.96);
+  }
 }

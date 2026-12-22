@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VER = "20261221p2";
+  const ASSET_VER = "20261222p3";
 
   const DATA = {
     owner: { name: "Qzl" },
@@ -79,8 +79,15 @@
         }
         const s = document.createElement("script");
         s.src = withRetryQuery(src, attempt);
-        s.async = true;
-        s.onload = () => resolve();
+        s.async = false;
+        s.onload = () => {
+          if (checkFn && !checkFn()) {
+            s.remove();
+            reject(new Error(`Script global check failed: ${src}`));
+            return;
+          }
+          resolve();
+        };
         s.onerror = () => {
           s.remove();
           reject(new Error(`Script load failed: ${src}`));
@@ -231,11 +238,14 @@
   }
 
   function ensureMiniGlobeDeps() {
-    if (window.d3 && window.topojson && window.WORLD_LAND_TOPO) return Promise.resolve();
+    if (window.d3 && window.d3.extent && window.d3.geoContains && window.topojson && window.WORLD_LAND_TOPO) {
+      return Promise.resolve();
+    }
     if (miniGlobeDepsPromise) return miniGlobeDepsPromise;
+    const d3Seq = loadScriptWithRetry("assets/vendor/d3-array.min.js", () => !!(window.d3 && window.d3.extent))
+      .then(() => loadScriptWithRetry("assets/vendor/d3-geo.min.js", () => !!(window.d3 && window.d3.geoContains)));
     miniGlobeDepsPromise = Promise.all([
-      loadScriptWithRetry("assets/vendor/d3-array.min.js", () => !!(window.d3 && window.d3.extent)),
-      loadScriptWithRetry("assets/vendor/d3-geo.min.js", () => !!(window.d3 && window.d3.geoContains)),
+      d3Seq,
       loadScriptWithRetry("assets/vendor/topojson-client.min.js", () => !!window.topojson),
       loadScriptWithRetry("assets/vendor/land-110m.js", () => !!window.WORLD_LAND_TOPO),
     ]).catch(err => {
@@ -1352,9 +1362,93 @@
     }
   }
 
+  let hero2dAnimId = null;
+  let hero2dCanvas = null;
+
+  function stopHero2DPlaceholder() {
+    if (hero2dAnimId) {
+      cancelAnimationFrame(hero2dAnimId);
+      hero2dAnimId = null;
+    }
+    if (hero2dCanvas) {
+      const c = hero2dCanvas;
+      hero2dCanvas = null;
+      c.classList.add("is-fading");
+      setTimeout(() => { if (c.parentNode) c.remove(); }, 340);
+    }
+  }
+
+  function startHero2DPlaceholder(mount) {
+    if (heroGlobeReady || !mount || hero2dCanvas) return;
+    if (!window.d3 || !window.topojson || !window.WORLD_LAND_TOPO) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "globe-2d-placeholder";
+    canvas.setAttribute("aria-hidden", "true");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vw = window.innerWidth || 390;
+    const vh = window.innerHeight || 844;
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    mount.appendChild(canvas);
+    hero2dCanvas = canvas;
+
+    const ctx = canvas.getContext("2d");
+    const dots = computeLandDots();
+    const isMob = vw <= 820;
+    const R = Math.min(vw, vh) * (isMob ? 0.34 : 0.32) * dpr;
+    const cx = (vw * 0.5) * dpr;
+    const cy = (vh * (isMob ? 0.42 : 0.50)) * dpr;
+    let rotY = -1.1;
+    const tiltX = 0.55;
+
+    function drawFrame() {
+      if (!hero2dCanvas || heroGlobeReady || state.route.view !== "globe") {
+        stopHero2DPlaceholder();
+        return;
+      }
+      rotY += 0.0042;
+      const isDark = state.theme === "darkroom" || state.globeStyle === "night" || state.globeStyle === "relief";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const grad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.1, cx, cy, R);
+      if (isDark) {
+        grad.addColorStop(0, "rgba(38,48,68,0.58)");
+        grad.addColorStop(1, "rgba(15,20,32,0.86)");
+      } else {
+        grad.addColorStop(0, "rgba(255,255,255,0.92)");
+        grad.addColorStop(1, "rgba(226,232,240,0.72)");
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+      for (let i = 0; i < dots.length; i++) {
+        const [x, y, z] = dots[i];
+        const x1 = x * cosY + z * sinY;
+        const z1 = -x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        if (z2 <= 0) continue;
+        const px = cx + x1 * R;
+        const py = cy - y2 * R;
+        const alpha = 0.15 + z2 * 0.5;
+        ctx.fillStyle = isDark ? `rgba(180,196,220,${alpha.toFixed(2)})` : `rgba(55,65,81,${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, (1.1 + z2 * 0.85) * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      hero2dAnimId = requestAnimationFrame(drawFrame);
+    }
+    drawFrame();
+  }
+
   function initHeroGlobe() {
     if (heroGlobe) {
       resizeHeroGlobe();
+      if (typeof heroGlobe.resumeAnimation === "function") heroGlobe.resumeAnimation();
       if (heroGlobe.controls) heroGlobe.controls().autoRotate = true;
       return;
     }
@@ -1362,6 +1456,11 @@
     if (!mount) return;
     if (typeof window.Globe !== "function" || !window.topojson || !window.WORLD_COUNTRIES_TOPO || !window.CHINA_PROVINCES_GEO) {
       showGlobeMountStatus("正在载入 3D 地球星图…", false);
+      ensureMiniGlobeDeps()
+        .then(() => {
+          if (!heroGlobeReady && state.route.view === "globe") startHero2DPlaceholder(mount);
+        })
+        .catch(() => {});
       ensureGlobeBundleLoaded()
         .then(() => {
           showGlobeMountStatus("", false);
@@ -1373,6 +1472,7 @@
       return;
     }
     showGlobeMountStatus("", false);
+    stopHero2DPlaceholder();
 
     const pts = buildGlobePoints();
 
@@ -1401,6 +1501,12 @@
       .arcDashGap("dashGap")
       .arcDashAnimateTime("animateTime");
 
+    if (typeof heroGlobe.renderer === "function") {
+      try {
+        heroGlobe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      } catch (_) {}
+    }
+
     applyHeroGlobeStyle(state.globeStyle);
 
     const controls = heroGlobe.controls();
@@ -1416,6 +1522,7 @@
     const isMob = window.innerWidth <= 820;
     heroGlobe.pointOfView({ lat: isMob ? 36 : 44, lng: 64, altitude: isMob ? 2.55 : 2.08 }, 0);
     heroGlobeReady = true;
+    setTimeout(ensureXiaoliSpriteLoaded, 160);
   }
 
   function resizeHeroGlobe() {
@@ -1610,6 +1717,30 @@
   let xiaoliHovering = false;
   let xiaoliDragging = false;
   let xiaoliHasCustomPos = false;
+  let xiaoliSpriteReady = false;
+  let xiaoliSpriteLoading = false;
+
+  function ensureXiaoliSpriteLoaded() {
+    if (xiaoliSpriteReady || xiaoliSpriteLoading) return;
+    xiaoliSpriteLoading = true;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      xiaoliSpriteReady = true;
+      xiaoliSpriteLoading = false;
+      const el = document.getElementById("xiaoliSprite");
+      if (el) {
+        el.classList.add("is-sprite-ready");
+        const seq = XIAOLI_SEQS[xiaoliMode] || XIAOLI_SEQS.idle;
+        const [r, c] = seq[xiaoliFrameIdx % seq.length];
+        setXiaoliSpriteFrame(r, c);
+      }
+    };
+    img.onerror = () => {
+      xiaoliSpriteLoading = false;
+    };
+    img.src = "assets/vendor/xiaoli_spritesheet_celadon.webp?v=20261219d";
+  }
 
   function syncModalClass() {
     const dr = document.getElementById("fieldDrawer");
@@ -1620,6 +1751,7 @@
   }
 
   function setXiaoliSpriteFrame(row, col) {
+    if (!xiaoliSpriteReady) return;
     const el = document.getElementById("xiaoliSprite");
     if (!el) return;
     const isMob = window.innerWidth <= 820;
@@ -1930,6 +2062,7 @@
     };
 
     actor.addEventListener("pointerdown", e => {
+      ensureXiaoliSpriteLoaded();
       if (e.button !== 0 && e.pointerType === "mouse") return;
       xiaoliLastActivity = Date.now();
       dragPointerId = e.pointerId;
@@ -2034,6 +2167,7 @@
     const mover = document.getElementById("xiaoliMover");
     if (mover) {
       mover.addEventListener("mouseenter", () => {
+        ensureXiaoliSpriteLoaded();
         xiaoliHovering = true;
         if (wakeXiaoliIfSleeping("wave")) {
           setXiaoliBubble("醒来啦！点我带你偶遇一帧好片 ✦", 3600);
@@ -3136,6 +3270,7 @@
         lbIndexByItem.set(entry, lbList.length);
         lbList.push({
           src: p.web_rel,
+          thumbSrc: p.thumb_rel || "",
           title: `${p.title} · ${p.cn}`,
           meta: `${p.exif_str} · ${p.filter_label}`,
           photoId: p.id
@@ -3145,6 +3280,7 @@
         lbIndexByItem.set(entry, lbList.length);
         lbList.push({
           src: a.web_rel,
+          thumbSrc: a.thumb_rel || "",
           title: `${a.title} · ${a.cn}`,
           meta: `${a.medium} · Source: ${a.source_photo}`,
           photoId: entry.sourcePhotoId || null
@@ -4072,6 +4208,7 @@
     // Build Lightbox sequence for current chromatic selection
     state.lbItems = matched.map(p => ({
       src: p.web_rel,
+      thumbSrc: p.thumb_rel || "",
       title: `${p.title} · ${p.cn}`,
       meta: `${p.exif_str} · ${p.filter_label}`,
       photoId: p.id
@@ -4291,6 +4428,7 @@
       if (!photo) return;
       openLightboxCustom([{
         src: photo.web_rel,
+        thumbSrc: photo.thumb_rel || "",
         title: `${photo.title} · ${photo.cn}`,
         meta: `${photo.exif_str} · ${photo.filter_label}`,
         photoId: photo.id
@@ -4364,6 +4502,27 @@
 
   /* ==================== BRIGHT PHOTOSWIPE-STYLE LIGHTBOX ==================== */
   let activeLbList = [];
+  let lbLoadSeq = 0;
+
+  function canPrefetchAdjacentHd() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return true;
+    if (conn.saveData) return false;
+    if (conn.effectiveType && conn.effectiveType !== "4g") return false;
+    return true;
+  }
+
+  function prefetchAdjacentLightboxHd() {
+    if (!activeLbList.length || activeLbList.length <= 1 || !canPrefetchAdjacentHd()) return;
+    [-1, 1].forEach(delta => {
+      const nxt = activeLbList[(state.lbIndex + delta + activeLbList.length) % activeLbList.length];
+      if (nxt && nxt.src) {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = nxt.src;
+      }
+    });
+  }
 
   function openLightboxCustom(list, index) {
     if (!list || !list.length) return;
@@ -4377,8 +4536,49 @@
   function updateLightboxUI() {
     const item = activeLbList[state.lbIndex];
     if (!item) return;
-    document.getElementById("lbImg").src = item.src;
-    document.getElementById("lbImg").alt = item.title || "";
+    const imgEl = document.getElementById("lbImg");
+    const mySeq = ++lbLoadSeq;
+    imgEl.alt = item.title || "";
+    imgEl.removeAttribute("data-orig-src");
+    imgEl.removeAttribute("data-retry");
+
+    if (item.thumbSrc && item.thumbSrc !== item.src && imgEl.getAttribute("data-hd-loaded") !== item.src) {
+      // P1-9: Show cached thumbnail instantaneously, decode full-res HD off-thread, then swap seamlessly
+      imgEl.classList.add("is-hd-loading");
+      imgEl.src = item.thumbSrc;
+      const hd = new Image();
+      hd.decoding = "async";
+      hd.src = item.src;
+      const applyHd = () => {
+        if (mySeq !== lbLoadSeq) return;
+        imgEl.setAttribute("data-hd-loaded", item.src);
+        imgEl.src = item.src;
+        imgEl.classList.remove("is-hd-loading");
+        prefetchAdjacentLightboxHd();
+      };
+      if (typeof hd.decode === "function") {
+        hd.decode().then(applyHd).catch(() => {
+          if (mySeq !== lbLoadSeq) return;
+          imgEl.setAttribute("data-hd-loaded", item.src);
+          imgEl.src = item.src;
+          imgEl.classList.remove("is-hd-loading");
+        });
+      } else {
+        hd.onload = applyHd;
+        hd.onerror = () => {
+          if (mySeq !== lbLoadSeq) return;
+          imgEl.setAttribute("data-hd-loaded", item.src);
+          imgEl.src = item.src;
+          imgEl.classList.remove("is-hd-loading");
+        };
+      }
+    } else {
+      imgEl.setAttribute("data-hd-loaded", item.src);
+      imgEl.classList.remove("is-hd-loading");
+      if (imgEl.getAttribute("src") !== item.src) imgEl.src = item.src;
+      prefetchAdjacentLightboxHd();
+    }
+
     document.getElementById("lbTitle").textContent = item.title || "";
     document.getElementById("lbMeta").textContent = item.meta || "";
     document.getElementById("lbCounter").textContent = `${state.lbIndex + 1} / ${activeLbList.length}`;
@@ -4392,7 +4592,7 @@
       if (pRef && pRef.ch && !LOADED_ALBUMS.has(pRef.ch)) {
         const curId = item.photoId;
         ensureAlbumLoaded(pRef.ch).then(() => {
-          const curItem = state.lbItems[state.lbIndex];
+          const curItem = activeLbList[state.lbIndex];
           if (!document.getElementById("lightbox").hidden && curItem && curItem.photoId === curId && resolveNoteEntry(curId)) {
             archBtn.hidden = false;
           }
@@ -4415,9 +4615,9 @@
       if (item.photoId && !window.CHROMATIC_INDEX) {
         const curId = item.photoId;
         ensureChromaticIndexLoaded().then(() => {
-          const curItem = state.lbItems[state.lbIndex];
+          const curItem = activeLbList[state.lbIndex];
           if (!document.getElementById("lightbox").hidden && curItem && curItem.photoId === curId) {
-            renderLightboxItem();
+            updateLightboxUI();
           }
         }).catch(() => {});
       }
@@ -5250,7 +5450,18 @@
 
     globeView.hidden = true;
     innerShell.hidden = false;
-    if (heroGlobe && heroGlobe.controls) heroGlobe.controls().autoRotate = false;
+    stopHero2DPlaceholder();
+    if (heroGlobe) {
+      if (heroGlobe.controls) heroGlobe.controls().autoRotate = false;
+      if (typeof heroGlobe.pauseAnimation === "function") heroGlobe.pauseAnimation();
+    }
+    if (!xiaoliSpriteReady) {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(ensureXiaoliSpriteLoaded, { timeout: 2200 });
+      } else {
+        setTimeout(ensureXiaoliSpriteLoaded, 1200);
+      }
+    }
 
     vAlbum.hidden = r.view !== "album";
     vMap.hidden = r.view !== "map";
@@ -5291,6 +5502,14 @@
   /* ==================== GLOBAL EVENT BINDINGS ==================== */
   function bindEvents() {
     window.addEventListener("hashchange", applyRoute);
+    document.addEventListener("visibilitychange", () => {
+      if (!heroGlobe) return;
+      if (document.hidden || state.route.view !== "globe") {
+        if (typeof heroGlobe.pauseAnimation === "function") heroGlobe.pauseAnimation();
+      } else if (typeof heroGlobe.resumeAnimation === "function") {
+        heroGlobe.resumeAnimation();
+      }
+    });
     window.addEventListener("resize", () => {
       resizeHeroGlobe();
       if (journalMap) {

@@ -84,8 +84,7 @@
     card.dataset.state = 'error';
   }
 
-  function initCalendar() {
-    const card = document.getElementById('github-contributions');
+  function fetchCalendar(card) {
     if (!card || card.dataset.state === 'loading' || card.dataset.state === 'ready') return;
     card.dataset.state = 'loading';
 
@@ -102,6 +101,25 @@
       })
       .catch(function () { renderFailure(card); })
       .finally(function () { window.clearTimeout(timeout); });
+  }
+
+  function initCalendar() {
+    const card = document.getElementById('github-contributions');
+    if (!card || card.dataset.state === 'loading' || card.dataset.state === 'ready' || card.dataset.observed === '1') return;
+    card.dataset.observed = '1';
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        fetchCalendar(card);
+      }, { rootMargin: '220px 0px' });
+      observer.observe(card);
+    } else if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(function () { fetchCalendar(card); }, { timeout: 2000 });
+    } else {
+      window.setTimeout(function () { fetchCalendar(card); }, 800);
+    }
   }
 
   if (document.readyState === 'loading') {

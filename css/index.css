@@ -3256,7 +3256,8 @@ li.categoryBar-list-item:nth-child(3)>span::after {
   content: '飞机资料整理' !important;
 }
 li.categoryBar-list-item.category-aircraft {
-  background-image: linear-gradient(rgba(0,0,0,0.18) 15%, rgba(0,0,0,0.62) 100%), url('/p/eacebbb9/y20-000.jpg') !important;
+  /* original: /p/eacebbb9/y20-000.jpg */
+  background-image: linear-gradient(rgba(0,0,0,0.18) 15%, rgba(0,0,0,0.62) 100%), url('/p/eacebbb9/y20-000.webp') !important;
   background-size: cover !important;
   background-position: center !important;
 }
@@ -6382,7 +6383,7 @@ blockquote.pullquote.right {
   color: #eef8ff;
   background:
     linear-gradient(115deg, rgba(8,35,57,.94), rgba(14,93,121,.82)),
-    url('/p/eacebbb9/y20-000.jpg') center 42%/cover;
+    url('/p/eacebbb9/y20-000.webp') center 42%/cover;
 }
 .random-aircraft-copy h2 {
   margin: 2px 0 5px;
@@ -6973,6 +6974,11 @@ li.categoryBar-list-item {
     margin-top: 8px;
   }
 }
+/* P0-4: Post pages have their own post-bg header & opaque #post card; defer Xiaoli #web_bg until idle after load */
+html.post-page:not(.webbg-ready) #web_bg {
+  background-image: none !important;
+  background-color: #0b1424;
+}
 /* XIAOLI_HERO_END */
 
 /* XIAOLI_ASTROLABE_PRELOADER_START */
@@ -7206,3 +7212,69 @@ body:has(#loading-box:not(.loaded)) {
   }
 }
 /* XIAOLI_ASTROLABE_PRELOADER_END */
+
+/* MERGED_SMALL_CSS_START (P2-1: mouse.css + gundongtiao.css + lib/history/main.css + cardlistpost.min.css) */
+body { cursor: default; }
+a, img { cursor: pointer; }
+body, .gitcalendar {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif !important;
+}
+#page h1.page-title, #post>#post-info { text-align: center; }
+#navFn { flex: 1; text-align: right; }
+#nav #search-button {
+  display: inline;
+  padding: 0 0 0.3rem 0.3rem;
+  position: relative;
+  text-shadow: 0.05rem 0.05rem 0.1rem rgb(0 0 0 / 30%);
+  cursor: pointer;
+}
+#footer { background: transparent !important; }
+#recent-posts>.recent-post-item { background: rgba(255, 255, 255, 1); }
+.card-widget { background: rgba(255, 255, 255, 1) !important; }
+div#post { background: rgba(255, 255, 255, 0.9); }
+div#page { background: rgba(255, 255, 255, 1); }
+div#archive, div#tag, div#category { background: rgba(255, 255, 255, 0.9); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background-color: rgba(73, 177, 245, 0.2); border-radius: 2em; }
+::-webkit-scrollbar-thumb {
+  background-color: #49b1f5;
+  background-image: -webkit-linear-gradient(45deg, rgba(255,255,255,0.4) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.4) 75%, transparent 75%, transparent);
+  border-radius: 2em;
+}
+::-webkit-scrollbar-corner { background-color: transparent; }
+::-moz-selection { color: #fff; background-color: #49b1f5; }
+
+#history-baidu, #history-container { position: relative; overflow: hidden; background: transparent !important; }
+#history_container_wrapper { position: relative; width: 100%; height: 100% !important; background: transparent !important; }
+.history_slide {
+  position: absolute; inset: 0; text-align: left; font-size: 14px; line-height: 1.55; padding: 2px 4px;
+  background: transparent !important; color: var(--font-color, #4c4948);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.history_slide.is-active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+#history-baidu > .blog-slider__pagination { display: none; }
+.history_slide_time { color: #858585; font-style: italic; font-weight: lighter; font-size: 12.5px; margin-bottom: 3px; }
+.history_slide_link { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: inherit; }
+.history_slide_link a { color: #1697a5; text-decoration: none; transition: color 0.18s ease; }
+.history_slide_link a:hover { color: #49b1f5; text-decoration: underline; }
+
+#recent-posts { margin-top: -1rem; align-content: flex-start; display: flex; flex-wrap: wrap; justify-content: space-between; }
+#recent-posts>.recent-post-item { margin-top: 1rem; display: inline-block; height: auto; width: 49%; -webkit-flex-direction: column; -ms-flex-direction: column; flex-direction: column; }
+#recent-posts>.recent-post-item .post_cover { width: 100%; height: 200px; }
+#recent-posts>.recent-post-item .post_cover img.post_bg { width: 100%; height: 100%; }
+#recent-posts>.recent-post-item>.recent-post-info>.content { display: none; }
+#recent-posts>.recent-post-item .left_radius, #recent-posts>.recent-post-item .right_radius { border-radius: 8px 8px 0 0; }
+.recent-post-item { height: auto !important; }
+.recent-post-info { padding: 0 40px; margin-top: 1em; width: 100% !important; }
+#recent-posts>.recent-post-item>.recent-post-info>.article-title { -webkit-line-clamp: 1; margin-top: .3rem; margin-bottom: .3rem; color: var(--text-highlight-color); font-size: 1.2em; line-height: 1.4; }
+#recent-posts>.recent-post-item>.recent-post-info>.article-meta-wrap { margin-bottom: 1rem; }
+@media screen and (max-width: 768px) { #recent-posts>.recent-post-item { width: 100%; } }
+/* P2-6: Skip layout & paint for off-screen article cards */
+#recent-posts > .recent-post-item:not(:has(#categoryBar)):not(#github-contributions):not(#random-aircraft) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+/* MERGED_SMALL_CSS_END */

@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from generate_aircraft_models import write_glb
+from subset_fontawesome import verify_fa_subset
 
 
 SITE_URL = "https://qizl19.github.io"
@@ -36,6 +37,7 @@ POST_IDS = {
 }
 OLD_HERO = "/p/ed3590dd/dbb44aed2e738bd4c1841401ad8b87d6277ff95d.webp"
 ACTIVE_ROOT: Path = Path(__file__).resolve().parent.parent
+MERMAID_SVGS: dict[str, str] = {}
 
 
 def _variant_url(url: str, suffix: str) -> str:
@@ -353,13 +355,24 @@ def render_chart_widget(profile: dict) -> str:
     )
 
 
-def render_mermaid_widget(profile: dict) -> str:
+def render_mermaid_widget(profile: dict, include_svg: bool = True) -> str:
     nodes = profile["diagram"]
     diagram_lines = ["flowchart LR"] + [
         f'  N{index}["{str(node).replace(chr(34), chr(39))}"] --> N{index + 1}["{str(nodes[index + 1]).replace(chr(34), chr(39))}"]'
         for index, node in enumerate(nodes[:-1])
     ]
     fallback = "".join(f"<li>{esc(node)}</li>" for node in nodes)
+    svg = MERMAID_SVGS.get(profile["slug"], "") if include_svg else ""
+    if svg:
+        return (
+            '<section class="aircraft-widget aircraft-mermaid is-rendered" data-aircraft-mermaid>'
+            '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">STATIC SVG</span><h3>工程关系图</h3></div><span class="aircraft-widget-badge">构建期预渲染</span></div>'
+            f'<pre class="aircraft-mermaid-source" hidden>{esc(chr(10).join(diagram_lines))}</pre>'
+            f'<div class="aircraft-mermaid-output" aria-label="{esc(profile["nameZh"])}工程关系图">{svg}</div>'
+            f'<ol class="aircraft-mermaid-fallback">{fallback}</ol>'
+            '<p class="aircraft-widget-status" role="status" aria-live="polite">工程关系图已在构建期预渲染为静态 SVG（零脚本开销；若缺失则进入视口后渲染）。</p>'
+            '</section>'
+        )
     return (
         '<section class="aircraft-widget aircraft-mermaid" data-aircraft-mermaid>'
         '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">LAZY MERMAID</span><h3>工程关系图</h3></div><span class="aircraft-widget-badge">进入视口后渲染</span></div>'
@@ -370,7 +383,7 @@ def render_mermaid_widget(profile: dict) -> str:
     )
 
 
-def render_article(profile: dict) -> str:
+def render_article(profile: dict, include_mermaid_svg: bool = True) -> str:
     facts = "".join(
         f'<tr><th>{esc(item["label"])}</th><td>{esc(item["value"])}'
         + (f'<br><small>{esc(item["note"])}</small>' if item.get("note") else "")
@@ -439,7 +452,7 @@ def render_article(profile: dict) -> str:
         heading("尺寸图表"),
         render_chart_widget(profile),
         heading("工程关系图"),
-        render_mermaid_widget(profile),
+        render_mermaid_widget(profile, include_svg=include_mermaid_svg),
         heading("参考资料与图片许可"),
         '<p>主要参考资料均为可点击链接：</p>',
         f"<ol>{sources}</ol>",
@@ -567,7 +580,7 @@ def render_home_card(post: dict, index: int) -> str:
     excerpt = esc(post.get("summary", "")[:100])
     title = post_title(post)
     cover_src = card_image_url(post["heroImage"])
-    img_attrs = 'fetchpriority="high" decoding="async"' if index < 3 else 'loading="lazy" decoding="async"'
+    img_attrs = 'loading="lazy" decoding="async"'
     tag_html = ""
     if post_tag(post):
         tag_html = f'<span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="{post_tag_url(post)}">{esc(post_tag(post))}</a></span>'
@@ -935,7 +948,7 @@ def update_search(
 ) -> None:
     entries = []
     for profile in profiles + weekly_posts + aeroengine_posts:
-        article = profile.get("articleHtml") or render_article(profile)
+        article = profile.get("articleHtml") or render_article(profile, include_mermaid_svg=False)
         article = article.replace("]]>", "] ]>")
         entries.append(
             f'<entry><title>{esc(post_title(profile))}</title><link href="{post_url(profile)}"/><url>{post_url(profile)}</url>'
@@ -969,7 +982,25 @@ LOCAL_FOOTER_BADGES_HTML = (
 )
 
 
-BLOG_ASSET_VER = "20261221p2"
+BLOG_ASSET_VER = "20261222p3"
+HERO_ASSET_VER = "20261221p2"
+
+HERO_PRELOAD_SCRIPT = (
+    '<script id="hero-preload-hint">(function(){'
+    'var m=window.matchMedia&&window.matchMedia("(max-width: 768px), (orientation: portrait) and (max-width: 1024px)").matches;'
+    'var a=window.CSS&&CSS.supports&&CSS.supports("background-image",\'image-set(url("a.avif") type("image/avif"))\');'
+    'var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";'
+    f'l.href="/img/hero_xiaoli_"+(m?"mobile":"wide")+(a?".avif":".webp")+"?v={HERO_ASSET_VER}";'
+    'document.head.appendChild(l);})();</script>'
+)
+
+POST_WEBBG_DEFER_SCRIPT = (
+    '<script id="post-webbg-defer">(function(){'
+    'var done=false;function show(){if(done)return;done=true;document.documentElement.classList.add("webbg-ready");}'
+    'function sched(){if("requestIdleCallback" in window)requestIdleCallback(show,{timeout:1500});else setTimeout(show,600);}'
+    'if(document.readyState==="complete")sched();else window.addEventListener("load",sched,{once:true});'
+    '})();</script>'
+)
 
 INLINE_IMG_RETRY_SCRIPT = (
     '<script id="blog-img-retry">'
@@ -1056,20 +1087,23 @@ def sanitize_and_localize_html(text: str, is_home: bool = False, is_post: bool =
         r'<script[^>]+busuanzi\.ibruce\.info[^>]*></script>',
         # Strip dead MathJax loader block (0 articles use LaTeX math!)
         r'<script>if \(!window\.MathJax\).*?MathJax\.typeset\(\)\s*\}</script>',
-        # Strip duplicate baiduhistory CSS/JS tags (we keep ONE clean local CSS + ONE local JS after injector!)
+        # Strip duplicate baiduhistory CSS/JS tags (we keep ONE local JS after injector; CSS is merged into index.css)
         r'<link[^>]+Butterfly-card-history/baiduhistory/css/main\.css[^>]*>',
         r'<script[^>]+Butterfly-card-history/baiduhistory/js/main\.js[^>]*></script>',
+        # P2-1: Strip 4 small blocking CSS tags now merged into /css/index.css
+        r'<link[^>]+href="/css/mouse\.css(?:\?[^"]*)?"[^>]*/?>',
+        r'<link[^>]+href="/css/gundongtiao\.css(?:\?[^"]*)?"[^>]*/?>',
+        r'<link[^>]+href="/lib/history/main\.css(?:\?[^"]*)?"[^>]*/?>',
+        r'<link[^>]+href="/lib/butterfly/cardlistpost\.min\.css(?:\?[^"]*)?"[^>]*/?>',
+        # P2-10: Strip dead img[data-original] lazy-load inline scripts (0 data-original elements remain)
+        r'<script>\s*window\.imageLazyLoadSetting\s*=.*?</script>',
+        r'<script>window\.addEventListener\("load",function\(\)\{var t=/\\\.\(gif\|jpg\|jpeg\|tiff\|png\)\$/i.*?</script>',
+        r'<script>!function\(n\)\{n\.imageLazyLoadSetting\.processImages=o.*?</script>',
     ]
     for pat in strip_patterns:
         text = re.sub(pat, "", text, flags=re.S | re.I)
 
-    # 4. Ensure ONE clean local history CSS in <head> and ONE clean local history JS after injector
-    if "/lib/history/main.css" not in text and '<link rel="stylesheet" href="/css/gundongtiao.css">' in text:
-        text = text.replace(
-            '<link rel="stylesheet" href="/css/gundongtiao.css">',
-            '<link rel="stylesheet" href="/css/gundongtiao.css"><link rel="stylesheet" href="/lib/history/main.css">',
-            1,
-        )
+    # 4. Ensure ONE clean local history JS after injector (CSS merged into index.css)
     if "/lib/history/main.js" not in text and "history_calendar_injector_config()" in text:
         text = re.sub(
             r"(history_calendar_injector_config\(\)\s*\}\s*</script>)",
@@ -1128,15 +1162,53 @@ def sanitize_and_localize_html(text: str, is_home: bool = False, is_post: bool =
         flags=re.S,
     )
 
-    # 12. Cache-bust /css/index.css, /js/utils.js, /lib/history/main.js & switch hero preload to AVIF-only
+    # 12. Cache-bust static CSS/JS assets (never add ?v= to validator-pinned aircraft/calendar/random scripts)
     text = re.sub(r'href="/css/index\.css(?:\?v=[^"]*)?"', f'href="/css/index.css?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(r'href="/lib/fontawesome/css/all\.min\.css(?:\?v=[^"]*)?"', f'href="/lib/fontawesome/css/all.min.css?v={BLOG_ASSET_VER}"', text)
     text = re.sub(r'src="/js/utils\.js(?:\?v=[^"]*)?"', f'src="/js/utils.js?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(r'src="/js/main\.js(?:\?v=[^"]*)?"', f'src="/js/main.js?v={BLOG_ASSET_VER}"', text)
+    text = re.sub(r'src="/js/runtime\.js(?:\?v=[^"]*)?"', f'src="/js/runtime.js?v={BLOG_ASSET_VER}"', text)
     text = re.sub(r'src="/lib/history/main\.js(?:\?v=[^"]*)?"', f'src="/lib/history/main.js?v={BLOG_ASSET_VER}"', text)
+    # P2-12: Unify duplicate Xiaoli corner art URL with /photos/ so SW shares a single cached entry
+    text = text.replace("/img/xiaoli_globe_corner.webp", "/photos/assets/vendor/xiaoli_globe_cutout.webp")
+
+    # P1-1 / P1-3 / P0-4: Clean up previous hero/post preload tags & inject exact single-asset preload BEFORE index.css
     text = re.sub(
-        r'<link rel="preload" as="image"(?:\s+type="image/avif")? href="/img/hero_xiaoli_(wide|mobile)\.(?:webp|avif)(?:\?v=[^"]*)?"([^>]*)>',
-        rf'<link rel="preload" as="image" type="image/avif" href="/img/hero_xiaoli_\1.avif?v={BLOG_ASSET_VER}"\2>',
+        r'<link rel="preload" as="image"(?:\s+type="image/avif")? href="/img/hero_xiaoli_(?:wide|mobile)\.(?:webp|avif)(?:\?v=[^"]*)?"[^>]*>',
+        "",
         text,
     )
+    text = re.sub(r'<script id="hero-preload-hint">.*?</script>', "", text, flags=re.S)
+    text = re.sub(r'<link rel="preload" as="image"[^>]*data-post-hero-preload[^>]*/?>', "", text)
+    text = re.sub(r'<script id="post-webbg-defer">.*?</script>', "", text, flags=re.S)
+
+    index_css_tag = f'<link rel="stylesheet" href="/css/index.css?v={BLOG_ASSET_VER}">'
+    if is_post:
+        # P0-4: Mark <html> with post-page so #web_bg Xiaoli wallpaper defers until window.load + idle
+        if '<html lang="zh-CN" data-theme="light">' in text:
+            text = text.replace('<html lang="zh-CN" data-theme="light">', '<html lang="zh-CN" data-theme="light" class="post-page">', 1)
+        elif 'class="post-page"' not in text[:300]:
+            text = re.sub(r'<html\b([^>]*)>', lambda m: f'<html{m.group(1)} class="post-page">', text, count=1)
+        if "</body>" in text:
+            text = text.replace("</body>", POST_WEBBG_DEFER_SCRIPT + "</body>", 1)
+        # P1-3: Preload the post's own header cover (-card.webp) at high priority before index.css
+        hdr_m = re.search(r'<header class="post-bg" id="page-header" style="background-image: url\(\'([^\']+)\'\)">', text)
+        if hdr_m and index_css_tag in text:
+            hdr_url = hdr_m.group(1)
+            preload_tag = f'<link rel="preload" as="image" href="{esc(hdr_url)}" fetchpriority="high" data-post-hero-preload>'
+            text = text.replace(index_css_tag, preload_tag + index_css_tag, 1)
+        # P1-5: Ensure any body <img> in legacy posts (e.g. ed3590dd) also uses same-res -web.webp
+        text = re.sub(
+            r'(<article class="post-content" id="article-container">)(.*?)(</article>)',
+            lambda m: m.group(1) + add_lazy_to_article_imgs(m.group(2)) + m.group(3),
+            text,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        text = text.replace('<html lang="zh-CN" data-theme="light" class="post-page">', '<html lang="zh-CN" data-theme="light">', 1)
+        if index_css_tag in text:
+            text = text.replace(index_css_tag, HERO_PRELOAD_SCRIPT + index_css_tag, 1)
 
     # 13. Remove synchronous /js/tw_cn.js (loaded lazily on click via /js/utils.js)
     text = re.sub(r'<script[^>]+src="/js/tw_cn\.js(?:\?[^"]*)?"[^>]*></script>', "", text)
@@ -1153,9 +1225,15 @@ def sanitize_and_localize_html(text: str, is_home: bool = False, is_post: bool =
         )
 
     # 15. Add defer to non-blocking core scripts (maintaining strict document execution order before DOMContentLoaded)
+    text = re.sub(
+        r'<script\s+async\s+src="(/js/runtime\.js(?:\?[^"]*)?)"></script>',
+        r'<script defer src="\1"></script>',
+        text,
+    )
     for defer_src in (
         "/js/utils.js",
         "/js/main.js",
+        "/js/runtime.js",
         "/lib/snackbar/snackbar.min.js",
         "/js/search/local-search.js",
         "/js/timing.js",
@@ -1172,11 +1250,20 @@ def sanitize_and_localize_html(text: str, is_home: bool = False, is_post: bool =
 
 
 def add_lazy_to_article_imgs(article_html: str) -> str:
-    """Add native loading=lazy & decoding=async to body images in pre-authored articles."""
+    """Add native loading=lazy & decoding=async and rewrite body JPG/PNG <img src> to same-res -web.webp (keeping <a href> original)."""
     def _repl(m: re.Match) -> str:
         tag = m.group(0)
+        src_m = re.search(r'\bsrc="([^"]+)"', tag)
+        if src_m:
+            orig_src = src_m.group(1)
+            if orig_src.startswith(("/p/", "/images/")) and re.search(r'\.(?:jpg|jpeg|png)$', orig_src, re.I):
+                web_src = web_image_url(orig_src)
+                if web_src != orig_src:
+                    tag = tag.replace(f'src="{orig_src}"', f'src="{web_src}"', 1)
         if "loading=" not in tag:
             tag = tag[:-1] + ' loading="lazy" decoding="async">'
+        elif "decoding=" not in tag:
+            tag = tag[:-1] + ' decoding="async">'
         return tag
     return re.sub(r"<img\b[^>]*>", _repl, article_html)
 
@@ -1381,13 +1468,21 @@ def build_aircraft_assets(root: Path, profiles: list[dict]) -> None:
     comparison_path.write_text(json.dumps(comparison, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def load_mermaid_svgs(root: Path) -> dict[str, str]:
+    svg_path = root / "data" / "aircraft_mermaid_svgs.json"
+    if not svg_path.is_file():
+        return {}
+    return json.loads(svg_path.read_text(encoding="utf-8"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build aircraft profiles as ordinary Butterfly blog posts.")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
-    global ACTIVE_ROOT
+    global ACTIVE_ROOT, MERMAID_SVGS
     root = args.root.resolve()
     ACTIVE_ROOT = root
+    MERMAID_SVGS = load_mermaid_svgs(root)
     data_path = root / "data" / "aircraft_posts.json"
     profiles = (
         json.loads(data_path.read_text(encoding="utf-8"))
@@ -1405,10 +1500,16 @@ def main() -> None:
     update_search(root, profiles, weekly_posts, aeroengine_posts)
     update_global_shell(root, profiles, weekly_posts, aeroengine_posts)
     purge_removed_posts(root, profiles, weekly_posts, aeroengine_posts)
+    fa_errors = verify_fa_subset(root)
+    if fa_errors:
+        print("FontAwesome subset verification failed:")
+        for err in fa_errors:
+            print(f"- {err}")
+        raise SystemExit(1)
     print(
-        f"Built {len(profiles)} aircraft articles, "
+        f"Built {len(profiles)} aircraft articles ({len(MERMAID_SVGS)} pre-rendered Mermaid SVGs), "
         f"{len(weekly_posts)} CAD/CAE weekly articles, and "
-        f"{len(aeroengine_posts)} aeroengine briefings"
+        f"{len(aeroengine_posts)} aeroengine briefings | FontAwesome subset verified OK"
     )
 
 
