@@ -1,5 +1,16 @@
 [
   {
+    "slug": "airbus-a330-300",
+    "name": "空客A330-300",
+    "url": "/p/a17b8671.html",
+    "firstFlightYear": 1992,
+    "lengthM": 63.66,
+    "wingspanM": 60.3,
+    "maxTakeoffWeightT": 242,
+    "speedLabel": "空客产品页列最大使用马赫数 M0.86（Mmo）；实际巡航速度随重量、高度与成本指数变化",
+    "rangeLabel": "空客产品页列最高约6350海里（11750千米，242吨构型）；早期212–235吨构型及不同载荷下航程差异显著"
+  },
+  {
     "slug": "boeing-777-300er",
     "name": "波音777-300ER",
     "url": "/p/49f9502c.html",

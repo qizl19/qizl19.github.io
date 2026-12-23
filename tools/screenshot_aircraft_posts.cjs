@@ -95,7 +95,7 @@ async function main() {
   }
   const aircraftBackground = await page.locator(".category-aircraft").evaluate((element) => getComputedStyle(element).backgroundImage);
   const weeklyBackground = await page.locator(".category-cad-cae").evaluate((element) => getComputedStyle(element).backgroundImage);
-  if (!aircraftBackground.includes("y20-000.jpg")) throw new Error("Aircraft category does not use the local aircraft background");
+  if (!aircraftBackground.includes("y20-000.webp") && !aircraftBackground.includes("y20-000.jpg")) throw new Error("Aircraft category does not use the local aircraft background");
   if (!weeklyBackground.includes(latestWeekly.heroImage)) throw new Error("CAD/CAE category does not use the latest local weekly cover");
   for (const post of weeklyPosts) {
     if ((await page.locator(`a[href="/p/${post.postId}.html"]`).count()) === 0) {
