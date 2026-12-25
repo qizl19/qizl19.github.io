@@ -9,9 +9,26 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve("D:/qizl19.github.io");
-const PW_PATH = path.join(ROOT, "tmp/run-2026-10-27-engine17/node_modules/playwright-core");
-const { chromium } = require(PW_PATH);
+const ROOT = path.resolve(process.argv[2] || "D:/qizl19.github.io");
+
+function loadPlaywright() {
+  const candidates = [
+    "playwright",
+    "playwright-core",
+    path.join(ROOT, "reports/weekly/run-2026-08-17-090042/playwright-runtime/node_modules/playwright"),
+    path.join(ROOT, "tmp/run-2026-10-27-engine17/node_modules/playwright-core"),
+  ];
+  for (const mod of candidates) {
+    try {
+      return require(mod);
+    } catch (_) {
+      // try next candidate
+    }
+  }
+  throw new Error("Could not locate playwright / playwright-core");
+}
+
+const { chromium } = loadPlaywright();
 
 const EDGE_EXE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const DATA_PATH = path.join(ROOT, "data/aircraft_posts.json");
@@ -48,7 +65,10 @@ async function main() {
 
     const items = profiles.map((p) => ({
       slug: p.slug,
-      def: buildDiagramDef(p.diagram || []),
+      def:
+        p.articleType === "identification" && p.decisionTree?.mermaid
+          ? String(p.decisionTree.mermaid).trim()
+          : buildDiagramDef(p.diagram || []),
     }));
 
     const svgs = await page.evaluate(async (list) => {

@@ -74,6 +74,20 @@ HEADINGS = [
     "工程关系图",
     "参考资料与图片许可",
 ]
+IDENTIFICATION_HEADINGS = [
+    "本期盘点对象与核心结论",
+    "三秒肉眼识别流程",
+    "分部位特征对比矩阵",
+    "逐型看图拆解",
+    "常见混淆陷阱与进阶辨别",
+    "尺寸与外观比例对比",
+    "实战速认自测",
+    "参考资料与图片许可",
+]
+
+
+def is_identification_post(post: dict) -> bool:
+    return post.get("articleType") == "identification"
 OLD_POSTS = [
     {
         "postId": "ed3590dd",
@@ -184,11 +198,15 @@ def post_tag_url(post: dict) -> str:
 
 
 def normalize_aircraft(profile: dict) -> dict:
-    profile["title"] = profile["nameZh"]
+    profile["title"] = profile.get("title") or profile["nameZh"]
     profile["categoryName"] = "飞机资料整理"
     profile["categoryUrl"] = CATEGORY_URL
     profile["tagName"] = "航空"
     profile["tagUrl"] = TAG_URL
+    if is_identification_post(profile):
+        profile["headings"] = [
+            {"id": title, "title": title} for title in IDENTIFICATION_HEADINGS
+        ]
     return profile
 
 
@@ -461,6 +479,266 @@ def render_article(profile: dict, include_mermaid_svg: bool = True) -> str:
         '<p><small>本文依据公开资料整理。涉及不同型号、批次、运营条件或统计口径的数值，不应脱离来源条件直接比较。</small></p>',
     ]
     return "".join(parts)
+
+
+def render_identification_mermaid_widget(guide: dict, include_svg: bool = True) -> str:
+    tree = guide["decisionTree"]
+    mermaid_src = str(tree["mermaid"]).strip()
+    steps = tree.get("steps") or []
+    fallback = "".join(f"<li>{esc(step)}</li>" for step in steps)
+    svg = MERMAID_SVGS.get(guide["slug"], "") if include_svg else ""
+    if svg:
+        return (
+            '<section class="aircraft-widget aircraft-mermaid spotter-decision-tree is-rendered" data-aircraft-mermaid>'
+            '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">STATIC SVG · SPOTTER FLOW</span>'
+            '<h3>三秒肉眼识别决策树</h3></div><span class="aircraft-widget-badge">构建期预渲染</span></div>'
+            f'<pre class="aircraft-mermaid-source" hidden>{esc(mermaid_src)}</pre>'
+            f'<div class="aircraft-mermaid-output" aria-label="{esc(guide["nameZh"])}肉眼识别流程图">{svg}</div>'
+            f'<ol class="aircraft-mermaid-fallback">{fallback}</ol>'
+            '<p class="aircraft-widget-status" role="status" aria-live="polite">识别决策树已在构建期预渲染为静态 SVG（零脚本开销；若缺失则进入视口后渲染）。</p>'
+            '</section>'
+        )
+    return (
+        '<section class="aircraft-widget aircraft-mermaid spotter-decision-tree" data-aircraft-mermaid>'
+        '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">LAZY MERMAID · SPOTTER FLOW</span>'
+        '<h3>三秒肉眼识别决策树</h3></div><span class="aircraft-widget-badge">进入视口后渲染</span></div>'
+        f'<pre class="aircraft-mermaid-source" hidden>{esc(mermaid_src)}</pre>'
+        f'<div class="aircraft-mermaid-output" aria-label="{esc(guide["nameZh"])}肉眼识别流程图"></div>'
+        f'<ol class="aircraft-mermaid-fallback">{fallback}</ol>'
+        '<p class="aircraft-widget-status" role="status" aria-live="polite">识别流程图尚未渲染；上方文字步骤可独立阅读。</p>'
+        '</section>'
+    )
+
+
+def render_identification_chart_widget(guide: dict) -> str:
+    models = guide["comparedModels"]
+    labels = [m["nameZh"] for m in models]
+    datasets = [
+        {"label": "机长 (m)", "data": [m["metrics"]["lengthM"] for m in models]},
+        {"label": "翼展 (m)", "data": [m["metrics"]["wingspanM"] for m in models]},
+    ]
+    has_height = all(m.get("metrics", {}).get("heightM") is not None for m in models)
+    if has_height:
+        datasets.append({"label": "机高 (m)", "data": [m["metrics"]["heightM"] for m in models]})
+    payload = json.dumps(
+        {
+            "title": f'{guide["nameZh"]}：关键外形尺寸对比',
+            "labels": labels,
+            "datasets": datasets,
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    height_th = "<th>机高</th>" if has_height else ""
+    rows = []
+    for m in models:
+        metrics = m["metrics"]
+        height_td = f'<td>{metrics["heightM"]:g} m</td>' if has_height else ""
+        note_td = esc(metrics.get("note", ""))
+        rows.append(
+            f'<tr><th>{esc(m["nameZh"])}</th><td>{metrics["lengthM"]:g} m</td>'
+            f'<td>{metrics["wingspanM"]:g} m</td>{height_td}<td>{note_td}</td></tr>'
+        )
+    return (
+        f'<section class="aircraft-widget aircraft-chart" data-aircraft-chart data-chart="{esc(payload)}">'
+        '<div class="aircraft-widget-heading"><div><span class="aircraft-widget-kicker">LAZY CHART.JS · SCALE COMPARE</span>'
+        '<h3>多机型外观尺寸柱状图</h3></div><span class="aircraft-widget-badge">进入视口后加载</span></div>'
+        '<div class="aircraft-chart-stage"><canvas aria-label="多机型机长与翼展尺寸对比柱状图" role="img"></canvas></div>'
+        f'<div class="aircraft-table-scroll"><table class="aircraft-chart-fallback"><thead><tr><th>机型</th><th>机长</th><th>翼展</th>{height_th}<th>参考构型与口径</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        '<p class="aircraft-widget-status" role="status" aria-live="polite">图表尚未加载；下方表格始终提供相同数值与构型口径。</p>'
+        '</section>'
+    )
+
+
+def _matrix_cell_value(row_values: object, model: dict, index: int) -> str:
+    if isinstance(row_values, dict):
+        for key in (model.get("slug"), model.get("nameZh"), model.get("nameEn")):
+            if key and key in row_values:
+                return str(row_values[key])
+        return ""
+    if isinstance(row_values, list) and index < len(row_values):
+        return str(row_values[index])
+    return ""
+
+
+def render_identification_article(
+    guide: dict,
+    profile_lookup: dict[str, dict] | None = None,
+    include_mermaid_svg: bool = True,
+) -> str:
+    lookup = profile_lookup or {}
+    models = guide["comparedModels"]
+    photos = guide["photos"]
+    referenced_photo_indices: set[int] = set()
+    for m in models:
+        for idx in m.get("photoIndices") or []:
+            if isinstance(idx, int) and 0 <= idx < len(photos):
+                referenced_photo_indices.add(idx)
+    unreferenced_photos = [
+        photo for idx, photo in enumerate(photos) if idx not in referenced_photo_indices
+    ]
+
+    tell_cards = []
+    for m in models:
+        linked = lookup.get(m.get("profileSlug") or m.get("slug", ""))
+        link_html = ""
+        if linked:
+            link_html = (
+                f'<a class="spotter-profile-link" href="{post_url(linked)}">'
+                f'查看单机深度档案 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+            )
+        tell_cards.append(
+            '<article class="spotter-tell-card">'
+            f'<div class="spotter-tell-head"><h3>{esc(m["nameZh"])}</h3>'
+            f'<span class="spotter-tell-en">{esc(m.get("nameEn", ""))}</span></div>'
+            f'<p class="spotter-tell-line"><strong>一秒锁定：</strong>{esc(m["oneLineTell"])}</p>'
+            f'{link_html}'
+            '</article>'
+        )
+
+    matrix_headers = "".join(f'<th>{esc(m["nameZh"])}</th>' for m in models)
+    matrix_rows = []
+    for row in guide["featureMatrix"]:
+        imp = str(row.get("importance", "标志性")).strip()
+        is_subtle = "细微" in imp or "进阶" in imp
+        badge_cls = "is-subtle" if is_subtle else "is-signature"
+        cells = "".join(
+            f'<td>{esc(_matrix_cell_value(row.get("values"), m, idx))}</td>'
+            for idx, m in enumerate(models)
+        )
+        matrix_rows.append(
+            f'<tr><th>{esc(row["part"])}</th>'
+            f'<td><span class="spotter-badge {badge_cls}">{esc(imp)}</span></td>'
+            f'{cells}</tr>'
+        )
+
+    model_breakdowns = []
+    for m in models:
+        linked = lookup.get(m.get("profileSlug") or m.get("slug", ""))
+        link_html = ""
+        if linked:
+            link_html = (
+                f'<a class="spotter-profile-link" href="{post_url(linked)}">'
+                f'<i class="fas fa-plane" aria-hidden="true"></i> 延伸阅读：{esc(linked["nameZh"])} 单机档案</a>'
+            )
+        model_photos_html = "".join(
+            render_photo(photos[idx])
+            for idx in (m.get("photoIndices") or [])
+            if isinstance(idx, int) and 0 <= idx < len(photos)
+        )
+        sig_items = "".join(f'<li>{esc(item)}</li>' for item in m.get("signatureCues", []))
+        sub_items = "".join(f'<li>{esc(item)}</li>' for item in m.get("subtleCues", []))
+        look_for = (
+            f'<div class="spotter-lookfor"><i class="fas fa-eye" aria-hidden="true"></i> '
+            f'<strong>本图实看重点：</strong>{esc(m["photoLookFor"])}</div>'
+            if m.get("photoLookFor")
+            else ""
+        )
+        model_breakdowns.append(
+            '<section class="spotter-model-card">'
+            '<div class="spotter-model-header">'
+            f'<div><h3>{esc(m["nameZh"])}</h3><span class="spotter-model-en">{esc(m.get("nameEn", ""))}</span></div>'
+            f'{link_html}'
+            '</div>'
+            f'{model_photos_html}'
+            f'{look_for}'
+            '<div class="spotter-cue-grid">'
+            '<div class="spotter-cue-col is-signature">'
+            '<h4><span class="spotter-badge is-signature">标志性</span> 一眼锁定硬特征</h4>'
+            f'<ul>{sig_items}</ul>'
+            '</div>'
+            '<div class="spotter-cue-col is-subtle">'
+            '<h4><span class="spotter-badge is-subtle">细微</span> 细节与近距/仰视辨别</h4>'
+            f'<ul>{sub_items}</ul>'
+            '</div>'
+            '</div>'
+            '</section>'
+        )
+
+    pitfalls_html = "".join(
+        '<div class="spotter-pitfall-card">'
+        f'<h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> {esc(item["title"])}</h3>'
+        f'<p>{esc(item["detail"])}</p>'
+        '</div>'
+        for item in guide["pitfalls"]
+    )
+
+    quizzes_html = "".join(
+        '<details class="spotter-quiz-card">'
+        f'<summary><span class="spotter-quiz-tag">速认题 {index}</span>'
+        f'<span class="spotter-quiz-q">{esc(item["scenario"])}</span>'
+        '<span class="spotter-quiz-hint">展开答案</span></summary>'
+        '<div class="spotter-quiz-answer">'
+        f'<p><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>参考判断：</strong>{esc(item["answer"])}</p>'
+        f'<p>{esc(item["explanation"])}</p>'
+        '</div>'
+        '</details>'
+        for index, item in enumerate(guide["quizzes"], start=1)
+    )
+
+    sources = "".join(
+        f'<li><a target="_blank" rel="noopener" href="{esc(item["url"])}">{esc(item["label"])}</a></li>'
+        for item in guide["sources"]
+    )
+    license_rows = "".join(
+        f'<tr><td>{index}</td><td>{esc(photo["caption"])}</td><td>{esc(photo["credit"])}</td>'
+        f'<td><a target="_blank" rel="noopener" href="{esc(photo["sourceUrl"])}">来源</a> / '
+        f'<a target="_blank" rel="noopener license" href="{esc(photo["licenseUrl"])}">{esc(photo["license"])}</a></td></tr>'
+        for index, photo in enumerate(photos, start=1)
+    )
+
+    parts = [
+        f'<p class="spotter-eyebrow">{esc(guide.get("eyebrow", "飞机资料整理 · 机型识别特辑"))}</p>',
+        f'<p>&emsp;&emsp;{esc(guide["summary"])}</p>',
+        f'<blockquote><p>{esc(guide["statement"])}</p></blockquote>',
+    ]
+    for lead_photo in unreferenced_photos:
+        parts.append(render_photo(lead_photo))
+    parts += [
+        heading("本期盘点对象与核心结论"),
+        f'<p>英文主题：<strong>{esc(guide["nameEn"])}</strong>；覆盖范围：{esc(guide["nation"])}；专题类型：{esc(guide["category"])}。</p>',
+        f'<div class="spotter-tells-grid">{"".join(tell_cards)}</div>',
+        heading("三秒肉眼识别流程"),
+        '<p>&emsp;&emsp;在机场廊桥、停机坪或仰视起降航线时，先抓最不容易被涂装和视角干扰的几何硬特征，再逐级排查细节：</p>',
+        render_identification_mermaid_widget(guide, include_svg=include_mermaid_svg),
+        heading("分部位特征对比矩阵"),
+        '<p>&emsp;&emsp;下表按观察部位拆解各机型差异，明确标出“<strong>标志性</strong>”（远距离即可锁定）与“<strong>细微</strong>”（同族改型或遮挡视角时的复核依据）两类特征：</p>',
+        f'<div class="aircraft-table-scroll"><table class="spotter-matrix"><thead><tr><th>观察部位</th><th>区分度</th>{matrix_headers}</tr></thead><tbody>{"".join(matrix_rows)}</tbody></table></div>',
+        heading("逐型看图拆解"),
+        '<p>&emsp;&emsp;结合授权实拍图逐一对照“标志性特征”与“细微特征”，建议先看标注部位再回头核对全机比例：</p>',
+        "".join(model_breakdowns),
+        heading("常见混淆陷阱与进阶辨别"),
+        '<p>&emsp;&emsp;实际看机时最容易误判的往往不是基础构型，而是后期改装件（如后装小翼）、特殊航司涂装（如“假墨镜”黑框）以及仰视/夜间光线条件：</p>',
+        f'<div class="spotter-pitfall-list">{pitfalls_html}</div>',
+        heading("尺寸与外观比例对比"),
+        '<p>&emsp;&emsp;同一家族不同子型或不同厂商竞品在机身长细比、翼展与尾翼高度上往往存在直观比例差；所有数值均标明参考构型与官方口径：</p>',
+        render_identification_chart_widget(guide),
+        heading("实战速认自测"),
+        '<p>&emsp;&emsp;合上对比表，按下面的真实看机场景试着自己判断机型，再点击展开核对解析：</p>',
+        f'<div class="spotter-quiz-list">{quizzes_html}</div>',
+        heading("参考资料与图片许可"),
+        '<p>主要参考资料均为可点击链接：</p>',
+        f"<ol>{sources}</ol>",
+        '<h3>图片来源与许可</h3>',
+        '<table><thead><tr><th>图</th><th>内容</th><th>摄影 / 作者</th><th>来源与许可</th></tr></thead><tbody>' + license_rows + "</tbody></table>",
+        '<p><small>本文依据制造商机场规划手册（ACAP）、FAA/EASA 型号合格证数据单（TCDS）及公开航空资料整理。部分特征可能因航司选装构型、后期改装（如后装小翼）或批次差异而有所不同。</small></p>',
+    ]
+    return "".join(parts)
+
+
+def render_aircraft_entry(
+    profile: dict,
+    profile_lookup: dict[str, dict] | None = None,
+    include_mermaid_svg: bool = True,
+) -> str:
+    if is_identification_post(profile):
+        return render_identification_article(
+            profile,
+            profile_lookup=profile_lookup,
+            include_mermaid_svg=include_mermaid_svg,
+        )
+    return render_article(profile, include_mermaid_svg=include_mermaid_svg)
 
 
 def render_toc(post: dict) -> str:
@@ -946,9 +1224,16 @@ def update_search(
     weekly_posts: list[dict],
     aeroengine_posts: list[dict],
 ) -> None:
+    profile_lookup = {
+        p["slug"]: p for p in profiles if not is_identification_post(p)
+    }
     entries = []
     for profile in profiles + weekly_posts + aeroengine_posts:
-        article = profile.get("articleHtml") or render_article(profile, include_mermaid_svg=False)
+        article = profile.get("articleHtml") or render_aircraft_entry(
+            profile,
+            profile_lookup=profile_lookup,
+            include_mermaid_svg=False,
+        )
         article = article.replace("]]>", "] ]>")
         entries.append(
             f'<entry><title>{esc(post_title(profile))}</title><link href="{post_url(profile)}"/><url>{post_url(profile)}</url>'
@@ -982,7 +1267,7 @@ LOCAL_FOOTER_BADGES_HTML = (
 )
 
 
-BLOG_ASSET_VER = "20261222p3"
+BLOG_ASSET_VER = "20261225p1"
 HERO_ASSET_VER = "20261221p2"
 
 HERO_PRELOAD_SCRIPT = (
@@ -1364,6 +1649,9 @@ def build_posts(
     aeroengine_posts: list[dict],
 ) -> None:
     template = (root / "p" / "ed3590dd.html").read_text(encoding="utf-8")
+    profile_lookup = {
+        p["slug"]: p for p in profiles if not is_identification_post(p)
+    }
     managed_posts = sorted(
         profiles + weekly_posts + aeroengine_posts,
         key=lambda item: item["date"],
@@ -1371,7 +1659,11 @@ def build_posts(
     )
     ordered = managed_posts + OLD_POSTS
     for profile in managed_posts:
-        article = add_lazy_to_article_imgs(profile["articleHtml"]) if profile.get("articleHtml") else render_article(profile)
+        article = (
+            add_lazy_to_article_imgs(profile["articleHtml"])
+            if profile.get("articleHtml")
+            else render_aircraft_entry(profile, profile_lookup=profile_lookup)
+        )
         page = replace_meta(template, profile, article)
         page = re.sub(
             r'<nav class="pagination-post" id="pagination">.*?</nav>',
@@ -1381,7 +1673,7 @@ def build_posts(
             flags=re.S,
         )
         aircraft_script = '<script defer src="/js/aircraft-article.js"></script>'
-        if profile.get("metrics") and aircraft_script not in page:
+        if (profile.get("metrics") or is_identification_post(profile)) and aircraft_script not in page:
             page = page.replace("</body>", aircraft_script + "</body>", 1)
         page = "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
         target = root / "p" / f"{profile['postId']}.html"
@@ -1454,6 +1746,8 @@ def update_category_backgrounds(
 def build_aircraft_assets(root: Path, profiles: list[dict]) -> None:
     comparison = []
     for profile in profiles:
+        if is_identification_post(profile):
+            continue
         comparison.append({
             "slug": profile["slug"],
             "name": profile["nameZh"],

@@ -20,6 +20,20 @@ REQUIRED_SECTIONS = [
     "工程关系图",
     "参考资料与图片许可",
 ]
+IDENTIFICATION_SECTIONS = [
+    "本期盘点对象与核心结论",
+    "三秒肉眼识别流程",
+    "分部位特征对比矩阵",
+    "逐型看图拆解",
+    "常见混淆陷阱与进阶辨别",
+    "尺寸与外观比例对比",
+    "实战速认自测",
+    "参考资料与图片许可",
+]
+
+
+def is_identification_post(post: dict) -> bool:
+    return post.get("articleType") == "identification"
 REMOVED_POSTS = {
     "330e82f5": "直升机，不是直升飞机",
     "4a17b156": "Hello World",
@@ -61,7 +75,10 @@ def main() -> None:
         if (root / "tools" / obsolete).exists():
             errors.append(f"Obsolete archive tool still exists: {obsolete}")
 
-    for profile in profiles:
+    single_profiles = [p for p in profiles if not is_identification_post(p)]
+    id_guides = [p for p in profiles if is_identification_post(p)]
+
+    for profile in single_profiles:
         page = root / "p" / f"{profile['postId']}.html"
         if not page.is_file():
             errors.append(f"Missing article: {profile['nameZh']}")
@@ -182,6 +199,90 @@ def main() -> None:
             else:
                 errors.append(f"Unknown or unmigrated aircraft model kind: {profile['nameZh']}")
 
+    for guide in id_guides:
+        page = root / "p" / f"{guide['postId']}.html"
+        if not page.is_file():
+            errors.append(f"Missing identification article: {guide['nameZh']}")
+            continue
+        content = page.read_text(encoding="utf-8")
+        for required in [guide["nameZh"], guide["nameEn"], *IDENTIFICATION_SECTIONS]:
+            if required not in content:
+                errors.append(f"Missing {required} in {page.name}")
+        for forbidden in ["PDF 全文转写", "全文转写", 'href="/aircraft/"', "/aircraft/assets/"]:
+            if forbidden in content:
+                errors.append(f"Forbidden archive content {forbidden} in {page.name}")
+        if 'href="/categories/%E9%A3%9E%E6%9C%BA%E8%B5%84%E6%96%99%E6%95%B4%E7%90%86/"' not in content:
+            errors.append(f"Missing category link in {page.name}")
+        if content.count('class="toc-item toc-level-2"') != len(IDENTIFICATION_SECTIONS):
+            errors.append(f"Identification TOC count mismatch in {page.name}")
+        models = guide.get("comparedModels") or []
+        if len(models) < 2:
+            errors.append(f"Identification guide needs >= 2 comparedModels: {guide['nameZh']}")
+        for m in models:
+            for field in ["slug", "nameZh", "oneLineTell"]:
+                if not m.get(field):
+                    errors.append(f"Missing comparedModel.{field} in {guide['nameZh']}")
+            if not (m.get("signatureCues") and isinstance(m["signatureCues"], list)):
+                errors.append(f"Missing signatureCues for {m.get('nameZh')} in {guide['nameZh']}")
+            if not (m.get("subtleCues") and isinstance(m["subtleCues"], list)):
+                errors.append(f"Missing subtleCues for {m.get('nameZh')} in {guide['nameZh']}")
+            metrics = m.get("metrics") or {}
+            if metrics.get("lengthM") is None or metrics.get("wingspanM") is None:
+                errors.append(f"Missing comparedModel metrics lengthM/wingspanM for {m.get('nameZh')} in {guide['nameZh']}")
+        tree = guide.get("decisionTree") or {}
+        if not str(tree.get("mermaid", "")).strip() or len(tree.get("steps") or []) < 2:
+            errors.append(f"Invalid decisionTree (mermaid + >=2 steps required): {guide['nameZh']}")
+        matrix = guide.get("featureMatrix") or []
+        if len(matrix) < 4:
+            errors.append(f"featureMatrix needs >= 4 body-part rows: {guide['nameZh']}")
+        else:
+            has_sig = any("标志性" in str(r.get("importance", "")) for r in matrix)
+            has_sub = any(
+                "细微" in str(r.get("importance", "")) or "进阶" in str(r.get("importance", ""))
+                for r in matrix
+            )
+            if not (has_sig and has_sub):
+                errors.append(f"featureMatrix must include both 标志性 and 细微 rows: {guide['nameZh']}")
+        if len(guide.get("pitfalls") or []) < 2:
+            errors.append(f"Identification guide needs >= 2 pitfalls: {guide['nameZh']}")
+        quizzes = guide.get("quizzes") or []
+        if len(quizzes) < 3:
+            errors.append(f"Identification guide needs >= 3 quizzes: {guide['nameZh']}")
+        for q in quizzes:
+            for field in ["scenario", "answer", "explanation"]:
+                if not q.get(field):
+                    errors.append(f"Missing quiz.{field} in {guide['nameZh']}")
+        photos = guide.get("photos") or []
+        if len(photos) < max(3, len(models)):
+            errors.append(f"Identification guide needs >= {max(3, len(models))} photos: {guide['nameZh']}")
+        for photo in photos:
+            source = root / photo["src"].lstrip("/")
+            if not source.is_file():
+                errors.append(f"Missing photo {source}")
+            if photo["sourceUrl"] not in content or photo["licenseUrl"] not in content:
+                errors.append(f"Missing photo credit links in {page.name}: {source.name}")
+        sources = guide.get("sources") or []
+        if len(sources) < 2:
+            errors.append(f"Identification guide needs >= 2 sources: {guide['nameZh']}")
+        for src_item in sources:
+            if src_item.get("url") and src_item["url"] not in content:
+                errors.append(f"Missing source URL in {page.name}: {src_item['url']}")
+        for needle in [
+            'data-aircraft-chart',
+            'data-aircraft-mermaid',
+            '<script defer src="/js/aircraft-article.js"></script>',
+            '进入视口后加载',
+            '进入视口后渲染',
+            'aircraft-chart-fallback',
+            'aircraft-mermaid-fallback',
+            'spotter-matrix',
+            'spotter-quiz-card',
+        ]:
+            if needle not in content:
+                errors.append(f"Missing identification widget marker {needle} in {page.name}")
+        if content.count('<script defer src="/js/aircraft-article.js"></script>') != 1:
+            errors.append(f"Aircraft widget script count must be one in {page.name}")
+
     checks = {
         root / "index.html": [profile["nameZh"] for profile in profiles],
         root / "categories" / "飞机资料整理" / "index.html": [profile["nameZh"] for profile in profiles],
@@ -266,8 +367,8 @@ def main() -> None:
         errors.append("Missing local aircraft comparison JSON")
     else:
         comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
-        if {item["slug"] for item in comparison} != {profile["slug"] for profile in profiles}:
-            errors.append("Aircraft comparison JSON does not match article data")
+        if {item["slug"] for item in comparison} != {profile["slug"] for profile in single_profiles}:
+            errors.append("Aircraft comparison JSON does not match single-aircraft profile data")
 
     article_script = root / "js" / "aircraft-article.js"
     if not article_script.is_file():
@@ -331,7 +432,17 @@ def main() -> None:
             errors.append(f"Random aircraft card must only appear on homepage: {path}")
 
     styles = (root / "css" / "index.css").read_text(encoding="utf-8")
-    for needle in [".random-aircraft-card", ".aircraft-model-host model-viewer", ".aircraft-comparison-controls", ".aircraft-chart-stage", ".aircraft-mermaid-output"]:
+    for needle in [
+        ".random-aircraft-card",
+        ".aircraft-model-host model-viewer",
+        ".aircraft-comparison-controls",
+        ".aircraft-chart-stage",
+        ".aircraft-mermaid-output",
+        ".spotter-tells-grid",
+        ".spotter-matrix",
+        ".spotter-model-card",
+        ".spotter-quiz-card",
+    ]:
         if needle not in styles:
             errors.append(f"Aircraft widget styles are missing {needle}")
 
@@ -340,7 +451,10 @@ def main() -> None:
         for error in errors:
             print(f"- {error}")
         raise SystemExit(1)
-    print(f"Validation passed: {len(profiles)} independent aircraft articles, no /aircraft archive")
+    print(
+        f"Validation passed: {len(single_profiles)} aircraft profile(s) + "
+        f"{len(id_guides)} identification guide(s), no /aircraft archive"
+    )
 
 
 if __name__ == "__main__":

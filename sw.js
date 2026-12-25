@@ -1,5 +1,5 @@
 /* Qzl's Blog & Photography Archive — Resilient Service Worker Cache (Phase 3) */
-const CACHE_VERSION = 'qzl-v20261222-p3';
+const CACHE_VERSION = 'qzl-v20261225-p1';
 const HTML_CACHE = CACHE_VERSION + '-html';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 /* Decoupled from CACHE_VERSION so SW updates never wipe up to 500 cached photos/images */

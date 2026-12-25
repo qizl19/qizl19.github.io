@@ -120,19 +120,29 @@ async function main() {
   }
   await page.screenshot({ path: path.join(output, "weekly-category-desktop.png"), fullPage: true });
 
-  for (const id of postIds) {
+  for (const post of aircraftPosts) {
+    const id = post.postId;
     await page.goto(`${origin}/p/${id}.html`, { waitUntil: "domcontentloaded" });
     await settle(page);
-    if ((await page.locator("#article-container > h2").count()) !== 11) throw new Error(`${id} does not have eleven sections`);
-    if ((await page.locator("#card-toc .toc-item").count()) !== 11) throw new Error(`${id} TOC does not have eleven entries`);
-    const modelCards = await page.locator("[data-aircraft-model], [data-aircraft-model-unavailable]").count();
-    if (modelCards !== 1) throw new Error(`${id} has ${modelCards} model cards, expected one`);
-    if ((await page.locator("[data-aircraft-model-unavailable]").count()) === 1 &&
-        (await page.getByText("暂无可验证模型", { exact: false }).count()) === 0) {
-      throw new Error(`${id} unavailable-model fallback is missing its explicit statement`);
-    }
-    for (const selector of ["[data-aircraft-comparison]", "[data-aircraft-chart]", "[data-aircraft-mermaid]"]) {
-      if ((await page.locator(selector).count()) !== 1) throw new Error(`${id} is missing ${selector}`);
+    if (post.articleType === "identification") {
+      if ((await page.locator("#article-container > h2").count()) !== 8) throw new Error(`${id} identification guide does not have eight sections`);
+      if ((await page.locator("#card-toc .toc-item").count()) !== 8) throw new Error(`${id} identification TOC does not have eight entries`);
+      for (const selector of ["[data-aircraft-chart]", "[data-aircraft-mermaid]", ".spotter-matrix"]) {
+        if ((await page.locator(selector).count()) < 1) throw new Error(`${id} identification guide is missing ${selector}`);
+      }
+      if ((await page.locator(".spotter-quiz-card").count()) < 3) throw new Error(`${id} identification guide needs >= 3 quiz cards`);
+    } else {
+      if ((await page.locator("#article-container > h2").count()) !== 11) throw new Error(`${id} does not have eleven sections`);
+      if ((await page.locator("#card-toc .toc-item").count()) !== 11) throw new Error(`${id} TOC does not have eleven entries`);
+      const modelCards = await page.locator("[data-aircraft-model], [data-aircraft-model-unavailable]").count();
+      if (modelCards !== 1) throw new Error(`${id} has ${modelCards} model cards, expected one`);
+      if ((await page.locator("[data-aircraft-model-unavailable]").count()) === 1 &&
+          (await page.getByText("暂无可验证模型", { exact: false }).count()) === 0) {
+        throw new Error(`${id} unavailable-model fallback is missing its explicit statement`);
+      }
+      for (const selector of ["[data-aircraft-comparison]", "[data-aircraft-chart]", "[data-aircraft-mermaid]"]) {
+        if ((await page.locator(selector).count()) !== 1) throw new Error(`${id} is missing ${selector}`);
+      }
     }
     if ((await page.locator('script[src="/js/aircraft-article.js"]').count()) !== 1) throw new Error(`${id} has an invalid aircraft script count`);
     if ((await page.getByText("全文转写", { exact: false }).count()) !== 0) throw new Error(`${id} contains transcript wording`);
@@ -154,19 +164,24 @@ async function main() {
   await page.locator("#本周态势总览").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "weekly-article-content.png"), fullPage: false });
 
+  const latestAircraft = aircraftPosts[0];
+  const latestIsId = latestAircraft.articleType === "identification";
+  const primaryAnchor = latestIsId ? "#分部位特征对比矩阵" : "#基本资料";
+  const secondaryAnchor = latestIsId ? "#三秒肉眼识别流程" : "#三维外形示意";
+
   await page.goto(`${origin}/p/${postIds[0]}.html`, { waitUntil: "domcontentloaded" });
   await settle(page);
   await page.screenshot({ path: path.join(output, "article-desktop.png"), fullPage: false });
-  await page.locator("#基本资料").scrollIntoViewIfNeeded();
+  await page.locator(primaryAnchor).scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "article-content.png"), fullPage: false });
-  await page.locator("#三维外形示意").scrollIntoViewIfNeeded();
+  await page.locator(secondaryAnchor).scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "article-model-fallback.png"), fullPage: false });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${origin}/p/${postIds[0]}.html`, { waitUntil: "domcontentloaded" });
   await settle(page);
   await page.screenshot({ path: path.join(output, "article-mobile.png"), fullPage: false });
-  await page.locator("#基本资料").scrollIntoViewIfNeeded();
+  await page.locator(primaryAnchor).scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "article-mobile-content.png"), fullPage: false });
   await page.goto(`${origin}/p/${latestWeekly.postId}.html`, { waitUntil: "domcontentloaded" });
   await settle(page);

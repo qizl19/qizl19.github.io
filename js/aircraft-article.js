@@ -222,23 +222,39 @@
         const Chart = await chartPromise;
         const payload = JSON.parse(widget.dataset.chart);
         const canvas = widget.querySelector("canvas");
-        const chart = new Chart(canvas, {
-          type: "bar",
-          data: {
-            labels: payload.labels,
-            datasets: [{
+        const palette = [
+          { bg: "rgba(34, 166, 179, .76)", border: "#1697a5" },
+          { bg: "rgba(69, 123, 157, .76)", border: "#386d98" },
+          { bg: "rgba(231, 111, 81, .76)", border: "#c8563a" },
+          { bg: "rgba(42, 157, 143, .76)", border: "#217d72" },
+        ];
+        const isMulti = Array.isArray(payload.datasets) && payload.datasets.length > 0;
+        const datasets = isMulti
+          ? payload.datasets.map((ds, index) => ({
+              label: ds.label,
+              data: ds.data,
+              backgroundColor: ds.backgroundColor || palette[index % palette.length].bg,
+              borderColor: ds.borderColor || palette[index % palette.length].border,
+              borderWidth: 1,
+            }))
+          : [{
               label: "米",
               data: payload.values,
               backgroundColor: ["rgba(34, 166, 179, .72)", "rgba(69, 123, 157, .72)"],
               borderColor: ["#1697a5", "#386d98"],
               borderWidth: 1,
-            }],
+            }];
+        const chart = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: payload.labels,
+            datasets,
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             animation: matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 500 },
-            plugins: { legend: { display: false }, title: { display: true, text: payload.title } },
+            plugins: { legend: { display: isMulti && datasets.length > 1 }, title: { display: true, text: payload.title } },
             scales: { y: { beginAtZero: true, title: { display: true, text: "米" } } },
           },
         });
@@ -257,7 +273,13 @@
     const preOutput = widget.querySelector(".aircraft-mermaid-output");
     if (preOutput && preOutput.querySelector("svg")) {
       widget.classList.add("is-rendered");
-      setStatus(widget, "工程关系图已在构建期预渲染为静态 SVG（零脚本开销）；下方文字链路作为无障碍后备内容保留。");
+      const isSpotter = widget.classList.contains("spotter-decision-tree");
+      setStatus(
+        widget,
+        isSpotter
+          ? "识别决策树已在构建期预渲染为静态 SVG（零脚本开销）；下方文字步骤可独立阅读。"
+          : "工程关系图已在构建期预渲染为静态 SVG（零脚本开销）；下方文字链路作为无障碍后备内容保留。"
+      );
       return;
     }
     observeOnce(widget, async () => {
