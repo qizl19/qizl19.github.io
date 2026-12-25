@@ -1,5 +1,16 @@
 [
   {
+    "slug": "cessna-172-skyhawk",
+    "name": "塞斯纳 172“天鹰”",
+    "url": "/p/f2a9cea0.html",
+    "firstFlightYear": 1955,
+    "lengthM": 8.28,
+    "wingspanM": 11.0,
+    "maxTakeoffWeightT": 1.157,
+    "speedLabel": "172S产品页列最大巡航速度124节真速（230千米/小时）；EASA IM.A.051列Vne 163 KIAS（160 KCAS）",
+    "rangeLabel": "172S产品卡列最大航程640海里（1185千米，45%功率单人转场含45分钟余油）；早期型号及载荷下差异明显"
+  },
+  {
     "slug": "airbus-a330-300",
     "name": "空客A330-300",
     "url": "/p/a17b8671.html",
