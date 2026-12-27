@@ -1,5 +1,309 @@
 [
   {
+    "articleType": "identification",
+    "slug": "narrowbody-trio-737-a320-c919",
+    "postId": "ddc79bfb",
+    "nameZh": "单通道窄体三巨头：波音 737 vs 空客 A320 vs 商飞 C919",
+    "nameEn": "Single-Aisle Trio Spotter Guide: Boeing 737 vs Airbus A320 vs COMAC C919",
+    "eyebrow": "飞机资料整理 · 第 37 期 · 机型识别特辑 01",
+    "subtitle": "风挡块数、进气道削平与否、裸露主轮、尾锥背鳍与夜间频闪：3 秒看穿三大干线窄体客机",
+    "date": "2026-12-27",
+    "updated": "2026-12-27",
+    "nation": "美国 / 欧洲 / 中国",
+    "category": "机型识别盘点 · 民航客机",
+    "era": "1960年代至今（现役主力对比）",
+    "tags": [
+      "航空",
+      "机型识别",
+      "民航窄体客机",
+      "波音737",
+      "空客A320",
+      "C919"
+    ],
+    "accent": "#1f4e79",
+    "heroImage": "/p/ddc79bfb/comac-c919-b919a.jpg",
+    "summary": "在国内外繁忙枢纽机场，150 至 190 座级双发窄体干线客机占据了绝大部分航班波，其中波音 737 系列、空客 A320 系列与中国商飞 C919 远看翼身比例相近，极易让旅客和初学飞友“傻傻分不清”。本文作为“飞机资料整理”机型识别特辑开篇，摒弃枯燥参数堆砌，聚焦涂装与选装件难以掩盖的五大几何硬特征——驾驶舱风挡块数与轮廓、发动机进气道底唇是否削平、机腹主轮舱有无外盖板、垂尾前缘背鳍与尾锥收口，以及夜间防撞频闪灯节奏——配合官方 ACAP 尺寸口径与 6 张实拍原图拆解，帮助读者在廊桥、停机坪与起降航线上 3 秒准确点名。",
+    "statement": "看翼尖小翼或单凭发动机大小最容易踩坑——后期改装与“假墨镜”涂装专门干扰第一眼印象；真正一锤定音的，是风挡分块与下缘线条、进气道底唇是否削平、机腹主轮是否裸露以及尾锥与背鳍过渡。",
+    "comparedModels": [
+      {
+        "slug": "boeing-737",
+        "profileSlug": "boeing-737-800",
+        "nameZh": "波音 737 系列",
+        "nameEn": "Boeing 737 Family (NG / MAX)",
+        "oneLineTell": "底盘最低、进气道底唇削平呈“仓鼠腮”、主轮收起后轮胎外侧裸露无盖板，垂尾前方带长直折角背鳍。",
+        "signatureCues": [
+          "低矮站姿与削平进气道底唇：受限于 1960 年代短起落架布局，737NG 的 CFM56-7B 进气道下缘明显削平（俗称“仓鼠腮”）；737 MAX 的 LEAP-1B 虽更饱满，但底部仍略扁且短舱极贴近翼下，尾喷口带锯齿消音边。",
+          "无外侧主轮舱盖板（机腹裸露双轮）：737 起落架收起后两对主轮直接嵌在机腹圆形轮舱内，轮胎外侧与银色轮毂完全暴露于气流中，从正下方仰视极易锁定。",
+          "长直折角垂尾背鳍与尖削尾锥：垂尾前缘向机背延伸出一条明显带折角的三角形背鳍（Dorsal Fin）；尾部呈扁平尖削收拢，737 MAX 进一步将尾锥拉长成尖锥。"
+        ],
+        "subtleCues": [
+          "6 块式风挡与上折阶梯后侧窗：正面 2 块加每侧 2 块共 6 块；最后方第 3 块侧窗下缘显著向上阶梯折起，早期 737NG 上方还常见封堵或保留的一对“眉窗”。",
+          "翼下 4 组细长襟翼滑轨整流罩与夜间单闪频闪灯：737 翼下整流罩较窄长尖锐；传统航行防撞白光频闪灯在翼尖与尾锥多呈固定节奏的单闪（每周期闪 1 次）。"
+        ],
+        "photoIndices": [
+          0,
+          1
+        ],
+        "photoLookFor": "图 1（N923NN）侧前视角可清晰核对第 3 块侧窗上折角、CFM56-7B 削平底唇与垂尾前折角背鳍；图 2（EI-EKB 机腹正仰视）则直接拍出了 737 标志性的机腹裸露主轮（无外轮舱盖板）与扁底短舱。",
+        "metrics": {
+          "lengthM": 39.47,
+          "wingspanM": 35.79,
+          "heightM": 12.55,
+          "note": "737-800（配融合式小翼）波音 ACAP D6-58325-7 Rev C 口径；737 MAX 8 机长同为 39.47 m、翼展 35.92 m、机高 12.29–12.31 m"
+        }
+      },
+      {
+        "slug": "airbus-a320",
+        "profileSlug": "airbus-a320neo",
+        "nameZh": "空客 A320 系列",
+        "nameEn": "Airbus A320 Family (ceo / neo)",
+        "oneLineTell": "正圆高离地进气道、6 块风挡平底后窗带“斜切角”、垂尾根平滑无长背鳍、齐平切口 APU 尾锥与双闪频闪。",
+        "signatureCues": [
+          "6 块平底风挡 + 后侧窗斜切角：正面与前侧窗下沿几乎成一条水平直线，最后方第 3 块侧窗底角切出一个干脆的斜向缺角；机鼻轮廓比 737 更圆钝饱满。",
+          "正圆形高净空进气道与全封闭主轮舱：长起落架带来了充裕的离地间隙，无论 A320ceo 还是换装巨型 LEAP-1A / PW1100G 的 A320neo，进气道均为正圆；起落架收起后多片式主轮舱门严密闭合。",
+          "平切“齐口”尾锥与平滑垂尾根部：机尾 APU 排气口像一根齐平切出的粗圆管，白色尾频闪灯位于尾锥下方；垂尾前缘直接用短圆弧过渡到机背，没有 737 的长折角背鳍。"
+        ],
+        "subtleCues": [
+          "经典双闪防撞频闪灯：翼尖与尾锥白光频闪灯呈极具辨识度的“啪-啪、停顿”双连闪节奏，是夜间远距区分空客与传统波音单闪的核心线索。",
+          "翼端小片到鲨鳍小翼的代际切换：早期 A320ceo 翼尖为上下对称箭头状翼端小片（Wingtip Fence），后期 ceo 与全系 neo 改用大弧度上翘鲨鳍小翼（Sharklet）；起落架放下时可见垂挂的舱门结构。"
+        ],
+        "photoIndices": [
+          2,
+          3
+        ],
+        "photoLookFor": "图 3（S7 航空 A320neo，VQ-BYQ）高对比度涂装清晰呈现了 6 块带后角斜切的风挡框、正圆大直径 PW1100G 短舱、短圆弧垂尾根与平切口尾锥；图 4（汉莎航空 A320-211，D-AIQT）则展示了早期 ceo 翼端小片与起落架放下时开启的机腹主轮舱盖板。",
+        "metrics": {
+          "lengthM": 37.57,
+          "wingspanM": 35.8,
+          "heightM": 11.76,
+          "note": "A320neo / 配鲨鳍小翼 A320ceo 空客官方产品规格及 2026 家族事实表口径（早批翼端小片型翼展 34.10 m）"
+        }
+      },
+      {
+        "slug": "comac-c919",
+        "profileSlug": "comac-c919",
+        "nameZh": "中国商飞 C919",
+        "nameEn": "COMAC C919",
+        "oneLineTell": "4 块大曲面风挡（侧面单块 V 形下缘无中柱）+ 机顶逃生小方盖、正圆 LEAP-1C 短舱与后掠外倾融合小翼。",
+        "signatureCues": [
+          "三巨头唯一的 4 块式大曲面风挡：正面 2 块加左右各 1 块完整大侧窗，取消了传统 6 块风挡的侧面竖直中柱；侧窗下缘呈平滑 V 形折线（接近 787 / A220 审美），机头极其通透流线。",
+          "驾驶舱顶部“小方盖”与正圆 LEAP-1C 短舱：由于大曲面风挡无法像老式侧窗那样平推打开，C919 在驾驶舱正上方设有机组专用顶部应急逃生舱盖；翼下配两台正圆形 LEAP-1C 短舱，尾喷口为光洁圆形（无 737 MAX 锯齿边）。",
+          "后掠外倾式翼梢小翼与光滑锥形尾锥：翼尖小翼既不像 A320 鲨鳍那样接近垂直上翘，也不像 737 MAX 上下分叉，而是采用大后掠、明显向外倾斜的流线小翼；尾部呈光洁金属圆锥收拢，垂尾根部同样简洁平滑。"
+        ],
+        "subtleCues": [
+          "三片式全封闭主轮舱盖板：离地高度与 A320 接近，每侧主起落架配内门及联动中/外门共三块盖板，收起后机腹完全光滑无轮胎裸露。",
+          "机背双天线与翼上 2 对应急门：主翼上方每侧设 2 个应急出口（与 737-800、A320 一致）；无黑框涂装下 4 块大玻璃本身的深色轮廓就十分舒展。"
+        ],
+        "photoIndices": [
+          4,
+          5
+        ],
+        "photoLookFor": "图 5（东航 B-919A）侧前视角最适合直接数风挡——每侧仅 1 块大 V 形侧窗无中柱，配合驾驶舱顶逃生盖轮廓、正圆 LEAP-1C 与后掠外倾小翼；图 6（南航 B-658P 后下方视角）清楚拍出光滑金属锥形 APU 尾锥、外倾翼梢及收放状态下的主轮舱盖板。",
+        "metrics": {
+          "lengthM": 38.9,
+          "wingspanM": 35.8,
+          "heightM": 11.95,
+          "note": "C919 基线/标准航程构型中国商飞官方产品页及中国民航局典型机场参数口径"
+        }
+      }
+    ],
+    "decisionTree": {
+      "mermaid": "flowchart TD\n  S[\"第一眼观察机腹、短舱与风挡\"] --> G{\"起落架收起后主轮是否裸露 / 进气道底唇是否削平？\"}\n  G -- \"是：无外轮舱盖板且进气道下缘平\" --> B737[\"锁定 波音 737 系列\"]\n  B737 --> Bsub[\"复核：6块风挡后窗上折 + 长折角背鳍 + 单闪频闪\"]\n  G -- \"否：全封闭轮舱 + 正圆进气道 + 较高离地姿\" --> W{\"数正面与侧面风挡总块数\"}\n  W -- \"4块：每侧仅1块V形大侧窗，无中柱\" --> C919[\"锁定 中国商飞 C919\"]\n  C919 --> Csub[\"复核：机顶逃生方盖 + 后掠外倾小翼 + 锥形APU尾锥\"]\n  W -- \"6块：平底前窗 + 后侧窗带斜切角\" --> A320[\"锁定 空客 A320 系列\"]\n  A320 --> Asub[\"复核：平滑短垂尾根 + 平切APU圆管 + 经典双闪频闪\"]",
+      "steps": [
+        "第 1 秒看下半身（进气道 + 主轮）：如果站姿低矮、进气道底部削平，或仰视飞行时能直接看见机腹一对裸露黑色主轮轮胎（无轮舱外盖板），直接锁定波音 737 系列。",
+        "第 2 秒看机头风挡块数（排除 737 后）：绕到侧前方数窗户——若正面 2 块加侧面每侧仅 1 块完整 V 形大曲面窗（共 4 块、没有侧面竖直中柱），直接锁定中国商飞 C919。",
+        "第 2.5 秒看尾部与风挡斜角：若仍为 6 块风挡、前中窗下沿平直且最后一块侧窗底角斜切，同时垂尾根部光滑无长背鳍、尾锥呈齐平切口圆管，锁定空客 A320 系列。",
+        "第 3 秒夜间与远距复核：结合翼梢小翼轮廓（A320 陡峭上翘鲨鳍 vs C919 大后掠外倾小翼 vs 737 融合/分叉小翼）与白色频闪灯节拍（A320 经典双闪 vs 737 传统单闪）完成交叉确认。"
+      ]
+    },
+    "featureMatrix": [
+      {
+        "part": "驾驶舱风挡块数与轮廓",
+        "importance": "标志性",
+        "values": {
+          "boeing-737": "6 块；第 3 块侧窗下缘明显向上阶梯折起，早期 NG 保留或封堵上方“眉窗”",
+          "airbus-a320": "6 块；前/中窗下沿水平，第 3 块侧窗底角带干脆的斜向切角",
+          "comac-c919": "4 块；取消侧面竖直中柱，每侧仅 1 块大曲面 V 形下缘侧窗，机顶配逃生舱盖"
+        }
+      },
+      {
+        "part": "发动机进气道底部与尾喷口",
+        "importance": "标志性",
+        "values": {
+          "boeing-737": "NG（CFM56-7B）底唇明显削平呈“仓鼠腮”；MAX（LEAP-1B）略扁且喷口带锯齿边",
+          "airbus-a320": "ceo 与 neo 均为正圆形大净空进气道；neo（LEAP-1A/PW1100G）短舱直径显著增大，喷口光洁",
+          "comac-c919": "正圆形 LEAP-1C 声学唇口进气道，体量与 A320neo 相近，尾喷口光洁无锯齿"
+        }
+      },
+      {
+        "part": "主起落架轮舱盖板与离地姿态",
+        "importance": "标志性",
+        "values": {
+          "boeing-737": "底盘最低；无外侧主轮舱盖板，收轮后机腹可直接看见裸露轮胎与轮毂",
+          "airbus-a320": "离地较高；主轮舱配完整多片式盖板，收轮后机腹光滑闭合",
+          "comac-c919": "离地较高；每侧主起落架配三片式全封闭轮舱盖板，收轮后机腹光滑闭合"
+        }
+      },
+      {
+        "part": "垂尾前缘背鳍（Dorsal Fin）",
+        "importance": "细微",
+        "values": {
+          "boeing-737": "垂尾前缘向机背延伸出长直且带明显折角的三角背鳍",
+          "airbus-a320": "短而平滑的圆弧过渡根部，无长直折角背鳍",
+          "comac-c919": "紧凑流畅的一体化圆弧尾根，同样无 737 式长折角背鳍"
+        }
+      },
+      {
+        "part": "尾锥形状与 APU 排气口",
+        "importance": "细微",
+        "values": {
+          "boeing-737": "NG 为扁平尖削尾锥；MAX 大幅拉长成细长尖尾锥",
+          "airbus-a320": "钝圆齐平“平切口”短尾锥，粗圆 APU 排气管略探出，白频闪灯在尾锥下方",
+          "comac-c919": "光洁流畅的金属锥形 APU 排气尾锥，收敛角度介于 737MAX 与 A320 之间"
+        }
+      },
+      {
+        "part": "翼尖小翼与夜间频闪节拍",
+        "importance": "细微",
+        "values": {
+          "boeing-737": "NG 配高挺融合小翼或双叉弯刀；MAX 配上下分叉先进技术小翼；传统白色频闪呈单闪",
+          "airbus-a320": "早批 ceo 为上下箭头翼端小片，后期 ceo/neo 为大曲率上翘鲨鳍；白色频闪呈经典双闪",
+          "comac-c919": "大后掠、明显外倾的一体式倾斜小翼；全 LED 外部照明，配翼尖/尾部白频闪与机背/机腹红信标"
+        }
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "陷阱 1：只靠翼尖小翼区分代际与机型（后期改装陷阱）",
+        "detail": "许多 737-800 在服役中期加装了融合式小翼甚至类似 MAX 的双叉弯刀小翼，而大量 2013 年后交付或改装的 A320ceo 也换装了与 A320neo 外观完全相同的鲨鳍小翼（Sharklet）。如果只看翼尖有几片、弯不弯，极易把后期 A320ceo 误认成 neo，或把 737-800 弯刀小翼误认成 737 MAX。正确做法是以“风挡 + 进气道底唇/短舱直径 + 尾喷口锯齿/尾锥”作为主判据，小翼仅作辅助。"
+      },
+      {
+        "title": "陷阱 2：“假墨镜”黑框涂装掩盖 6 块 vs 4 块风挡差异",
+        "detail": "近年来部分航司为追求现代感，在 A320neo、A320ceo 甚至 737 驾驶舱窗框外围喷涂黑色眼罩（“墨镜”涂装），远距离或强光下会让 6 块玻璃之间的竖直金属分隔框“视觉隐身”，乍看非常像 C919（或 A350）的 4 块一体式黑窗。破解方法是盯紧侧窗下缘几何形状：C919 侧窗下缘是一条流畅上扬的 V 形折线（且机顶可见逃生舱盖轮廓），而 A320 即使涂了黑框，其前中窗下沿依然水平、仅最后角斜切。"
+      },
+      {
+        "title": "陷阱 3：正下方大逆光仰视时“巨型短舱”混认",
+        "detail": "在机场跑道端头迎头仰视起降飞机时，A320neo（LEAP-1A / PW1100G）、737 MAX（LEAP-1B）与 C919（LEAP-1C）翼下都挂着大涵道比粗短舱，剪影极具迷惑性。此时立刻看机腹与尾锥：只要已收轮且机腹中心出现两个明显圆形轮胎剪影，必为波音 737；若机腹完全光滑无轮，则比较翼尖倾角（C919 更向外斜展、A320neo 鲨鳍更陡直上翘）以及尾锥是否齐平切口。"
+      },
+      {
+        "title": "陷阱 4：夜间只靠“单闪/双闪”机械二分法",
+        "detail": "老一代飞友常背诵“单闪波音、双闪空客”，但在全 LED 航行防撞灯普及后，部分改装 LED 的 737 与新一代 C919 闪烁脉冲都非常干脆且受观测角度/曝光帧率影响，仅凭单次肉眼数闪烁容易误判。夜间观机应先看白光频闪是否呈现稳定的长停顿双连闪（A320 极稳定），同时借助机腹与机翼根部着陆灯位置以及进近灯光下的机鼻/翼尖反光轮廓综合判断。"
+      }
+    ],
+    "quizzes": [
+      {
+        "scenario": "你在廊桥玻璃窗前平视停机位上一架白色客机：驾驶舱正面两块玻璃往后，每侧只有一块面积很大的 V 形下缘侧窗，中间没有竖直分隔框，驾驶舱正上方还隐约有个小方盖轮廓。",
+        "answer": "中国商飞 C919",
+        "explanation": "三巨头中只有 C919 采用 4 块式大曲面风挡（取消侧面竖直中柱），侧窗呈流畅 V 形下缘，且因曲面风挡不可推拉而在机顶设置机组专用逃生舱盖。737 与 A320 均为 6 块风挡。"
+      },
+      {
+        "scenario": "周末在机场外围草坪抬头仰望一架刚起飞并收完起落架的飞机：大逆光只看到轮廓，但机腹中央并排露出了两个圆滚滚的黑色轮胎，两侧发动机短舱底部似乎有些平。",
+        "answer": "波音 737 系列（737 Classic / NG / MAX）",
+        "explanation": "主轮收起后没有外侧轮舱盖板遮挡、直接将轮胎外侧暴露在机腹圆形轮舱内，是波音 737 家族最硬的几何特征；A320 与 C919 的主轮舱门在收轮后均完全闭合，机腹光滑平整。"
+      },
+      {
+        "scenario": "黄昏时分在进近航线侧后方观察一架亮涂装客机：机头前中风挡下沿平直、最后一块侧窗底角斜切，垂尾前缘平滑接上机背没有长直折角背鳍，尾部是齐平切口的粗圆排气管，翼尖上翘成大弧度鲨鳍，白光频闪“啪-啪”连闪两下。",
+        "answer": "空客 A320 系列（A320neo 或配鲨鳍小翼的后期 A320ceo）",
+        "explanation": "平底后斜切 6 块风挡 + 平滑短垂尾根 + 齐平切口 APU 尾锥 + 双闪频闪灯锁定空客 A320 家族；但仅凭鲨鳍小翼无法区分是 neo 还是后期 ceo，还需结合发动机短舱直径（neo 明显更粗大）进一步复核。"
+      },
+      {
+        "scenario": "滑行道远端同时停着一架 A320neo 和一架 C919，两架都是高离地姿态、正圆形大短舱且主轮舱收起后全封闭，从侧后方大约 45° 角该盯哪两个细节秒分？",
+        "answer": "盯住“尾锥收口 + 翼梢倾角”（有条件再看侧风挡是否有中柱）",
+        "explanation": "侧后方视角下，A320neo 的尾部呈钝圆齐平“平切口”短尾锥、鲨鳍小翼陡峭上翘；C919 则具有更流线、光滑收敛的金属圆锥形 APU 尾锥，以及后掠且明显向外侧倾斜的翼梢小翼。若能扫到驾驶舱侧窗，4 块无中柱的 C919 与 6 块带斜角的 A320neo 更是一目了然。"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/p/ddc79bfb/boeing-737-800-n923nn.jpg",
+        "caption": "波音 737-800（N923NN）：清晰展示 6 块风挡（第 3 块侧窗下缘上折）、CFM56-7B 削平进气道底唇、垂尾前长直折角背鳍及融合式翼梢小翼",
+        "credit": "Acroterion / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_Boeing_737-800_N923NN_DCA_VA1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "alt": "美国航空波音 737-800（N923NN）降落前侧视全机照片"
+      },
+      {
+        "src": "/p/ddc79bfb/boeing-737-800-belly-ei-ekb.jpg",
+        "caption": "波音 737-8AS（EI-EKB）机腹正仰视：可见收轮后完全裸露的机腹双主轮（无外轮舱盖板）与两侧扁平下缘发动机短舱",
+        "credit": "Curimedia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:From_the_belly_of_the_Boeing_737-8AS_Ryanair_EI-EKB_(7033118775).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "alt": "瑞安航空波音 737-8AS（EI-EKB）高空巡航机腹正仰视照片"
+      },
+      {
+        "src": "/p/ddc79bfb/airbus-a320neo-vq-byq.jpg",
+        "caption": "空客 A320-271N（A320neo，VQ-BYQ）：高亮涂装凸显 6 块平底后斜切风挡、正圆巨型 PW1100G 进气道、光滑无背鳍垂尾根与齐平切口 APU 尾锥",
+        "credit": "MarcelX42 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_S7_Airlines_Airbus_A320-271N_VQ-BYQ_(DSC00764).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "alt": "S7 航空空客 A320neo（VQ-BYQ）进近放下起落架左侧全机照片"
+      },
+      {
+        "src": "/p/ddc79bfb/airbus-a320ceo-d-aiqt.jpg",
+        "caption": "空客 A320-211（A320ceo，D-AIQT）：展示早批 ceo 箭头状翼端小片、正圆 CFM56 进气道，以及起落架放下时完全开启的机腹主轮舱盖板",
+        "credit": "Julian Herzog / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lufthansa_Airbus_A320-211_D-AIQT_01.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "alt": "汉莎航空空客 A320-211（D-AIQT）起飞爬升左前下方视角照片"
+      },
+      {
+        "src": "/p/ddc79bfb/comac-c919-b919a.jpg",
+        "caption": "中国商飞 C919（B-919A）：清晰可见 4 块式 V 形下缘大曲面风挡（无侧面中柱）、机顶逃生舱盖轮廓、正圆 LEAP-1C 短舱与后掠外倾翼梢小翼",
+        "credit": "Liuboyoupeter / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_Eastern_Airlines_COMAC_C919_Airplane_B-919A.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "alt": "中国东方航空中国商飞 C919（B-919A）进近右侧全机照片"
+      },
+      {
+        "src": "/p/ddc79bfb/comac-c919-b658p-rear.jpg",
+        "caption": "中国商飞 C919（B-658P）后下方进近视角：展示光洁金属锥形 APU 尾锥、外倾翼梢小翼以及机腹/支柱联动的全封闭式主轮舱盖板",
+        "credit": "4300streetcar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_Southern_Airlines_Comac_C919_B-658P_on_final_approach_to_Shanghai_Hongqiao_June_2025.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "alt": "中国南方航空中国商飞 C919（B-658P）进近左后下方全机照片"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Boeing 737NG 官方产品页（737-700/-800/-900ER 规格）",
+        "url": "https://www.boeing.com/commercial/737ng"
+      },
+      {
+        "label": "Boeing 737NG 机场规划手册 ACAP（D6-58325-7 Rev C）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737NG_REV_C.pdf"
+      },
+      {
+        "label": "Boeing 737 MAX 机场规划手册 ACAP（D6-38A004）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX.pdf"
+      },
+      {
+        "label": "EASA 型号合格证数据单 EASA.IM.A.120（Boeing 737 系列）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaima120-boeing-737"
+      },
+      {
+        "label": "Airbus A320neo 官方技术规格页",
+        "url": "https://www.aircraft.airbus.com/en/aircraft/a320-family/a320neo"
+      },
+      {
+        "label": "Airbus A320 家族事实表（2026 年 6 月官方 PDF）",
+        "url": "https://mediaassets.airbus.com/pm_38_914_914157-tlwvtuuhjj.pdf?fileName=airbus-a320-family-facts-and-figures-june-2026.pdf"
+      },
+      {
+        "label": "EASA 型号合格证数据单总库（检索 EASA.A.064：Airbus A318/A319/A320/A321）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates"
+      },
+      {
+        "label": "中国商飞 COMAC C919 官方产品规格页",
+        "url": "https://english.comac.cc/products/ca/index.shtml"
+      }
+    ]
+  },
+  {
     "slug": "cessna-172-skyhawk",
     "nameZh": "塞斯纳 172“天鹰”",
     "nameEn": "Cessna 172 Skyhawk",
