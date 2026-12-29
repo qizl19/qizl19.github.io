@@ -1,5 +1,16 @@
 [
   {
+    "slug": "boeing-c-17-globemaster-iii",
+    "name": "波音 C-17“环球霸王 III”",
+    "url": "/p/58db654a.html",
+    "firstFlightYear": 1991,
+    "lengthM": 53.04,
+    "wingspanM": 51.75,
+    "maxTakeoffWeightT": 265.35,
+    "speedLabel": "美国空军与波音资料列巡航速度约450节（约833千米/小时，M0.74–M0.77，部分资料列高空M0.74–0.79）",
+    "rangeLabel": "携约7.1–7.3万千克重载航程约2400–2420海里（Block 13增程型约2800海里）；无载荷转场超6200海里，支持空中加油"
+  },
+  {
     "slug": "cessna-172-skyhawk",
     "name": "塞斯纳 172“天鹰”",
     "url": "/p/f2a9cea0.html",
