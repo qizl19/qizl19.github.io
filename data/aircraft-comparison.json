@@ -1,5 +1,16 @@
 [
   {
+    "slug": "bell-boeing-v-22-osprey",
+    "name": "贝尔·波音 V-22“鱼鹰”",
+    "url": "/p/481fda58.html",
+    "firstFlightYear": 1989,
+    "lengthM": 17.47,
+    "wingspanM": 25.8,
+    "maxTakeoffWeightT": 27.44,
+    "speedLabel": "贝尔官方列海平面最大连续巡航速度266节（493千米/小时）；公开年鉴列典型巡航约275节、15000英尺最大平飞约305节（565千米/小时）",
+    "rangeLabel": "贝尔官方航程基准列860海里（单箱典型补给400海里级）；公开资料列MV-22B作战半径约390海里、标准航程879海里，加装机舱副油箱转场超2100—2230海里且支持空中加油"
+  },
+  {
     "slug": "boeing-c-17-globemaster-iii",
     "name": "波音 C-17“环球霸王 III”",
     "url": "/p/58db654a.html",
