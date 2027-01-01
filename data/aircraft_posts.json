@@ -1,5 +1,357 @@
 [
   {
+    "articleType": "identification",
+    "slug": "widebody-quad-787-a350-a330-777",
+    "postId": "eb63efb7",
+    "nameZh": "远程双发宽体四大主力：波音 787 vs 空客 A350 vs 空客 A330 vs 波音 777",
+    "nameEn": "Long-Haul Twinjet Widebody Spotter Guide: Boeing 787 vs Airbus A350 vs Airbus A330 vs Boeing 777",
+    "eyebrow": "飞机资料整理 · 第 40 期 · 机型识别特辑 02",
+    "subtitle": "锯齿短舱、A350 墨镜风挡、4 轮与 6 轮主起落架、777 刀锋尾锥与小翼演化：3 秒分清四大宽体双发主力",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "nation": "美国 / 欧洲",
+    "category": "机型识别盘点 · 民航客机",
+    "era": "1990年代至今（现役主力对比）",
+    "tags": [
+      "航空",
+      "机型识别",
+      "民航宽体客机",
+      "波音787",
+      "空客A350",
+      "空客A330",
+      "波音777"
+    ],
+    "accent": "#1f4e79",
+    "heroImage": "/p/eb63efb7/airbus-a350-900-f-wwcf.jpg",
+    "summary": "随着 747 与 A380 等四发巨无霸逐渐淡出客运一线，国际远程航线与高密度干线的绝大多数宽体运力已集中到波音 787、空客 A350、空客 A330 与波音 777 这四大双发家族手中。它们在远距视角下同样拥有低单翼双发布局，加之近年 A330neo 也披上了酷似 A350 的黑色风挡“墨镜”与弯曲翼梢小翼，A350-1000 又跨入过去 777 专属的 6 轮主起落架阵营，传统靠“数小翼”或“数轮子”的单一经验屡屡失灵。本文聚焦六大最抗涂装干扰的几何硬特征——锯齿短舱边缘、4 块 vs 6 块风挡及黑框细节、4 轮 vs 6 轮主起落架、刀锋式 vs 圆锥/平切 APU 尾锥、斜削翼尖 vs 上翘小翼及后段舷窗走势——配合 ACAP / TCDS 权威尺寸与 6 张实拍拆解，带你在机坪与起降航线 3 秒准确点名。",
+    "statement": "看到黑色“墨镜”先别急着喊 A350，看到 6 轮主起落架也未必一定是 777——用“锯齿短舱 + 4 块风挡”秒锁 787，用“垂直刀锋尾锥”锁定 777，再用“黑框外角形状与后段舷窗走势”把 A330neo 从 A350 里拎出来。",
+    "comparedModels": [
+      {
+        "slug": "boeing-787",
+        "profileSlug": "boeing-787-9-dreamliner",
+        "nameZh": "波音 787 家族",
+        "nameEn": "Boeing 787 Dreamliner (787-8 / -9 / -10)",
+        "oneLineTell": "全系唯一兼具“锯齿短舱尾缘 + 4 块大曲面风挡 + 4 轮主起落架 + 斜削翼尖与极强飞行上弯机翼”。",
+        "signatureCues": [
+          "锯齿消音短舱（Chevrons）：无论选装 GEnx-1B 还是罗罗 Trent 1000，发动机短舱外涵道尾缘都带有整齐的三角形锯齿（GEnx-1B 内涵道喷口亦带锯齿），四大主力中目前现役只有 787 家族标配这一特征。",
+          "4 块大曲面风挡 + 机顶逃生舱盖：正面 2 块加左右各 1 块向后锐利尖收的完整侧窗，没有传统 6 块风挡的侧面中柱；复合机鼻从雷达罩到驾驶舱呈平滑无折角子弹头曲线。",
+          "斜削翼尖（Raked Wingtips）与柔性翼挠：没有独立向上折起的小翼，翼尖向后方平滑斜削延展；在起飞爬升与巡航时，大展弦比复合材料机翼会显著向上弯出优雅的新月弧度。"
+        ],
+        "subtleCues": [
+          "全系均为 4 轮（2 轴）主起落架 + 洁净圆锥形尾锥：即便是机身加长至 68.28 米的 787-10 也保持每侧 4 轮主起落架，机尾 APU 排气口从光滑圆锥体正中偏后上方平顺引出。",
+          "LED 平滑单闪频闪灯：沿用波音传统的每周期单次白光频闪节奏，但因为全系采用高亮度 LED 发光体，单次闪烁的亮起与熄灭过渡比老式氙气灯略柔和。"
+        ],
+        "photoIndices": [
+          0
+        ],
+        "photoLookFor": "图 1（澳航 787-9，VH-ZNB）右前仰视爬升角可一次核对四个硬特征：正面及左侧无缝 4 块风挡、GEnx-1B 短舱外缘锯齿、每侧 4 轮主起落架，以及无小翼的斜削翼尖与细长圆锥形尾锥。",
+        "metrics": {
+          "lengthM": 62.81,
+          "wingspanM": 60.12,
+          "heightM": 17.02,
+          "note": "787-9 波音 ACAP D6-58333 Rev P 口径（官网约整为 62.8 / 60.1 / 17.0 m）；787-8 长 56.72 m、787-10 长 68.28 m，翼展均为 60.12 m"
+        }
+      },
+      {
+        "slug": "airbus-a350",
+        "profileSlug": "airbus-a350-900",
+        "nameZh": "空客 A350 家族",
+        "nameEn": "Airbus A350 Family (-900 / -1000)",
+        "oneLineTell": "原厂标准弧形黑色“佐罗墨镜”包裹 6 块风挡，配大曲率融合弯刀小翼与光洁短舱，-900 为 4 轮、-1000 升级为 6 轮。",
+        "signatureCues": [
+          "流畅弧形“墨镜”黑框（内部仍为 6 块玻璃）：所有 A350 均带标准黑色眼罩涂装，上沿顺滑跨过机鼻前额，最外侧风挡下角向后上方柔和翘起（不同于 A330 家族带锐利折角的后上切角）。",
+          "高挑丝滑的弯刀式融合小翼（Blended Winglet）：高达 4.4 米的小翼从机翼外段长距离平滑向上卷起并微向后掠，弯折过渡极为连续自然，不像 A330ceo 那样生硬斜插。",
+          "Trent XWB 光洁短舱与双规格主起落架：短舱尺寸巨大但尾缘光洁无锯齿；A350-900 每侧为 4 轮（2 轴）主起落架，而加长型 A350-1000 每侧升级为 6 轮（3 轴）小车式主起落架。"
+        ],
+        "subtleCues": [
+          "机尾后段舷窗完全水平 + 扁圆收口尾锥：从机翼后缘一直到最后几扇客舱小窗保持同一水平高度不上翘，机尾横向略扁、APU 排气管以流畅椭圆形齐平收于尾部。",
+          "经典空客“双闪”频闪灯与略微下垂的机鼻：翼尖与尾锥白色频闪呈“啪-啪、停顿”双连闪节拍；前机身下半部鼻锥呈流线低阻平直收口。"
+        ],
+        "photoIndices": [
+          1,
+          2
+        ],
+        "photoLookFor": "图 2（空客测试机 A350-941，F-WWCF）正前斜视清楚展现无缝弧形黑色“墨镜”面罩、平滑上卷的弯刀小翼与 -900 构型的 4 轮主起落架；图 3（英航 A350-1000，G-XWBF）同框对比了 A350-1000 独有的 6 轮（3 轴）主起落架与平直的后段客舱舷窗。",
+        "metrics": {
+          "lengthM": 66.8,
+          "wingspanM": 64.75,
+          "heightM": 17.05,
+          "note": "A350-900 空客官方产品页及 EASA TCDS A.151 口径；A350-1000 机长 73.79 m、机高 17.08 m，翼展同为 64.75 m"
+        }
+      },
+      {
+        "slug": "airbus-a330",
+        "profileSlug": "airbus-a330-300",
+        "nameZh": "空客 A330 家族",
+        "nameEn": "Airbus A330 Family (ceo / neo)",
+        "oneLineTell": "全系 4 轮主起落架且后段舷窗明显上扬；ceo 配直板斜插梯形小翼，neo 虽有黑框弯刀但保留了后窗斜切角。",
+        "signatureCues": [
+          "A330ceo（-200/-300）标志性直板外倾小翼：翼尖是一片约 30°–40° 向外上方直线斜插的梯形平面小翼（常见航司涂成彩色并印徽标），驾驶舱保留裸露的 6 块平底窗框。",
+          "A330neo（-800/-900）换装大弧度鲨鳍小翼与黑色眼罩：换上直径更粗的 Trent 7000 发动机（短舱尾缘仍光洁无锯齿）以及酷似 A350 的弯曲小翼和风挡黑框，但细看最后一块侧窗右上角依然保留了 A330 老框体的“切角折痕”。",
+          "全系标配 4 轮（2 轴）主起落架：无论是早期的 -200/-300 还是最新 A330-900neo，主起落架一律为每侧 4 轮，绝不会出现 6 轮。"
+        ],
+        "subtleCues": [
+          "最末段客舱舷窗明显向上翘起：沿袭 A300/A330 经典后机身压力框轮廓，靠近尾翼的最后数扇小窗呈现肉眼可见的上扬弧线，是快速拆分 A330neo 与 A350 的黄金暗语。",
+          "进近着陆小车前倾姿态与窄尖长尾锥：A330 主起落架在空中放下时小车明显向斜前方低头（接地前先着后轮），尾部则收敛为一根较细窄的尖锥并带经典空客双闪频闪。"
+        ],
+        "photoIndices": [
+          3,
+          4
+        ],
+        "photoLookFor": "图 4（加航 A330-300，C-CFAF）展示典型 A330ceo 外倾梯形平面小翼、无黑框 6 块风挡、前倾 4 轮小车及上扬的机尾舷窗；图 5（达美 A330-900neo，N402DX）则直观呈现容易混淆的“墨镜 + 弯刀小翼”升级外形，但对比机尾上扬舷窗、锐角后侧窗与 4 轮起落架即可一眼识破。",
+        "metrics": {
+          "lengthM": 63.66,
+          "wingspanM": 60.3,
+          "heightM": 16.79,
+          "note": "A330-300 空客官方产品页及 AC A330（Rev 35）口径（EASA A.004 机高列 16.83 m）；A330-900neo 机长同为 63.66 m、翼展增至 64.00 m；-200/-800 机长 58.82 m"
+        }
+      },
+      {
+        "slug": "boeing-777",
+        "profileSlug": "boeing-777-300er",
+        "nameZh": "波音 777 家族",
+        "nameEn": "Boeing 777 Family (-200 / -200ER / -300ER / -200LR)",
+        "oneLineTell": "全系垂直“扁平刀锋”尾锥 + 6 轮（3 轴）主起落架 + 硕大无锯齿短舱，-300ER/-200LR 翼尖配斜削翼尖。",
+        "signatureCues": [
+          "独一无二的垂直“刀锋 / 扁凿”尾锥（Blade Tail Cone）：机身尾部不是圆锥也不是水平切口，而是从左右两侧向中央压扁成一道垂直薄刀锋，APU 排气口偏置在刀锋左侧。",
+          "全系标配 6 轮（3 轴）主起落架：从最早的 777-200 到长程主力 777-300ER / 777F，每侧主起落架一律为前后 3 排共 6 轮（空中放下时小车尾端略向下垂，接地先触后轮）。",
+          "巨型光洁发动机短舱：特别是 777-300ER / -200LR 搭载的 GE90-115B（风扇直径 3.25 米，短舱外径比 737 机身还粗），但现役 777 全系短舱尾缘均光洁无锯齿（仅新一代 777X 的 GE9X 带锯齿）。"
+        ],
+        "subtleCues": [
+          "两套翼梢构型按子型划分：777-300ER 与 777-200LR 配大角度向后斜削翼尖（Raked Wingtips，形似 787 但翼根与机身粗壮得多）；早期 777-200 / -200ER / -300 则为简洁平切普通翼尖，既无小翼也无斜削段。",
+          "6 块传统波音风挡与 6.20 米粗壮圆机身：正面 2 块加每侧 2 块（共 6 块、无上方眉窗），后侧窗底缘平直方正；机腹圆形截面宽阔饱满，配波音传统白色单闪频闪灯。"
+        ],
+        "photoIndices": [
+          5
+        ],
+        "photoLookFor": "图 6（意航 777-300ER，EI-WLA）爬升侧视同时拍全四大铁证：尾部左右压扁的垂直“刀锋”APU 尾锥、每侧 3 轴 6 轮主起落架、尺寸夸张却无锯齿的 GE90-115B 短舱，以及翼尖向后延伸的斜削翼尖。",
+        "metrics": {
+          "lengthM": 73.86,
+          "wingspanM": 64.8,
+          "heightM": 18.5,
+          "note": "777-300ER 波音 ACAP D6-58329-2 Rev G 口径（机身长 73.08 m，总长 73.86 m；EASA IM.A.003 约整为 73.8 m）；777-200/-200ER 长 63.73 m、标准平切翼展 60.93 m"
+        }
+      }
+    ],
+    "decisionTree": {
+      "mermaid": "flowchart TD\n  S[\"远近扫视：短舱、风挡、主轮与尾锥\"] --> C{\"短舱尾缘带锯齿，且风挡仅 4 块？\"}\n  C -- \"是：锯齿短舱 + 4 块大风挡\" --> B787[\"锁定 波音 787 家族\"]\n  B787 --> B787sub[\"复核：斜削翼尖 + 上弯柔性机翼 + 4 轮主轮 + 圆锥尾锥\"]\n  C -- \"否：短舱尾缘光洁无锯齿\" --> W{\"数单侧主轮或看机尾轮廓\"}\n  W -- \"6 轮主起落架，或垂直刀锋尾锥\" --> G6{\"尾锥是否垂直扁平如刀锋，且无墨镜黑框？\"}\n  G6 -- \"是：刀锋尾锥 + 巨型圆短舱\" --> B777[\"锁定 波音 777 家族\"]\n  B777 --> B777sub[\"复核：6 块常规风挡 + -300ER 配斜削翼尖/-200ER 平切翼尖\"]\n  G6 -- \"否：全框弧形墨镜 + 弯刀小翼\" --> A350K[\"锁定 空客 A350-1000\"]\n  W -- \"4 轮主起落架\" --> A4{\"黑框外角弧顺，且后段舷窗保持水平？\"}\n  A4 -- \"是：无缝弧形墨镜 + 丝滑弯刀小翼\" --> A350[\"锁定 空客 A350-900\"]\n  A4 -- \"否：后段舷窗上扬 + 外角有切痕\" --> A330[\"锁定 空客 A330 家族\"]\n  A330 --> A330sub[\"复核：ceo 为斜直梯形小翼；neo 虽换黑框弯刀，但后窗切角与尾窗上扬不变\"]",
+      "steps": [
+        "第 1 秒先扫发动机与风挡：只要看见发动机短舱尾缘有整齐锯齿，同时驾驶舱是无缝 4 块大曲面风挡（无侧面中柱），直接锁定波音 787 家族（四大现役主力中仅 787 标配锯齿短舱）。",
+        "第 2 秒收起落架前数轮子 / 空中看尾锥：若短舱光洁无锯齿，转看起落架与机尾——只要机尾是左右压扁的垂直“刀锋”尾锥（或 6 轮配 6 块无黑框常规风挡），锁定波音 777；若既有 6 轮又戴着黑色“墨镜”与弯刀小翼，则是加长版空客 A350-1000。",
+        "第 2.5 秒区分两款 4 轮空客宽体（A350-900 vs A330）：没戴墨镜且翼尖是直板斜插梯形小翼的，必为 A330ceo；同样戴墨镜配弯曲小翼时，看驾驶舱最外侧玻璃上角是否光滑圆顺（A350 圆顺无切角）以及机身最后几扇客舱小窗是否上翘（A330neo 明显上扬、A350 完全水平）。",
+        "第 3 秒夜间与远距交叉复核：观察白色防撞频闪灯节奏——空客 A330 / A350 呈稳定的“啪-啪”双连闪，波音 777 / 787 呈每周期一次单闪；再结合机翼在空中的上翘柔性弧度（787 最夸张）完成终验。"
+      ]
+    },
+    "featureMatrix": [
+      {
+        "part": "发动机短舱与尾喷口边缘",
+        "importance": "标志性",
+        "values": {
+          "boeing-787": "外涵道尾缘标配整齐三角形锯齿（GEnx-1B 内涵道亦带锯齿）",
+          "airbus-a350": "Trent XWB 粗大短舱，尾缘光洁平滑无锯齿",
+          "airbus-a330": "ceo（PW4000/CF6/Trent 700）与 neo（Trent 7000）尾缘均光洁无锯齿",
+          "boeing-777": "现役全系（含巨型 GE90-115B）短舱尾缘均光洁无锯齿（未来 777X 才带锯齿）"
+        }
+      },
+      {
+        "part": "驾驶舱风挡块数与黑框涂装",
+        "importance": "标志性",
+        "values": {
+          "boeing-787": "4 块大曲面玻璃（无侧面中柱），后侧窗向后锐利尖收，机顶配逃生盖",
+          "airbus-a350": "原厂标准弧形黑色“墨镜”包覆 6 块玻璃，外侧窗轮廓流畅圆顺无切角",
+          "airbus-a330": "6 块平底窗；ceo 无黑框且后窗带右上切角，neo 加涂黑框但切角折痕仍在",
+          "boeing-777": "传统波音 6 块方正风挡（无眉窗、无原厂墨镜），鼻锥曲线饱满"
+        }
+      },
+      {
+        "part": "主起落架单侧轮数",
+        "importance": "标志性",
+        "values": {
+          "boeing-787": "全系（-8/-9/-10）均为每侧 4 轮（2 轴）",
+          "airbus-a350": "A350-900 为每侧 4 轮（2 轴）；A350-1000 升级为每侧 6 轮（3 轴）",
+          "airbus-a330": "全系（含 A330-200/-300 与 -800/-900neo）均为每侧 4 轮（2 轴）",
+          "boeing-777": "全系（-200/-200ER/-200LR/-300/-300ER/F）均为每侧 6 轮（3 轴）"
+        }
+      },
+      {
+        "part": "翼梢构型与飞行翼挠",
+        "importance": "标志性",
+        "values": {
+          "boeing-787": "向后平滑延展的斜削翼尖（无小翼），空中上弯新月翼挠最明显",
+          "airbus-a350": "高挑长弧过渡的丝滑弯刀式融合小翼（约 4.4 米高）",
+          "airbus-a330": "ceo 为直线外倾 30°–40° 梯形小翼；neo 换装大曲率上翘鲨鳍小翼",
+          "boeing-777": "-300ER/-200LR/-F 配大尺寸斜削翼尖；早批 -200/-200ER/-300 为普通平切翼尖"
+        }
+      },
+      {
+        "part": "APU 尾锥与后段舷窗走势",
+        "importance": "细微",
+        "values": {
+          "boeing-787": "洁净细长圆锥尾锥，APU 排气口居中偏上；后段舷窗水平",
+          "airbus-a350": "略带椭圆弧度的齐平收口短尾锥；最末段客舱舷窗完全水平",
+          "airbus-a330": "较窄长的尖锥状尾锥；最后数扇客舱舷窗明显向上翘起",
+          "boeing-777": "左右压扁成垂直“刀锋”状尾锥，APU 偏置左侧；后段舷窗水平"
+        }
+      },
+      {
+        "part": "夜间频闪灯节拍与地面姿态",
+        "importance": "细微",
+        "values": {
+          "boeing-787": "LED 平滑单闪白色频闪；机身离地姿态基本水平",
+          "airbus-a350": "经典空客“双闪”白色频闪；机身姿态水平",
+          "airbus-a330": "经典空客“双闪”白色频闪；ceo 空载停机常呈微微“低头”俯倾姿",
+          "boeing-777": "传统波音高亮度“单闪”白色频闪；高大厚重、垂尾与机身姿态水平"
+        }
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "陷阱 1：A330neo 戴上“墨镜”+ 换装弯曲小翼后，远看极像 A350-900",
+        "detail": "这是当前国际机场最频繁的翻车点。空客为 A330-800/-900neo 标配/选配了黑色风挡眼罩，并把老 A330 的斜直小翼换成了酷似 A350 的弯曲鲨鳍小翼，两者又同为 4 轮主起落架与双闪频闪。破解关键有三处：(1) 看机尾最后 4–6 扇客舱舷窗，A330neo 沿袭老机体明显向上翘起，而 A350 笔直水平；(2) 看风挡黑框最外侧上角，A330neo 在黑框内依然保留旧框架的斜切折角，A350 则是一气呵成的流畅弯弧；(3) A330neo 机鼻相对较圆尖，A350 则带有长而平顺的下倾鼻锥与偏斜弧形前额。"
+      },
+      {
+        "title": "陷阱 2：单凭“6 轮主起落架”盲猜波音 777，撞上 A350-1000 当场翻车",
+        "detail": "过去二十年“双发宽体 + 6 轮主起落架 = 波音 777”几乎是铁律，但 73.79 米长的 A350-1000 同样采用了 6 轮（3 轴）主起落架，机长也与 777-300ER（73.86 米）几乎相等。起降侧视时绝不能只数轮子：立刻扫一眼机尾和机翼——A350-1000 机尾平滑扁圆、翼尖高挑弯曲且带黑色风挡墨镜；波音 777 则顶着独一无二的垂直“刀锋”尾锥、翼尖平铺斜削且无墨镜黑框。"
+      },
+      {
+        "title": "陷阱 3：787 与 777-300ER 同款斜削翼尖（Raked Wingtips），大逆光仰视易混淆",
+        "detail": "两款波音双发宽体都在翼尖使用了无竖直小翼的斜削翼尖，高空过顶或正下方逆光仰视时剪影相近。此时盯住发动机与比例：787 发动机短舱尾缘有锯齿、机翼在气流下明显呈新月形上翘、翼展/机身比更显修长且主轮只有 4 轮；777-300ER 机身极其粗壮（73.86 米长配 6.20 米粗机身）、GE90 短舱体量惊人但尾缘平滑无锯齿，且收放时主起落架为 6 轮、尾部呈刀锋竖线。"
+      },
+      {
+        "title": "陷阱 4：777-200 / -200ER 翼尖没有斜削段也没有小翼，远距离易误认成 767 或老款 A330",
+        "detail": "许多飞友只记住了 777-300ER 的斜削翼尖，见到老批 777-200ER 的平切翼尖时反而犯糊涂。排除法很简单：波音 767 是 4 轮主起落架且多半后来加装了超高竖直融合小翼（机身也细一圈）；A330ceo 有明显的斜直梯形小翼且同样是 4 轮。只要机尾带垂直扁平“刀锋”尾锥、主轮为 6 轮，无论翼尖有没有斜削延伸段，统统是波音 777 家族。"
+      }
+    ],
+    "quizzes": [
+      {
+        "scenario": "你在高架观景台看到一架正在进近的远程双发宽体：有黑色风挡眼罩，翼尖是大幅度向上弯曲的丝滑小翼，起落架每侧有 6 个轮子，机身几乎和 777-300ER 一样修长，尾锥圆润齐平。",
+        "answer": "空客 A350-1000",
+        "explanation": "6 轮（3 轴）主起落架的双发客机目前现役只有波音 777 家族和空客 A350-1000。黑色风挡墨镜 + 弯曲融合小翼 + 圆润非刀锋尾锥直接排除 777，锁定加长版 A350-1000（A350-900 只有 4 轮）。"
+      },
+      {
+        "scenario": "机场草坪仰视一架刚收完轮子的宽体客机侧爬升：翼尖有黑色风挡“墨镜”和大弯刀小翼，短舱光洁无锯齿，但仔细看驾驶舱最外侧玻璃右上角有一道切角折痕，而且机尾最后 5 扇客舱窗户明显往上翘。",
+        "answer": "空客 A330neo（A330-900 或 A330-800）",
+        "explanation": "这是典型的 A330neo“伪装 A350”场景。虽然加装了黑框涂装和弯曲鲨鳍小翼，但保留自 A330 老机体的后风挡切角与尾段上扬客舱小窗（以及 4 轮主起落架）彻底暴露了它的 A330neo 身份。"
+      },
+      {
+        "scenario": "侧前方拍摄一架低空进近的宽体客机：机翼向上弯起幅度很明显，翼尖平滑向后斜削没有小翼，正面加侧面一共只有 4 块大玻璃风挡，发动机外涵道后缘排满整齐锯齿。",
+        "answer": "波音 787 梦想客机（787-8 / -9 / -10）",
+        "explanation": "四大宽体主力中唯一同时具备“锯齿短舱 + 4 块无中柱大曲面风挡”的就是波音 787；加之强柔性上弯机翼与斜削翼尖，无需数轮子即可在半秒内锁定。"
+      },
+      {
+        "scenario": "正侧面望向跑道远端正在滑跑起飞的巨型双发客机：没有黑色风挡眼罩，每侧主起落架 3 排共 6 个轮子，发动机大得惊人但尾缘光洁无锯齿，机尾收口压成一条扁扁的竖直刀锋，翼尖斜削向后。",
+        "answer": "波音 777-300ER（或 777-200LR）",
+        "explanation": "垂直压扁的“刀锋”APU 尾锥 + 6 轮主起落架 + 巨型无锯齿 GE90 短舱三证合一锁定波音 777；翼尖带有大斜削延伸段则进一步区分出远程增强型 -300ER / -200LR（早期 -200/-200ER 为平切翼尖）。"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/p/eb63efb7/boeing-787-9-qantas-vh-znb.jpg",
+        "alt": "澳洲航空波音 787-9 梦想客机（VH-ZNB）起飞爬升右前仰视照片",
+        "caption": "波音 787-9（澳航 VH-ZNB）：清晰可见无缝 4 块曲面风挡、GEnx-1B 短舱锯齿尾缘、4 轮（2 轴）主起落架、无小翼斜削翼尖与细长圆锥形 APU 尾锥",
+        "credit": "Bahnfrend / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qantas_Boeing_787_VH-ZNB_Perth_2023_(01).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "src": "/p/eb63efb7/airbus-a350-900-f-wwcf.jpg",
+        "alt": "空客 A350-941 原型测试机（F-WWCF）进近前左四分之三照片",
+        "caption": "空客 A350-900（F-WWCF）：原厂流畅弧形黑色“墨镜”风挡、大曲率融合弯刀小翼、光洁 Trent XWB 短舱与 -900 构型 4 轮主起落架",
+        "credit": "Julian Herzog / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_F-WWCF_MSN002_ILA_Berlin_2016_17.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "src": "/p/eb63efb7/airbus-a350-1000-ba-g-xwbf.jpg",
+        "alt": "英国航空空客 A350-1000（G-XWBF）波士顿五边进近左侧全机照片",
+        "caption": "空客 A350-1000（英航 G-XWBF）：加长型换装 6 轮（3 轴）主起落架，但保留 A350 弧形墨镜风挡、丝滑弯刀小翼与完全水平的尾段客舱舷窗",
+        "credit": "4300streetcar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Airways_A350-1000_G-XWBF_on_final_approach_to_Boston_Aug_2020.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "src": "/p/eb63efb7/airbus-a330-300-aca-c-cfaf.jpg",
+        "alt": "加拿大航空空客 A330-300（C-CFAF）伦敦希思罗进近左侧照片",
+        "caption": "空客 A330-300（加航 C-CFAF）：展示 A330ceo 标志性外倾梯形直板小翼、无黑框 6 块平底风挡、前倾 4 轮小车及向上翘起的机尾舷窗",
+        "credit": "Adrian Pingstone / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_Canada_Airbus_A330-300_(C-CFAF)_landing_at_London_Heathrow_Airport.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "src": "/p/eb63efb7/airbus-a330-900-dal-n402dx.jpg",
+        "alt": "达美航空空客 A330-900neo（N402DX）波士顿起飞爬升右腹侧视照片",
+        "caption": "空客 A330-900neo（达美 N402DX）：加装风挡黑框与弯曲鲨鳍小翼后极易与 A350 混淆，但尾部上扬舷窗、风挡外角切痕与 4 轮主起落架揭晓其 A330 血统",
+        "credit": "4300streetcar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delta_Airbus_A330-900_N402DX_departing_Boston_June_2025_1.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "src": "/p/eb63efb7/boeing-777-300er-alitalia-ei-wla.jpg",
+        "alt": "意大利航空波音 777-3Q8(ER)（EI-WLA）纽约肯尼迪机场起飞爬升左侧照片",
+        "caption": "波音 777-300ER（意航 EI-WLA）：清晰呈现垂直压扁的“刀锋”APU 尾锥、6 轮（3 轴）主起落架、巨型无锯齿 GE90-115B 短舱与斜削翼尖",
+        "credit": "Adam Moreira (AEMoreira042281) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alitalia_Boeing_777-3Q8(ER)_EI-WLA_departing_JFK_Airport.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Boeing 787 Dreamliner 官方产品页与规格",
+        "url": "https://www.boeing.com/commercial/787"
+      },
+      {
+        "label": "Boeing 787 机场规划手册 ACAP（D6-58333 Rev P）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_Rev_P.pdf"
+      },
+      {
+        "label": "Airbus A350-900 官方产品页与规格",
+        "url": "https://www.aircraft.airbus.com/en/aircraft/a350/a350-900"
+      },
+      {
+        "label": "Airbus A350-1000 官方产品页与规格",
+        "url": "https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000"
+      },
+      {
+        "label": "EASA 型号合格证数据单 EASA.A.151（Airbus A350 系列）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaa151-airbus-a350"
+      },
+      {
+        "label": "Airbus A330-300 官方产品页与规格",
+        "url": "https://www.aircraft.airbus.com/en/aircraft/a330/a330-300"
+      },
+      {
+        "label": "Airbus A330-900 官方产品页与规格",
+        "url": "https://www.aircraft.airbus.com/en/aircraft/a330/a330-900"
+      },
+      {
+        "label": "Airbus A330 机场与维护规划手册 AC A330（Rev 35，2026年12月）",
+        "url": "https://mediaassets.airbus.com/pm_38_947_947445-4pkcw1ooov.pdf?fileName=ac-a330-dec-2026.pdf"
+      },
+      {
+        "label": "EASA 型号合格证数据单 EASA.A.004（Airbus A330 系列）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaa004-airbus-a330"
+      },
+      {
+        "label": "Boeing 777 官方产品页与规格",
+        "url": "https://www.boeing.com/commercial/777"
+      },
+      {
+        "label": "Boeing 777-200LR/-300ER/-Freighter 机场规划手册 ACAP（D6-58329-2 Rev G）",
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf"
+      },
+      {
+        "label": "EASA 型号合格证数据单 EASA.IM.A.003（Boeing 777 系列）",
+        "url": "https://www.easa.europa.eu/en/document-library/type-certificates/aircraft-cs-25-cs-22-cs-23-cs-vla-cs-lsa/easaima003-boeing-777"
+      }
+    ]
+  },
+  {
     "slug": "bell-boeing-v-22-osprey",
     "nameZh": "贝尔·波音 V-22“鱼鹰”",
     "nameEn": "Bell Boeing V-22 Osprey",
